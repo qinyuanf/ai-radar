@@ -1,0 +1,57 @@
+[
+  {
+    "rank": 1,
+    "repo": "enwove/flyx",
+    "url": "https://github.com/enwove/flyx",
+    "stars": 171,
+    "trend": "2026-11-23 后新建，7 天内 171★（首日快照），2026-11-30 有提交",
+    "what": "零依赖的本地 LLM 推理引擎：单个约 58MB 的 Windows exe（另有 Linux 包），直接跑 GGUF 与 NVFP4，内置 MTP/DFlash2/DSpark 投机解码，自动按显存调上下文、K/V 精度与 GPU/RAM 分配；对浏览器、脚本和编码 agent 提供 OpenAI 与 Anthropic 兼容 API，带 7 语言 Web 面板。",
+    "why": "11-23 建仓，7 天 171★，11-30 有提交；README 给出四张卡实测：Qwen3.8-27B + DFlash2 在 RTX 5090 上 565.5 tok/s（6.03×）、4090 305.7 tok/s、16GB 5070 Ti 332.8 tok/s；Inkling-2-Mini 在 16GB 显存 + 32GB 内存上跑 1M 上下文。数字为作者自测。",
+    "insight": "本地推理落地看“交付形态”：单文件、自动调参、同时兼容两套 API，才能无痛替掉云端端点。选型时用同 prompt、同并发复测 tok/s 与首 token 延迟，别直接采信单卡峰值；多租户场景还要单独评估批处理与隔离。",
+    "image": "images/2026-11-30/enwove-flyx.jpg"
+  },
+  {
+    "rank": 2,
+    "repo": "duzhenxun/pop-agent",
+    "url": "https://github.com/duzhenxun/pop-agent",
+    "stars": 163,
+    "trend": "2026-11-23 后新建，7 天内 163★（首日快照），2026-11-29 有提交",
+    "what": "给已装编码 agent 加一层本地 Web UI：把思考块、工具调用、改过的文件、token 与成本摊在会话里，支持中途插话纠正；会话直接读引擎自己的 JSONL/threads（不建数据库），能力不支持就在 UI 隐藏而不是伪造；默认只监听 127.0.0.1。还带语音、cron 定时任务（无人值守默认拒绝写文件）、基于 macOS 辅助功能树的电脑控制、任务画布与远程访问。",
+    "why": "11-23 建仓，7 天 163★，11-29 有提交；它不重写引擎，只做“过程可见 + 可控”，正好补上多数 CLI agent 缺的可观测性和审批面。",
+    "insight": "agent 前端的第一价值是可观测与可中断：思考/工具/文件/成本四类事件要结构化展示，审批按风险分级。定时任务必须默认拒绝写操作并设看门狗超时，避免无人值守时“半成功”被当成成功。",
+    "image": "images/2026-11-30/duzhenxun-pop-agent.jpg"
+  },
+  {
+    "rank": 3,
+    "repo": "mbzuai-oryx/LoopedWSP",
+    "url": "https://github.com/mbzuai-oryx/LoopedWSP",
+    "stars": 136,
+    "trend": "2026-11-23 后新建，7 天内 136★（首日快照），2026-11-24 有提交",
+    "what": "MBZUAI 的研究仓库：让 Claude Opus 5.5 在 Claude Code 里手写一个小 transformer 的全部 19,936 个权重（不训练），单块循环执行最短路搜索。30×30 迷宫 Claude 自己只解 26%，这个 19,936 权重的 transformer 解 100%；928 权重版本也 100%，并对 60×60、100×100 迷宫泛化；GraphWalks 100 万 token 上得 100%，Claude 本身 66.8%。",
+    "why": "11-23 建仓，7 天 136★；它把“模型写模型”从口号变成可复现实验：一次会话 39 分钟、约 19 美元，权重与提示词全部开源，还给了迷宫/汉诺塔在线 demo。",
+    "insight": "对固定结构的算法任务，“生成一个循环执行的小程序/小网络”可能比让大模型直接推理更可靠、更便宜。工程上可把这类任务改写成“让模型写确定性求解器 + 用小样例回归验证”，把不确定性关在生成阶段。",
+    "image": "images/2026-11-30/mbzuai-oryx-loopedwsp.jpg"
+  },
+  {
+    "rank": 4,
+    "repo": "wzc520pyfm/open-intelligent-ui",
+    "url": "https://github.com/wzc520pyfm/open-intelligent-ui",
+    "stars": 83,
+    "trend": "2026-11-22 后新建，8 天内 83★（首日快照），2026-11-29 有提交",
+    "what": "不依赖组件目录的生成式 UI：模型输出类 MDX 的声明式标记，渲染器把它流式变成可交互界面；UI SDK 提供 55 个组件的行为，DESIGN.md 的设计 token 经 parseDesign/designToCss 变成 CSS 变量并写进系统提示，换一份 DESIGN.md 就换一套主题。",
+    "why": "11-22 建仓，8 天 83★，11-29 有提交；它把“生成页面”拆成模型写标记、SDK 管行为、token 管样式三层，比整页生成更容易约束和复用。",
+    "insight": "生成式 UI 要可运维，必须把“声明式结构 / 组件行为 / 设计 token”分开，并对模型输出做 schema 校验；否则每次生成都是不可测的整页。用固定 DESIGN.md 做约束，比在提示词里反复描述样式更稳定。",
+    "image": "images/2026-11-30/wzc520pyfm-open-intelligent-ui.jpg"
+  },
+  {
+    "rank": 5,
+    "repo": "7wdn/7paws",
+    "url": "https://github.com/7wdn/7paws",
+    "stars": 172,
+    "trend": "2026-11-22 后新建，8 天内 172★（首日快照），2026-11-27 有提交",
+    "what": "Windows 与 macOS 的 3D 桌面小猫桌宠：响应全局键鼠、敲键追光标、摸猫呼噜、点击穿透；支持用照片取色，或通过内置 MCP 由 AI 定制专属猫咪的外观与行为。",
+    "why": "11-22 建仓，8 天 172★，11-27 有提交；它说明 MCP 已经下沉到消费级桌面应用，个性化配置可以直接由模型驱动。",
+    "insight": "把 MCP 接进桌面应用时，权限边界要单独设计：全局键鼠监听、点击穿透、开机自启这类能力不能和“换皮肤”共用一条授权链；对模型下发的配置做白名单与回滚，避免一次生成把应用改坏。",
+    "image": "images/2026-11-30/7wdn-7paws.jpg"
+  }
+]

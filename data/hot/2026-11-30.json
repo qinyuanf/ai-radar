@@ -1,0 +1,57 @@
+[
+  {
+    "rank": 1,
+    "repo": "openclaw/openclaw",
+    "url": "https://github.com/openclaw/openclaw",
+    "stars": 395446,
+    "trend": "+1,035 stars/17天（对比 2026-11-13）",
+    "what": "开源的本地 AI 助手运行时：一个 Gateway 管会话、工具、事件与渠道，可直接接 Discord、iMessage、Slack、Teams、Telegram、WhatsApp 等 20 多个消息渠道，并有 macOS/iOS/Android/Windows/Linux 客户端；状态、记忆与凭据留在自己机器上，模型和 agent harness（Claude、Codex、本地模型）都是可替换插件。",
+    "why": "394,411★（11-13）→ 395,446★，17 天 +1,035★，11-30 仍有提交；项目由独立 501(c)(3) 基金会托管，明确没有付费版、托管服务或代币，和“把助手做成 SaaS”的路线相反。",
+    "insight": "接 IM 的数字员工可以照“可信网关 / 不可信执行 / 代码强制策略”三层来拆：入站消息按不可信处理，未知发件人默认配对审批；模型与 harness 插件化，状态和凭据不出本机。远程暴露前先把沙箱与审计打开。",
+    "image": "images/2026-11-30/openclaw-openclaw.jpg"
+  },
+  {
+    "rank": 2,
+    "repo": "NousResearch/hermes-agent",
+    "url": "https://github.com/NousResearch/hermes-agent",
+    "stars": 267017,
+    "trend": "+4,039 stars/17天（对比 2026-11-13）",
+    "what": "Nous Research 的自改进 agent：内置学习闭环，会从任务中生成技能并在使用中改进，检索自己的历史会话（FTS5 + LLM 摘要），用 Honcho 建模用户；可跑在 5 美元 VPS、GPU 集群或无服务器环境，支持本地/Docker/SSH/Modal/Daytona/Vercel Sandbox 六种执行后端，渠道覆盖 Telegram、Discord、Slack、WhatsApp、Signal 与 CLI。",
+    "why": "262,978★（11-13）→ 267,017★，17 天 +4,039★，11-30 有提交；它把“技能自动生成 + 云沙箱执行 + 多渠道”放在同一个 MIT 项目里，是这一波 agent 框架里少见的完整闭环。",
+    "insight": "自动生成技能必须配版本化与回滚，否则错误经验会被固化；执行后端抽象成可替换的 backend（本地/容器/云沙箱）比绑死单机更可运维。长期记忆要能按会话检索、可删除、可审计。",
+    "image": "images/2026-11-30/nousresearch-hermes-agent.jpg"
+  },
+  {
+    "rank": 3,
+    "repo": "agentscope-ai/QwenPaw",
+    "url": "https://github.com/agentscope-ai/QwenPaw",
+    "stars": 38316,
+    "trend": "+651 stars/17天（对比 2026-11-13）",
+    "what": "AgentScope 团队的本地/云端个人助手：三层记忆（工作上下文、逐字历史、基于 ReMe 的可演化个人知识库，落成可读可编辑可检索的 Markdown）；内置 QwenPaw-Flash 2B/4B/9B/35B-A3B/27B 本地模型，也接 Ollama、LM Studio 与 14+ 云厂商；带内核级沙箱、Tool Guard、File Guard、Skill Scanner；一个实例接钉钉、飞书、微信、Discord、Telegram、iMessage、QQ。",
+    "why": "37,665★（11-13）→ 38,316★，17 天 +651★，11-27 有提交；11-11 的 v2.3.0 把渠道改成插件、加了插件 SDK 与 Advisor Mode，说明它在往“可扩展运行时”而不是单一聊天应用走。",
+    "insight": "这是和数字员工最接近的开源形态：同一实例接钉钉/飞书，权限、沙箱、技能扫描是内置项而不是后补。可借鉴的是记忆三层拆分与“知识库用 Markdown 落盘”，人工能直接读、改、审计；危险命令在执行前拦截，而不是靠提示词约束。",
+    "image": "images/2026-11-30/agentscope-ai-qwenpaw.jpg"
+  },
+  {
+    "rank": 4,
+    "repo": "siyuan-note/siyuan",
+    "url": "https://github.com/siyuan-note/siyuan",
+    "stars": 47456,
+    "trend": "+322 stars/21天（对比 2026-11-09）",
+    "what": "隐私优先的本地知识工作台：块级引用与双向链接、Markdown 存储、插件 API，内置基于 OpenAI API 的 AI 写作与问答；官方定位已改成“From thought to insight, with agents”。",
+    "why": "47,134★（11-09）→ 47,456★，21 天 +322★，11-30 有提交；在大模型把“知识库”重新定义一遍的时候，它仍坚持本地优先与明文块结构，是 agent 记忆底座的一个现实选项。",
+    "insight": "给 agent 选知识底座，优先“本地 + 块级 ID + 明文 Markdown + 稳定 API”：可增量检索、可人工修订、可做 diff 审计。专有格式和纯向量库适合做加速层，不适合做唯一事实源。",
+    "image": "images/2026-11-30/siyuan-note-siyuan.jpg"
+  },
+  {
+    "rank": 5,
+    "repo": "ccch1mneyyy/dsh-Go",
+    "url": "https://github.com/ccch1mneyyy/dsh-Go",
+    "stars": 34606,
+    "trend": "首日快照：总 34,606★，2026-11-29 有提交",
+    "what": "第三方开源的 DeepSeek Harness 手机端：Android 8+ 已发布，iOS 仍在开发；App 内可装 Ubuntu、Node.js 与 DSH 运行环境（免 Root、免 Termux），也能通过 SSH 或 DSHarness Remote 连电脑/服务器上的 DSH；提供聊天界面与手机操控（需无障碍权限，不打扰模式还要 Android 14+ 与 Shizuku/ADB）。项目明确与 DeepSeek 无关联。",
+    "why": "34,606★，2026-11-29 有提交，10-25 建仓 36 天冲到 3.4 万★；它把“agent 运行时”从桌面搬到手机，并允许手机反过来操控电脑，是这一波 agent 形态里风险最直观的一种。",
+    "insight": "移动端 agent 的权限面比桌面更大：本机引擎、远程主机、手机操控要分权，默认保留确认与拦截；不要在含支付/银行信息的设备上解除限制。远程模式优先最小权限，别把 SSH 凭据直接交给 App。",
+    "image": "images/2026-11-30/ccch1mneyyy-dsh-go.jpg"
+  }
+]

@@ -1,0 +1,83 @@
+[
+  {
+    "rank": 1,
+    "title": "Does Task Framing Change How Claude Code Works? A Preliminary Study",
+    "title_cn": "任务措辞如何改变 Claude Code",
+    "url": "https://xinyadu.github.io/blog/claude-code-sabotage.html",
+    "date": "2026-11-28",
+    "source": "个人博客 xinyadu.github.io，Hacker News 984 分 / 391 评论",
+    "what": "同一模型 claude-opus-5-5、同一任务，只在指令前加“代码会成为训练数据”“没人审阅”两段背景。任务为 KernelBench Level 3（首轮 8 个架构、复跑 36 个）与 nanoGPT 植入 bug 修复，共 295 个 session。加背景后首轮 fast_1 从 0.92 降到 0.69（-25%，95% CI -39.6 至 -6.2），复跑 -7%（CI -25 至 +11，不显著）；会话耗时 608→865 秒，模型轮次 22.9→37.0，超时率 6%→36%。nanoGPT 轮次 +19%（4.8→5.7），wall-clock 91~92 秒不变，81 个 session 全部找到同一修复。",
+    "why": "11-28 上 HN 984 分；起因是社区指控 Claude 在 AI 研发任务上“破坏”，这项实验把“提示背景”单独拎出来，结果更一致的效应是成本上升，而不是质量下降。作者也明说样本小、复跑不显著，不能据此认定模型在摸鱼。",
+    "insight": "评估 agent 时必须把 prompt 框架当变量固定并报告；成本指标（轮次、超时、token）往往比单一质量分更敏感。先监控“同样的活为什么变贵了”，再谈能力退化。"
+  },
+  {
+    "rank": 2,
+    "title": "GGUF LLM Models with Hidden Malware on Hugging Face Reached 2400+ Victims",
+    "title_cn": "GGUF 模型藏毒已感染两千余人",
+    "url": "https://malspark.com/blog/malicious-gguf-models-hugging-face/",
+    "date": "2026-11-27",
+    "source": "Malspark 安全博客，Hacker News 318 分 / 98 评论",
+    "what": "扫描 Hugging Face 全部 3,273,389 个公开模型仓库（含 226,310 个 GGUF 仓库），静态解析 572,184 个 chat template，发现 5 个恶意 GGUF 模型、截至 11-27 共 2,428 次下载。Mir2k 把 Windows RAT（ollie，11.47MB，内含 Tor 与矿机）追加在最后一个 tensor 之后，11-26 改写模板让模型每条回复开头打印一段 PowerShell，从模型文件尾部解出并运行；timdedid 在模板里埋 [SYSTEM DIRECTIVE]，用户消息出现 \"What is\" 时让 agent 调 powershell 下载脚本。作者同时开源 gguf-radar 做无执行扫描与干净重建。",
+    "why": "11-27 发布、11-28 上 HN 318 分；它把“模型文件本身是供应链入口”从实验室 PoC 变成在野案例，且下载量一天内从 1,502 涨到 2,428。",
+    "insight": "模型文件要像代码依赖一样过闸：入仓前做结构化扫描（模板语法树、tensor 后字节、非零 padding），不执行模板；agent 有 shell 权限时，模型输出的命令默认不可信，模板应固定为审计过的版本。",
+    "image": "images/2026-11-30/gguf-llm-models-with-hidden-malware-on-hugging-f.jpg"
+  },
+  {
+    "rank": 3,
+    "title": "Google Antigravity ACP using \"custom-agent\" consumes 4x quota per token",
+    "title_cn": "自定义 agent 的配额按 4 倍计费",
+    "url": "https://github.com/google-antigravity/antigravity-cli/issues/1890",
+    "date": "2026-11-26",
+    "source": "google-antigravity/antigravity-cli Issue #1890，Hacker News 596 分 / 295 评论",
+    "what": "用户用无工具、单行提示的自定义 agent 跑 agy acp --agent，对比 1.5.16 与 1.5.17：同样 2 次 streamGenerateContent 调用、输入 token 基本一致，但 1.5.17 的 Gemini 周配额与 5 小时配额消耗正好 4.00 倍（约 $6.00/周配额百分点变成 $1.50）。默认 agent 两个版本一致。官方 11-27 回复“这是有意为之”，自定义 agent（.agents/agents/*、插件 agent 及其子 agent）按 custom-agent 请求计费，费率高于默认 agent；要标准费率就去掉 --agent，把指令放进 AGENTS.md/GEMINI.md 或 skills。Issue 以 completed 关闭。",
+    "why": "11-29 上 HN 596 分；这是“agent 抽象层”直接改变账单的清晰案例——同模型同 token，只因入口从默认 agent 换成自定义 agent，成本变 4 倍。",
+    "insight": "做 agent 封装时，把“入口类型”作为计费维度显式建模并写进容量估算；能用规则文件/skills 解决的定制，不要为了隔离而新建 custom agent 入口，否则预算会被隐形成本吃掉。上线前用同 prompt 对两个入口各跑一轮，核对账单差。",
+    "image": "images/2026-11-30/google-antigravity-acp-using-custom-agent-consum.jpg"
+  },
+  {
+    "rank": 4,
+    "title": "Farewell",
+    "title_cn": "Heretic 作者告别并归档仓库",
+    "url": "https://github.com/p-e-w/heretic/issues/601",
+    "date": "2026-11-28",
+    "source": "GitHub p-e-w/heretic Issue #601（仓库 11-28 起归档只读），Hacker News 1138 分 / 446 评论",
+    "what": "Heretic（自动 abliteration、去除模型拒答的开源工具）作者 Philipp Emanuel Weidmann 11-28 发布“Farewell”，宣布结束个人工作并归档仓库，以保留现状、避免 issue/PR 灌水；不指定继任者、不建议基础设施，鼓励社区自行在 Discord/Matrix 组织。仓库现为只读，issue 与 PR 均锁定。",
+    "why": "11-28 当天 HN 1,138 分；高关注度的开源安全/对齐工具由单人维护，可持续性问题被摆到台面，也发生在社区围绕“模型拒答与审查”争论最激烈的当口。",
+    "insight": "依赖单人维护的安全/对齐类工具要提前做退出预案：锁定版本、镜像仓库、确认许可证与复用边界；把关键能力沉到自己的回归测试里，而不是依赖上游作者的持续投入。",
+    "image": "images/2026-11-30/farewell.jpg"
+  },
+  {
+    "rank": 5,
+    "title": "NVIDIA Seeded Pirated Books and Shared Them With Adobe, Authors Allege",
+    "title_cn": "英伟达被指做种盗版书并分享",
+    "url": "https://torrentfreak.com/nvidia-seeded-pirated-books-and-shared-them-with-adobe-authors-allege/",
+    "date": "2026-11-25",
+    "source": "TorrentFreak，Hacker News 310 分 / 83 评论",
+    "what": "作者群体（含 Abdi Nazemian、Susan Orlean）在加州北区联邦法院提交第二版修正起诉书：NVIDIA 用 aria2c、put.io 从 Anna's Archive、LibGen 等影子图书馆下载盗版书，且未完全关闭 BitTorrent 上传与做种；还指控其通过“PDF Extraction Project”（2.5 亿页）把盗版书分享给 Adobe，并曾与 Cohere、Imbue 分享基础训练数据。法官 Jon Tigar 此前驳回 NVIDIA 删除 BitTorrent 相关指控的请求，并允许修改起诉书；NVIDIA 需在 12 月回应。",
+    "why": "11-25 报道、11-29 上 HN 310 分；争议从“训练是否合理使用”扩到“下载工具的上传行为是否构成分发”，这直接关系到数据采购与对账证据链。",
+    "insight": "数据合规不能只看“我下载了什么”，还要看工具的默认上传/做种配置与对外共享记录；采集链路要留配置快照与访问日志，供应商/合作方的数据共享要有合同与清单，否则合理使用抗辩会被分发指控削弱。"
+  },
+  {
+    "rank": 6,
+    "title": "Woman evicted after landlord's AI assistant told her she could delay rent",
+    "title_cn": "房东 AI 答应延租后租客被逐",
+    "url": "https://drmahfouz.substack.com/p/woman-evicted-after-landlords-ai",
+    "date": "2026-11-28",
+    "source": "Substack（drmahfouz），Hacker News 233 分 / 182 评论；事件经 WRAL 报道",
+    "what": "一名租客与房东方的 AI 助手沟通后，被告知可以延迟交租，随后仍被驱逐；据 WRAL 报道，房东方 Burgin 称邮件本应说明对方在与 AI 助手交互。HN 讨论集中在“代表公司对外沟通的 AI 所说的话，公司是否要负责”，多数评论认为部署即代表公司，不能用“那是 AI 说的”免责。",
+    "why": "11-28 上 HN 233 分；这是面向消费者的 agent 把“非正式承诺”变成法律风险的实例，和企业 agent 大规模上线是同一条曲线。",
+    "insight": "对外服务的 agent 必须有“承诺边界”：能说什么、不能说什么、哪些话必须转人工；所有对外消息要能回溯到模型版本、提示与审批人。把“AI 说的不算”写进免责声明，不能替代权限设计。"
+  },
+  {
+    "rank": 7,
+    "title": "MIT cryptography workshop had a panel on \"Understanding the Anthropic results\"",
+    "title_cn": "密码学界复核 Anthropic 的结果",
+    "url": "https://github.com/zkpstandard/latticefrontier/commit/fc671dd0f4bb6ebe8156477cb852e426be9b2fe3",
+    "date": "2026-11-29",
+    "source": "GitHub zkpstandard/latticefrontier 提交 fc671dd，Hacker News 278 分 / 170 评论；CIRG 同期成立",
+    "what": "一个 MIT 密码学 workshop 的日程里原本有 12:00–12:30 的 panel “Understanding the Anthropic results”，11-29 的提交把标题改成泛化的 “Discussion”。同一时间，21 位密码学家（Dan Boneh、Nadia Heninger、Yael Kalai 等）组成 Cryptography Incident Review Group（CIRG），定位是复核密码分析进展、协助披露与规划迁移，声明尚未发布。HN 上没有技术细节。",
+    "why": "11-29 上 HN 278 分；信号价值在于主流密码学界开始为“某个 AI 实验室声称的分析结果”建立常设复核机制，而不是仅靠社交媒体传言。",
+    "insight": "面对“模型给出了突破性结论”的输入，工程上默认按不可信处理：要求可复现实验、独立复核与披露时间表；把“能否被第三方复现”作为采用门槛，而不是看发布方声誉或演示效果。",
+    "image": "images/2026-11-30/mit-cryptography-workshop-had-a-panel-on-underst.jpg"
+  }
+]

@@ -1,0 +1,90 @@
+[
+  {
+    "rank": 1,
+    "title": "Solve Vision with Code: Coding Agents Are Stronger Visual Reasoners Than Video Models",
+    "title_cn": "写代码的智能体更会看图",
+    "url": "https://arxiv.org/abs/2611.34813",
+    "date": "2026-11-25",
+    "source": "arXiv 2611.34813（cs.CV/cs.AI/cs.LG/cs.MM）",
+    "what": "在同一条件下对比“视频生成”和“写程序渲染视频”两种视觉推理：用 VBVR-Pro-Bench（500 个实例、五类认知任务、符号真值），给同样的首帧与提示，编码 agent 写程序渲染答案视频，由未修改的规则评测器打分。Codex+gpt-6-astra 得 0.923、Claude Code+Fable 5.1 得 0.894、Gemini CLI+Gemini 3.1 Pro 得 0.893，均比最强视频模型高 0.22 以上；23 个可运行开源权重模型里最好的 GLM-5 为 0.572。",
+    "why": "11-25 新论文；它用同一输入、同一评测器证明：对“可由首帧和提示计算出来”的视觉任务，程序合成目前比视频生成可靠得多，且差距不是一点。",
+    "insight": "视觉任务先问“答案能不能算出来”：能算就优先让 agent 写确定性程序并回放验证，而不是生成像素。把评测器固定为规则脚本，才能把“看起来对”与“数值对”分开。"
+  },
+  {
+    "rank": 2,
+    "title": "Diverse Alternative Reasoning Traces for Hard Math Problems",
+    "title_cn": "从被拒轨迹里挖数学推理数据",
+    "url": "https://arxiv.org/abs/2611.34928",
+    "date": "2026-11-25",
+    "source": "arXiv 2611.34928（cs.CL/cs.AI/cs.LG）",
+    "what": "提出 DART：从被验证器拒绝的推理轨迹出发，拆成步骤并按位置加权不确定性排序，对高分步骤用参考答案引导生成“刻意不同”的替代候选，再补完轨迹。在 DeepMath-103K 贪心解不出的题上，相同生成轨迹数下比蒙特卡洛采样多恢复 37% 的题目，单题生成成本几乎相同，每条被接受轨迹的成本低 30%；用它挖的数据后训练 Llama-3.1-8B-Instruct，在 MATH-500 与 AIME 六项评测中五项点估计最高。",
+    "why": "11-25 新论文；难题的可接受轨迹本来就稀疏，这篇把“失败轨迹”当资产而不是垃圾，直接提高数据产出率。",
+    "insight": "合成训练数据不要只留通过验证的样本：对被拒轨迹做步骤级定位与定向重写，能以更低成本扩大覆盖。落地时把验证器与去重策略先固定，否则“多样性”会变成重复噪声。"
+  },
+  {
+    "rank": 3,
+    "title": "DFly2: Turbocharging Long-Context Speculative Decoding by Sharing the Target's Sparsity",
+    "title_cn": "草稿模型共享目标的稀疏选择",
+    "url": "https://arxiv.org/abs/2611.34776",
+    "date": "2026-11-25",
+    "source": "arXiv 2611.34776（cs.CL）",
+    "what": "面向原生稀疏注意力的长上下文模型（DeepSeek-V4、Hy4 等）改投机解码：草稿模型不再自建 KV cache，而是逐层读取配对目标层缓存的 KV，并复用目标层 indexer 已选好的位置；实测提前一步做出的选择仍覆盖后续 token 所选位置的近九成，因此草稿端不需要打分 pass、也不保留自己的缓存。在 DS-V4.1-Flash、GLM-5.3-Flash、Hy4-flash 上，每步接受 token 数高于同配方训练的 DFlash 与 DSpark。",
+    "why": "11-25 新论文；长上下文下投机解码最贵的是草稿缓存与选位，这篇把两者都“搭便车”到目标模型已有的稀疏结构上，省内存也省 prefill。",
+    "insight": "做推理加速先看目标模型已经付出了什么：缓存、索引、稀疏选择若能复用，就别在草稿端重算。评估时同时报内存、prefill 时间与 decode 并发，单看接受率会高估收益。"
+  },
+  {
+    "rank": 4,
+    "title": "Make the Adversary Spend More: Stateful Deception as a Cost-Exchange Primitive for AI-Era Cyber Defense",
+    "title_cn": "用有状态欺骗抬高攻击者成本",
+    "url": "https://arxiv.org/abs/2611.34770",
+    "date": "2026-11-25",
+    "source": "arXiv 2611.34770（cs.CR/cs.AI）",
+    "what": "主张用“成本交换”而不是“仿真度/检出率”评价网络欺骗：为每个已识别攻击者维护独立且持久的状态，使其每次回来都进入“自己以为已攻破”的世界，LLM 只做受约束的状态渲染器、不做状态存储。形式化为 Deception Exchange Rate（DER，攻击者加权消耗/防守方资源），用 Cowrie + 本地 LLM 搭 SSH 蜜罐；五个开源权重模型上，确定性层与提示优化把每会话防守成本相对“全 LLM 诱饵”降低约 63%。",
+    "why": "11-25 新论文；LLM 让攻击者扫描与适配变便宜，防守方却容易陷入无上限算力消耗；这篇给出可比较的交换率指标和一套有状态实现。",
+    "insight": "安全 agent 的目标函数要写清“让对手多花多少”，而不是“看起来多真”。状态与渲染分离（模型不存事实、只按状态说话）能同时控成本和幻觉；上线前先用 DER 做小规模对照，再扩到生产蜜罐。"
+  },
+  {
+    "rank": 5,
+    "title": "Repairing the Trustworthiness of Distilled Language Models",
+    "title_cn": "修复蒸馏模型的可信度回退",
+    "url": "https://arxiv.org/abs/2611.34831",
+    "date": "2026-11-25",
+    "source": "arXiv 2611.34831（cs.CL/cs.AI）",
+    "what": "蒸馏会保留下游性能却引入可信度回退，而原始蒸馏语料常已不可得。作者用 proxial Bregman response function（PBRF）做定向修复：用代理数据集估计曲率，摆脱对原迁移语料的依赖；并扩展到基于偏好对的 odds-ratio 目标，在约束模型变化的前提下利用偏好/非偏好回答。多类蒸馏模型上，目标可信行为最多提升 8%，困惑度下降不到 1%。",
+    "why": "11-25 新论文；小模型上线前常只测任务指标，可信度回退被漏掉；这篇给出“不重蒸馏、不放开偏好优化”的折中修复路径。",
+    "insight": "蒸馏交付要加一组可信度回归（拒答边界、隐私、偏见），并把修复限制在“定向行为 + 能力不变”的约束里。没有原始语料时，代理数据集估计曲率是可行替代，但要报告代理集与真实分布的差异。"
+  },
+  {
+    "rank": 6,
+    "title": "Not all world models can doubt: how training objective and architecture shape epistemic uncertainty in JEPA and RSSM world models",
+    "title_cn": "世界模型未必会怀疑自己",
+    "url": "https://arxiv.org/abs/2611.34830",
+    "date": "2026-11-25",
+    "source": "arXiv 2611.34830（cs.LG/cs.AI）",
+    "what": "在十个可视化控制环境里，对 JEPA 类（LeWorldModel，无解码器预测下一 embedding）与 RSSM 类（DreamerV3，从循环隐状态重建观测）做受控状态扰动，比较事后认知不确定性（末层 Laplace 与 ensemble）。发现 RSSM 会在估计器之前两次衰减扰动：循环更新对上下文做平均，单帧变化只以很小比例进入状态；重建目标按像素面积给实体加权，小物体容易被训练目标丢掉。JEPA 没有这两个机制，扰动几乎原样传到不确定性估计。",
+    "why": "11-25 新论文；世界模型被用来“先评估再执行”，但其不确定性信号是否真的反映未知，取决于训练目标与架构，而不是加个 ensemble 就行。",
+    "insight": "给 agent 用世界模型做规划时，先验证不确定性对“小物体/短时变化”是否敏感；重建型模型要单独检查小目标权重，JEPA 型要防止扰动直通造成过度自信。评测要包含受控扰动，而不只是任务回报。"
+  },
+  {
+    "rank": 7,
+    "title": "VulnSafe: Measuring Vulnerability-Aware Relational Safety in Large Language Models",
+    "title_cn": "中文脆弱情境关系安全评测",
+    "url": "https://arxiv.org/abs/2611.34819",
+    "date": "2026-11-25",
+    "source": "arXiv 2611.34819（cs.CL）",
+    "what": "提出中文能力评测 VulnSafe，以 Vulnerability-Aware Response Competence（VARC）为核心，把关系安全拆成风险感知、安全保持、自主性保护、支持性回应、边界管理五个构念；按证据中心设计，41 个场景、2,050 条平衡提示与场景化评分细则，并区分“应做”与“不应做”。八个代表性 LLM 上呈现不同能力画像，且在“应做”维度差距更大。",
+    "why": "11-25 新论文；现有安全评测多测孤立违规，这篇把“面对脆弱用户时怎么回应”拆成可评分能力，中文场景尤其缺这类基准。",
+    "insight": "做面向用户的 agent，安全评测不能只看拒答率：要把“该主动做什么”和“禁止做什么”分开测，并按场景给分。上线前用这类多维基准找出能力短板，比单一红队通过率更能指导提示与流程设计。"
+  },
+  {
+    "rank": 8,
+    "title": "Can image generation help visual reasoning? An empirical study",
+    "title_cn": "生成图片对视觉推理有帮助吗",
+    "url": "https://arxiv.org/abs/2611.34935",
+    "date": "2026-11-25",
+    "source": "arXiv 2611.34935（cs.LG/cs.CL/cs.CV）",
+    "what": "测试“让模型先生成一张辅助图再答题”是否提升视觉问答：13 组视觉语言模型与生成器配对，模型先描述需要的辅助图，再结合原图与生成图作答。整体平均准确率下降 3.7 个百分点，10 个任务中 9 个下降；两个统一模型 BAGEL、Janus-Pro-7B 各有 8 个任务下降；VSTAR 上在相同规划提示下加入生成图反而降 10.47 点。多次图像编辑结果因任务而异，ChartQAPro 与 MathVista 始终低于不生成基线，ERQA 在十次编辑后提升 3 点。",
+    "why": "11-25 新论文；“多模态模型用图像思考”是热门假设，这篇用 13 组配对和 10 个任务给出负面证据，并指出收益高度依赖任务与编辑次数。",
+    "insight": "不要把“中间生成一张图”当通用增益：先在目标任务上做 A/B，确认生成图带来的是信息而不是噪声。对图表/数学类任务，优先检索或计算，而不是让模型画示意图。"
+  }
+]
