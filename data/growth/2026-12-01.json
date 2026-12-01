@@ -1,0 +1,56 @@
+[
+  {
+    "rank": 1,
+    "repo": "brainintelli/BioSignal-Guided-LLM-Reinforcement-Learning",
+    "url": "https://github.com/brainintelli/BioSignal-Guided-LLM-Reinforcement-Learning",
+    "stars": 360,
+    "trend": "2026-11-24 后新建，7 天内 360★（首日快照），2026-11-24 有提交",
+    "what": "研究仓库：在 Godot 生存游戏里，把离线采集的类器官（organoid）神经活动作为 LLM agent 强化学习策略的额外输入，问“在相同时间预算下，agent 是否探索出更多地形、在低血量开局能否更久存活”。配套论文《Language Model Exploration and Survival Behavior Under Offline Replay of Organoid Neural Signals》与原始数据、检查点、评测日志。",
+    "why": "11-24 建仓，7 天 360★（首日快照），11-24 有提交；把“生物神经记录当 RL 特征”放进可复现的游戏评测，前沿但也高度依赖“是否有严格对照”。",
+    "insight": "对“外部信号能否改进 agent 探索”这类主张，先看有没有固定评测器与对照（同地图、同时间预算、同随机种子）；生物/传感信号应作为附加特征而非替代策略。结论只认可测行为（覆盖率、存活时长），不接受主观解读。",
+    "image": "images/2026-12-01/brainintelli-biosignal-guided-llm-reinforcement-.jpg"
+  },
+  {
+    "rank": 2,
+    "repo": "Niruthiya04/echomind-voice-assistant",
+    "url": "https://github.com/Niruthiya04/echomind-voice-assistant",
+    "stars": 210,
+    "trend": "2026-11-26 后新建，5 天内 210★（首日快照），2026-11-30 有提交",
+    "what": "本地优先的语音助手桌面端：实时转写口语，把定稿片段嵌入并写入 SQLite + 本机向量索引的持久记忆库（带时间戳可回溯），再用“基于检索到的原话”的 RAG 问答回答；语音识别、嵌入、对话默认全部本机运行，可选装 GGUF 模型，外发需显式开启。",
+    "why": "11-26 建仓，5 天 210★（首日快照），11-30 有提交；把“语音转写 + 本地向量记忆 + 引用原话的 RAG”全放本机，隐私优先，与云端语音助手形成对照。",
+    "insight": "数字员工的“记忆”可先用 SQLite + 本地向量索引 + 可追溯到原始语料（带时间戳）实现；检索问答要引用原句而非让模型臆测；默认本地推理、任何外发走显式开关并留审计。",
+    "image": "images/2026-12-01/niruthiya04-echomind-voice-assistant.jpg"
+  },
+  {
+    "rank": 3,
+    "repo": "lifan-builds/poe2brain",
+    "url": "https://github.com/lifan-builds/poe2brain",
+    "stars": 146,
+    "trend": "2026-11-25 后新建，6 天内 146★（首日快照），2026-11-30 有提交",
+    "what": "Path of Exile 2（0.5.5）的领域知识引擎：一个 Python 3.12+ 类型化引擎，暴露 48 个 MCP 工具与 1:1 的 JSON CLI，背后是无头 PathOfBuilding-PoE2、离线 0.5.5 的 SQLite+FTS5 数据库、官方 trade2 定价、精确的工艺概率求解器与自校验 loot filter 工作室；目标是让 Claude Code/Cursor/Codex 不再把 PoE1 机制张冠李戴。",
+    "why": "11-25 建仓，6 天 146★（首日快照），11-30 有提交；用“本地权威数据 + 确定性求解 + MCP 工具”把“模型瞎编数值”换成“可复算引擎”，是垂直领域 agent 的典型范式。",
+    "insight": "垂直 agent 的正解是“MCP 工具 + 本地权威数据 + 确定性求解器”，模型只做编排不做计算；把易错的数值与规则下沉到引擎，用 FTS/结构库检索，能显著压低幻觉。接 MCP 时工具签名要窄、结果结构化。"
+  },
+  {
+    "rank": 4,
+    "repo": "yes999zc/home-mate",
+    "url": "https://github.com/yes999zc/home-mate",
+    "stars": 122,
+    "trend": "2026-11-22 后新建，9 天内 122★（首日快照），2026-11-30 有提交",
+    "what": "纯 Rust 自托管的家庭 AI 助手（小瑞）：三层“主权家庭”架构——边缘脑 hm-core 可直接跑在 ARM64 智能音箱（Echo Dot 2、256MB 小米 LX06）上做低延迟唤醒与问答，也能在 NAS/Docker 做多房间中枢；复杂长任务异步委派给“家庭主脑”（Hermes/OpenAI 兼容 agent）并在房间回播，设备级严格会话隔离、上下文可归档可清空。",
+    "why": "11-22 建仓，8 天 122★（首日快照），11-30 有提交；纯 Rust、能在 256MB 音箱上跑本地语音，外加“边缘快答 + 云端主脑异步”的分层，工程完成度少见。",
+    "insight": "IoT/语音数字员工照“边缘低延迟 + 主脑异步 + 动作后回读确认”三层设计：日常快问边缘处理，长任务异步委派并回落播报；设备级会话隔离、状态可清空可归档；对智能家居控制坚持执行后回读校验。",
+    "image": "images/2026-12-01/yes999zc-home-mate.jpg"
+  },
+  {
+    "rank": 5,
+    "repo": "andrewngcanton-gif/MCP-SuperAssistant-G",
+    "url": "https://github.com/andrewngcanton-gif/MCP-SuperAssistant-G",
+    "stars": 118,
+    "trend": "2026-11-25 后新建，6 天内 118★（首日快照），2026-11-30 有提交",
+    "what": "社区增强的 Chrome 扩展（基于 MCP SuperAssistant v0.7.3）：让网页版 Gemini 与 Google AI Studio 通过本地 MCP 工具（如 WebCodex）像编码 agent 一样读取/修改本地代码、跑构建与测试并多轮回传结果；相比原版修复了多工具并发合批、自动发送卡住、历史对话误回放，并精简工具说明省 token。v0.2.3（11-30）专修并发合批与误发送。",
+    "why": "11-25 建仓，6 天 118★（首日快照），11-30 有提交；它把“消费级网页模型”经 MCP 接进本地工程，给没有 API 预算的团队一条可用路径。",
+    "insight": "想把“网页模型”接进本地开发，MCP + 浏览器扩展是被验证的组合；工程难点在“工具结果合批、切会话不串台、保护未发送草稿”，这三点要写成状态机而不是打补丁。安全上只连可信本地工具，敏感命令需人工确认。",
+    "image": "images/2026-12-01/andrewngcanton-gif-mcp-superassistant-g.jpg"
+  }
+]

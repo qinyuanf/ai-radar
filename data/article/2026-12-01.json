@@ -1,0 +1,81 @@
+[
+  {
+    "rank": 1,
+    "title": "Initial Assessment of Anthropic's Findings on Lattice Cryptography (CIRG)",
+    "title_cn": "Anthropic 格密码结果的独立初评",
+    "url": "https://cirg.org/statements/1/",
+    "date": "2026-11-30",
+    "source": "CIRG 独立评估，Hacker News 277 分 / 177 评论",
+    "what": "密码事件评审组（CIRG）对 Anthropic 11-16 分享的格密码结果给出初评：最突出的是针对部分 module-lattice（Ring-/Module-LWE）问题的量子准多项式时间攻击；但落到 NIST 现行标准（ML-KEM、ML-DSA），该攻击需要的算力远超已知最好攻击（被形容为“银河级”），且依赖大规模量子计算，意义是渐近的。Anthropic 称未改进对主流格密码的经典攻击、也未改进对非结构化格的量子攻击，反而加强了非结构化格的后量子安全证据。建议继续推进 PQC 迁移、选最高安全等级、采用混合方案与敏捷可替换设计。",
+    "why": "11-30 发布、HN 277 分；这是前一周围绕“Anthropic 破解格密码”喧嚣的权威收敛版本——重点不是“PQC 被破”，而是“渐近意义上有新攻击、但远未威胁现行标准”。",
+    "insight": "看安全类“突破”先分清渐近结论与实际成本：把“理论加速”和“可落地攻破”分开评估。工程上坚持混合密码方案与敏捷替换，别因一次新闻就暂停 PQC 迁移；同时保留算法可替换的设计，给未来改进留空间。"
+  },
+  {
+    "rank": 2,
+    "title": "Claude and I found a dwarf planet candidate",
+    "title_cn": "我和 Claude 发现一颗矮行星候选",
+    "url": "https://www.joshuawolk.com/writing/claude-and-i-found-a-dwarf-planet-candidate",
+    "date": "2026-11-29",
+    "source": "个人博客 joshuawolk.com，Hacker News 519 分 / 194 评论",
+    "what": "作者在 Rubin 天文台 2025 年数据里发现一颗矮行星候选（约太阳系已知第 50 大天体）；分析中 Claude 模型 Fable 5.2 找出轨道代码的一个 bug，修好后用 50 亿条轨道匹配历史公开影像，命中一条——在 2013–2019 年的 13 张存档图像（DECam、CFHT）里都找到它，构成 12 年轨迹，单条轨道对所有位置拟合误差 ≤0.08 角秒。估计直径约 590km（462–707km，可能更大），轨道 32–79au、倾角 12°、周期约 410 年，已提交 Minor Planet Center，尚未命名、仍是矮行星“边缘候选”。",
+    "why": "11-29 上 HN 519 分；它展示的不是“AI 自动发现”，而是“AI 抓出人类代码 bug + 海量候选轨道穷举”这种可复用的科研工作流，且发现可由公开存档复核。",
+    "insight": "把 AI 放进科研/分析流水线，最有价值的角色常是“审阅者与穷举者”：帮人找代码/假设里的错、在海量候选中筛唯一解。落地时要保留可复核链路（公开数据、确定性算法、他人复算），并明确区分“候选”与“已确认”。"
+  },
+  {
+    "rank": 3,
+    "title": "I built an LLM where Gemini 4 wrote the initial weights as code",
+    "title_cn": "Gemini 4 用代码写出初始权重",
+    "url": "https://weights-as-code.pages.dev/",
+    "date": "2026-11-30",
+    "source": "作者博客 weights-as-code.pages.dev（Preprints 202611.3172），Hacker News 478 分 / 157 评论",
+    "what": "预印本《A Language Model Architecture Whose Initial Weights an LLM Can Write as Code》：让 LLM（Gemini 4 Neon）写一个编译器，把 31.8B token 的语料统计编译成 7.96GiB 稀疏表，占模型存储字节的 97% 以上、零梯度；只在冻结表之上用梯度训练一个 103M 参数网络。10B token、单卡训练后词级困惑度 46.4（同参数无表模型 52.1，低 11%，约等于把网络放大 1.5 倍），10 个任务零样本 +1.2 点；外加一个“编辑层”可在不训练的情况下持续加事实：1 万次 WikiBigEdit 后编辑题命中 99.9%、同义改述 97.4%、无关题 98.2% 不变，困惑度仅变动 0.003%、约 12ms/条。",
+    "why": "11-30 上 HN 478 分；它把“权重空间编程（WSP）”从“只能改小网络”推进到“LLM 写编译器生成一个语言模型的初始权重”，并给出可复现指标与可更新知识的外部编辑层，和今日多篇 WSP 论文形成呼应。",
+    "insight": "若“知识以可读可编辑的稀疏表 + 小网络外挂”成立，agent 的“记忆/知识更新”可不再靠重训：事实存为可审计记录、按条件触发注入，且增删可回滚。评估这类方案看三点：相同训练量下的困惑度、编辑的保留/泛化/不串扰、以及每条编辑的时延与可解释性。",
+    "image": "images/2026-12-01/i-built-an-llm-where-gemini-4-wrote-the-initial-.jpg"
+  },
+  {
+    "rank": 4,
+    "title": "How DoorDash reduced LLM search costs by 98% without losing accuracy",
+    "title_cn": "DoorDash 把搜索成本降 98%",
+    "url": "https://careersatdoordash.com/blog/how-doordash-reduced-llm-search-costs-by-98-without-losing-accuracy/",
+    "date": "2026-11-30",
+    "source": "DoorDash 工程博客，Hacker News 174 分 / 156 评论",
+    "what": "DoorDash 工程博客分享在不牺牲准确率的前提下把 LLM 驱动的搜索成本降低 98% 的实践（原文站点对抓取返回 403，此处只按标题层事实转述，未逐条核对内部技术细节）。核心问题是“把大模型塞进检索链路”后成本与延迟不可持续，需要在不掉准确率的前提下大幅降本。",
+    "why": "11-30 上 HN 174 分 / 156 评论；在“LLM 搜索/检索成本”成为普遍痛点的当下，98% 的降幅是很有吸引力的对标数字，讨论集中在“降的到底是什么、会不会牺牲长尾质量”。",
+    "insight": "给检索加 LLM 前先定准确率基线，再逐层压成本：能用便宜召回+精排/缓存解决的不要上大模型，把 LLM 只放在必要环节；任何“降本 X%”都要同时报告长尾与冷启动表现，并用 A/B 证明没有把成本转嫁给质量。"
+  },
+  {
+    "rank": 5,
+    "title": "We Must Pace the Frontier, Part 2",
+    "title_cn": "我们必须为前沿发展定节奏（下）",
+    "url": "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+    "date": "2026-11-30",
+    "source": "Dario Amodei 博客，Hacker News 363 分 / 718 评论",
+    "what": "Anthropic 的 Dario Amodei 发表《We Must Pace the Frontier》第二部分，主张前沿模型的发展速度要与安全能力相匹配（“为前沿定节奏”），而非一味加速；同日 HN 讨论区还链接了 CNN 关于“Anthropic 因安全顾虑暂停部分模型”的报道，讨论热度集中在“降速是否会拱手让出领先”。",
+    "why": "11-30 上 HN 363 分 / 718 条评论（当日讨论量最高之一）；在一线实验室 CEO 公开主张“主动降速”的背景下，这是理解前沿厂商安全策略与竞争博弈的一手文本。",
+    "insight": "做企业级 agent 要假设“上游模型能力与可用性会被安全策略调节”：把关键流程设计成可降级（换模型/换版本/加人工复核），不要把业务绑死在单一前沿模型的最新能力上；安全与合规评审前置到架构层，而不是上线前补。",
+    "image": "images/2026-12-01/we-must-pace-the-frontier-part-2.jpg"
+  },
+  {
+    "rank": 6,
+    "title": "People must remain in control of the future",
+    "title_cn": "人类必须始终掌控未来",
+    "url": "https://openai.com/index/people-must-remain-in-control-of-the-future",
+    "date": "2026-11-30",
+    "source": "OpenAI 官方博客（2026-11-30）",
+    "what": "OpenAI 发文提出一套“共享 AI 安全标准”的起点，目标是随着 AI 能力增强，确保人始终处于控制之中；属于方向性/治理倡议，而非具体技术规范或产品发布。",
+    "why": "11-30 官方发布；在前沿能力快速推进、监管与行业标准讨论升温时，头部厂商公开其安全治理立场，会影响后续合规预期与接口约束。",
+    "insight": "把“人在环中（human-in-the-loop）”当产品硬约束而非可选项：高风险动作默认需人工确认、关键决策留可审计记录、提供一键接管与回滚。等标准落地时，已有审计与接管能力的产品迁移成本最低。"
+  },
+  {
+    "rank": 7,
+    "title": "Netomi unlocks the agentic web for the enterprise",
+    "title_cn": "Netomi 为企业打开智能体网络",
+    "url": "https://openai.com/business/customer-stories/netomi-2026",
+    "date": "2026-11-30",
+    "source": "OpenAI 官方客户故事（2026-11-30）",
+    "what": "OpenAI 客户故事：Netomi 的 Agentic Digital Experience Studio 使用 OpenAI 的前沿模型，在每位客户探索品牌数字世界时动态塑造体验（即面向企业的“agentic web”）。属于厂商侧的企业 agent 落地案例。",
+    "why": "11-30 发布；它代表“企业把 agent 放到面向客户的一线”这一趋势，与同日 CopilotKit/AG-UI 等前端/协议侧进展互为呼应。",
+    "insight": "做面向客户的 agent，重点不是模型多强，而是“可控的个性化”：意图识别、可用工具边界、失败兜底与转人工要设计清楚；对外暴露的每个工具都要有权限与速率约束，避免 agent 被诱导越权。"
+  }
+]

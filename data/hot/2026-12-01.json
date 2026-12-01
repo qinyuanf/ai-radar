@@ -1,0 +1,57 @@
+[
+  {
+    "rank": 1,
+    "repo": "affaan-m/ECC",
+    "url": "https://github.com/affaan-m/ECC",
+    "stars": 313707,
+    "trend": "+11,678 stars/18天（对比 2026-11-13）",
+    "what": "面向 agent harness 的性能与工程化增强系统：为 Claude Code、Codex、OpenCode 等 harness 提供 skills、instincts（规则直觉）、记忆、安全与研究优先的开发范式，以插件 ecc@ecc 和 npm 包分发，宣称覆盖 7 种 harness；核心 OSS 永久 MIT，Pro 是面向私有仓的托管 GitHub App。",
+    "why": "302,029★（11-13）→ 313,707★，18 天 +11,678★，11-30 仍有提交；README 称单一维护者每周同步更新 7 个 harness，把“让 agent 做得更稳”当成一个可安装的工程系统而非一堆提示词。",
+    "insight": "给自己的数字员工做增强时，按“规则/技能/记忆/安全/审计”分层，每层独立可插拔；把 OSS 核心与托管商业版分离便于自托管。重点看它的 instincts（可执行规则）和 AgentShield 安全策略如何落地为可审计配置，而不是散落的提示词。",
+    "image": "images/2026-12-01/affaan-m-ecc.jpg"
+  },
+  {
+    "rank": 2,
+    "repo": "firecrawl/firecrawl",
+    "url": "https://github.com/firecrawl/firecrawl",
+    "stars": 213795,
+    "trend": "+11,719 stars/15天（对比 2026-11-16）",
+    "what": "给 agent 用的“知识基础设施”：把网页抓取成干净 Markdown/结构化数据，并接入 Alexandria 数据源库（公司文件、法庭记录、论文等）；同一套 SDK 支持本地单二进制（Firecrawl Local，带本地 MCP server）、云服务（加 search 与 Alexandria）和自托管服务器，另有无需 API key 的 CLI。",
+    "why": "202,076★（11-16）→ 213,795★，15 天 +11,719★，11-30 有提交；在“agent 需要读真实网页”成为刚需时，它把“抓取 + 结构化 + 数据源”打包成可直接接 MCP 的一层。",
+    "insight": "agent 的抓取层要输出“干净 Markdown/结构化”而非裸 HTML，减少 token 与解析失败；提供本地单二进制 + MCP server，能把外网抓取与内网数据统一成同一接口。接入时把“搜索、抓取、外部数据源”分开做额度与限流，避免一处故障拖垮整条检索。",
+    "image": "images/2026-12-01/firecrawl-firecrawl.jpg"
+  },
+  {
+    "rank": 3,
+    "repo": "langgenius/dify",
+    "url": "https://github.com/langgenius/dify",
+    "stars": 162178,
+    "trend": "+958 stars/15天（对比 2026-11-16）",
+    "what": "开源 LLM 应用开发平台：把 AI 工作流、RAG 管道、agent、模型管理与可观测（集成 Opik/Langfuse/Arize Phoenix）放进一个可视化工作区，Docker Compose 一条命令拉起，支持云、VPC 与自托管。",
+    "why": "161,220★（11-16）→ 162,178★，15 天 +958★，12-01 有提交；在自建内部 AI 应用的选择里，它是“工作流 + RAG + agent + 观测”一体化、且能私有化部署的默认起点之一。",
+    "insight": "搭内部 AI 应用先用“可视化编排 + 可自托管 + 带观测”的平台做骨架，把模型调用与 RAG 解耦，方便换模型不断链；RAG 质量取决于切分与评测，落地前先用自有语料做检索命中率与答案可追溯性验证，别只看 demo。",
+    "image": "images/2026-12-01/langgenius-dify.jpg"
+  },
+  {
+    "rank": 4,
+    "repo": "can1357/oh-my-pi",
+    "url": "https://github.com/can1357/oh-my-pi",
+    "stars": 40226,
+    "trend": "+1,107 stars/15天（对比 2026-11-16）",
+    "what": "把 IDE 能力内置进终端的编码 agent（Pi 的分支）：~8 万行 Rust 核心，接 60+ 模型供应商，内置 31 个工具、14 个 LSP 操作、28 个调试器（DAP）操作，支持 macOS/Linux/Windows 及 brew/bun/nix 多种安装。",
+    "why": "39,119★（11-16）→ 40,226★，15 天 +1,107★，12-01 有提交；在同体量编码 agent 里增速靠前，说明竞争力来自“工具面深度（LSP/DAP/多供应商）”而不是再套一层壳。",
+    "insight": "自研编码 agent 时优先接 LSP 拿类型与符号级信息、接 DAP 做可断点调试，比纯文本 grep 更稳；“多 provider 可切换”应作为架构默认，避免绑死单一模型。工具越多越要按风险分级放权。",
+    "image": "images/2026-12-01/can1357-oh-my-pi.jpg"
+  },
+  {
+    "rank": 5,
+    "repo": "CopilotKit/CopilotKit",
+    "url": "https://github.com/CopilotKit/CopilotKit",
+    "stars": 39066,
+    "trend": "+350 stars/15天（对比 2026-11-16）",
+    "what": "把 AI agent 放到真实用户面前的开源前端栈：为 React/Angular/Vue/React Native 与 Slack/Teams 提供 chat、生成式 UI、共享状态与 human-in-the-loop；团队同时维护被 Google、Microsoft、AWS、LangChain 等采用的 AG-UI 交互协议，并推出 CopilotKit Intelligence 做跨会话记忆与持续学习。",
+    "why": "38,716★（11-16）→ 39,066★，15 天 +350★，12-01 有提交；随着 AG-UI 被多家采用，“agent ↔ 前端”的交互正在标准化，给已有 agent 加 UI 与人工审批的成本随之下降。",
+    "insight": "前端接 agent 优先走 AG-UI 这类开放协议而非自造消息格式；把“共享状态 + human-in-the-loop + 生成式 UI”当三件套，让审批与确认在 UI 层被强制，而不是靠提示词约束。跨会话记忆要可删除、可审计。",
+    "image": "images/2026-12-01/copilotkit-copilotkit.jpg"
+  }
+]
