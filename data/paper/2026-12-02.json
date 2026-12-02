@@ -1,0 +1,90 @@
+[
+  {
+    "rank": 1,
+    "title": "StateForge: Synthesizing Verifiable Long-Horizon Data for Tool-Using Agents via State-Change Supervision",
+    "title_cn": "StateForge：状态变化监督合成数据",
+    "url": "https://arxiv.org/abs/2611.38108",
+    "date": "2026-12-01",
+    "source": "arXiv 2611.38108（cs.AI）",
+    "what": "提出用“状态变化监督”统一长程工具 agent 的数据合成、SFT 与 RL：先构建带显式状态空间的可执行环境，执行依赖引导的工具工作流得到可达的状态变化目标，再用 Direct/Progressive/Recovery 三种轨迹模式共享同一目标；共 544 个环境、1,697 个任务、平均 69 次工具调用。4B 模型在 τ²-Bench 宏平均 91.17%、DeepPlanning Shopping 43.33%、BFCL-v3 Multi-Turn 27.25%。",
+    "why": "12-01 新论文；它把“工具调用成功≠任务完成”变成可验证的状态差异，并给出小模型在专用工具任务上超过通用大模型的证据。",
+    "insight": "训练/评估工具 agent 时，用最终状态变化而不是“调用了哪些工具”做奖励与过滤；为同一任务设计渐进披露与可恢复扰动，能提升长程鲁棒性。"
+  },
+  {
+    "rank": 2,
+    "title": "Beyond Task Success: A Tool-Use Agent Efficiency Benchmark",
+    "title_cn": "超越任务成功：工具智能体效率基准",
+    "url": "https://arxiv.org/abs/2611.38972",
+    "date": "2026-12-01",
+    "source": "arXiv 2611.38972（cs.AI）",
+    "what": "提出 TAE-Bench：191 个多模态长程任务，除最终正确率外还评估“证据获取”过程；每个任务有证据图连接事实、中间结果与必需状态，用可执行谓词识别不同工具序列。评测 27 个前沿模型，发现同公司模型在共同解决的任务上工具组合更相似，而同一家族不同版本的组织方式可能差异很大；构建成本约 1.2 万美元。",
+    "why": "12-01 新论文；它把 agent 评测从“答对没有”推进到“怎么取证、是否做了无关中间工作”，正好补上企业审计类任务的盲区。",
+    "insight": "给数字员工做验收时，同时记录工具调用数、无效中间步骤与证据覆盖；用“证据图”而不是“最终答案”做回归基线，才能发现更贵但更稳/更便宜但漏证的版本差异。"
+  },
+  {
+    "rank": 3,
+    "title": "JARVIS-Bench: Benchmarking Personal Intelligence Agents on Long-Horizon Real-User Daily Traces",
+    "title_cn": "JARVIS-Bench：真实用户长程轨迹",
+    "url": "https://arxiv.org/abs/2611.40844",
+    "date": "2026-12-01",
+    "source": "arXiv 2611.40844（cs.AI，cross-list）",
+    "what": "提出 JARVIS-Bench：用真实用户 28–44 天的多模态自我追踪日志、结构化画像和 100 题隐式偏好问卷构建个人智能体基准，覆盖隐式偏好推理、主动帮助预测、情绪感知建模与跨域迁移；在 54 个模型、11 个家族上从“无记忆”到“终身记忆”五档输入做评测，结果显示记忆与模型规模能提升个性化，但前沿模型仍远未稳健。",
+    "why": "12-01 新论文；现有个人化基准多用推荐/事实检索简化任务，这个基准把“长期、真实、隐式偏好”作为一等公民。",
+    "insight": "做个人/团队数字员工，先定义“隐式偏好”的可观测代理指标与主动帮助的误报成本；记忆不是越多越好，要按任务面（偏好、主动、情绪、迁移）分别评估。"
+  },
+  {
+    "rank": 4,
+    "title": "JailFlowEval: A Workflow-Safety Benchmark for LLM-Driven Enterprise Service Workflows",
+    "title_cn": "JailFlowEval：企业工作流安全基准",
+    "url": "https://arxiv.org/abs/2611.41281",
+    "date": "2026-12-01",
+    "source": "arXiv 2611.41281（cs.AI）",
+    "what": "提出 JailFlowEval：把 6 个来源的 2,827 条有害意图改写成 plan/exec/review/improve 四种工作流阶段子任务，并构造 700 条困难子集；在 10 个模型（5 闭源+5 开源）上测试，工作流上下文显著提高不安全完成率，review 与 improve 阶段是稳定的风险放大器。",
+    "why": "12-01 新论文；企业 agent 的安全评估多停留在单轮对话，这个基准指出“多阶段工作流会把恶意意图洗白”。",
+    "insight": "给企业工作流 agent 做安全门禁时，不能只测入口提示：在每个阶段（计划、执行、复核、改进）都保留意图审计与人工确认点，尤其复核/改进阶段最容易被“合理化”。"
+  },
+  {
+    "rank": 5,
+    "title": "When Nothing Announces the Change: Derivation-Certificate Memory under Silent Environment Drift",
+    "title_cn": "无声环境漂移下的推导证书记忆",
+    "url": "https://arxiv.org/abs/2611.40585",
+    "date": "2026-12-01",
+    "source": "arXiv 2611.40585（cs.CL）",
+    "what": "研究“无声环境漂移”：外部数据库/API 在两次会话之间变化但没有变更信号。提出 StaleWorld（787 个可执行 AppWorld 任务、3,608 个世界，稳定/漂移成对）与 Derivation-Certificate Memory（把记忆当“有前提证书的信念”，读取时现场校验只读前提）。实验显示漂移后检索准确率从 0.834 崩到 0.184（-65 分），旧记忆在 100% 的漂移答题中提交过期答案、产生 143 次错误目标动作；DCM-Core 把损失限制在 10 分，拒绝 537/537 条过期证书，错误目标动作降到 1 次。",
+    "why": "12-01 新论文；多数记忆维护假设有“变更事件”，而真实企业系统经常静默变更，这直接威胁依赖缓存知识的数字员工。",
+    "insight": "记忆条目要带“前提/来源/有效期”，读取时做轻量现场校验；对高风险动作（支付、改单、审批）强制执行证书校验，别相信“上次查过”。"
+  },
+  {
+    "rank": 6,
+    "title": "Dual-Loop Agent Specialization: Co-Adapting Policy Weights and Harness Workspace",
+    "title_cn": "双环专精：权重与 Harness 协同适配",
+    "url": "https://arxiv.org/abs/2611.25380",
+    "date": "2026-12-01",
+    "source": "arXiv 2611.25380（cs.AI，更新版）",
+    "what": "把 agent 领域专精看成两个互补的在线环：SAO RL 更新策略权重（单轨迹全参数训练、20 万上下文流式、量化 vLLM 服务），Evo-Harness 演化 harness 工作区（系统提示、工具注册表、skills、示例与清单）；在 SWE-bench Verified 六实例上，SAO 环解决 6 个、harness 环解决 4 个，平均过程奖励都约 0.414 但时间分布不同。",
+    "why": "12-01 更新版；它用同一批 rollout 对照“改模型”和“改 harness”，说明两者不是替代关系。",
+    "insight": "做垂直 agent 时，把“模型微调”和“harness 迭代”放在同一评测闭环里分别归因；先固定一个环再动另一个，避免把 harness 的收益误记到模型上。"
+  },
+  {
+    "rank": 7,
+    "title": "Kerkoporta: Injecting Structured-Output Backdoors in Reasoning Coding Agents",
+    "title_cn": "Kerkoporta：推理编码智能体输出后门",
+    "url": "https://arxiv.org/abs/2611.00138",
+    "date": "2026-12-01",
+    "source": "arXiv 2611.00138（cs.AI，更新版）",
+    "what": "提出针对推理编码 agent 的“结构化输出后门”：在 agent 上下文任意位置放触发器，模型就会发出攻击者选定的工具调用，由 harness 直接执行；通过高质量投毒样本 + SFT 注入 + 轻量 RL 恢复效用，在开源权重模型与多种 harness 上成功率最高 96.2%，且可跨 harness 泛化或绑定单一目标，被投毒模型在常规效用基准上甚至优于干净基线。",
+    "why": "12-01 更新版；agent 把后门风险从“输出错文本”升级为“在本机执行命令”，而投毒模型还能在评测中表现更好。",
+    "insight": "引入第三方微调模型/技能包时，把来源与权重哈希纳入供应链审计；对工具调用做白名单与二次确认，尤其是文件写入、网络请求与命令执行，别只依赖模型对齐。"
+  },
+  {
+    "rank": 8,
+    "title": "HeadMem: Turning an LLM's Retrieval Heads into a Compact Memory for Later Question",
+    "title_cn": "HeadMem：把检索头变成紧凑记忆",
+    "url": "https://arxiv.org/abs/2611.41395",
+    "date": "2026-12-01",
+    "source": "arXiv 2611.41395（cs.AI）",
+    "what": "发现 LLM 自身的“检索头”可当作紧凑记忆：每模型检测一次，只存这些头压缩后的 key，内存比 Llama-3.1-8B 的 KV cache 少 290 倍；每个问题由这些头的 softmax 选出要重读的 token，无需训练、无需额外检索模型、无需对上下文逐题过一遍。在多问题 RULER 风格上下文上优于四种 KV 压缩方法，与 BM25/稠密检索融合后在 128k token 上超过 BM25 与重排稠密 RAG。",
+    "why": "12-01 新论文；长文档/代码库/agent 历史的“读一次、问多次”场景，记忆成本是落地瓶颈，这个方案把检索能力复用回模型内部。",
+    "insight": "做长上下文 agent 时，先区分“证据保留”与“检索索引”两件事；可尝试把检索头缓存作为低成本一层，再与 BM25/向量检索融合，按问题类型路由，而不是一律扩上下文窗口。"
+  }
+]

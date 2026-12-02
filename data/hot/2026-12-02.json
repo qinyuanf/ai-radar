@@ -1,0 +1,57 @@
+[
+  {
+    "rank": 1,
+    "repo": "bytedance/deer-flow",
+    "url": "https://github.com/bytedance/deer-flow",
+    "stars": 86041,
+    "trend": "+1,045 stars/27天（对比 2026-11-05）",
+    "what": "字节跳动开源的 super agent harness（2.0 为完全重写），把子智能体、记忆、沙箱与可扩展 skills 编排在一起，面向深度研究、编码与内容生成；配套 LLM Space 桌面工具可逐步检查 harness、回放失败并跑基准。",
+    "why": "11-05 的 84,996★ 到今天 86,041★，27 天 +1,045★；12-02 仍有提交，2.0 已取代 1.x 成为主线。",
+    "insight": "别再把 agent 当单模型调用：把子智能体、记忆、沙箱、skills 四层拆开，用可回放的 harness 观察每一步；评估时固定模型、只换 harness，才能判断收益来自编排还是模型。",
+    "image": "images/2026-12-02/bytedance-deer-flow.jpg"
+  },
+  {
+    "rank": 2,
+    "repo": "infiniflow/ragflow",
+    "url": "https://github.com/infiniflow/ragflow",
+    "stars": 95024,
+    "trend": "+1,049 stars/21天（对比 2026-11-11）",
+    "what": "开源 RAG 引擎，2026-11-06 发布 1.0.0，把检索增强与 Agent 能力融合成“上下文引擎”，提供 agent 模板与文档级 Knowledge Compilation（Wiki、图谱、树、PageIndex、思维导图、时间线与 Skills）。",
+    "why": "11-11 的 93,975★ 到 95,024★，21 天 +1,049★；12-01 有提交。1.0 把 RAG 从“切片+向量检索”推向可编译、可被 agent 复用的上下文层。",
+    "insight": "做企业知识接入时，先用“文档→结构化知识对象（图谱/树/页面索引）→agent 可调用技能”这条链路验收，而不是只看召回率；RAG 的上限常由文档解析与结构保留决定。",
+    "image": "images/2026-12-02/infiniflow-ragflow.jpg"
+  },
+  {
+    "rank": 3,
+    "repo": "OpenHands/OpenHands",
+    "url": "https://github.com/OpenHands/OpenHands",
+    "stars": 94699,
+    "trend": "+2,031 stars/27天（对比 2026-11-05）",
+    "what": "自托管的编码智能体控制中心 Agent Canvas：可运行 OpenHands、Claude Code、Codex、Gemini、OpenCode 等 ACP 兼容 agent，支持本地、Docker、VM、云多种后端，并把日常任务做成可编排的 automation（如把 GitHub issue 拆成任务、报表发 Slack）。",
+    "why": "11-05 的 92,668★ 到 94,699★，27 天 +2,031★；12-02 有提交，从单一 agent 转向“多 agent + 多运行时”的控制面。",
+    "insight": "数字员工的运行时应该与 agent 实现解耦：统一会话、任务、权限与审计放在控制面，底层可切换不同 harness；先做 ACP/标准接口适配，再做多后端调度。",
+    "image": "images/2026-12-02/openhands-openhands.jpg"
+  },
+  {
+    "rank": 4,
+    "repo": "D4Vinci/Scrapling",
+    "url": "https://github.com/D4Vinci/Scrapling",
+    "stars": 107485,
+    "trend": "+14,559 stars/29天（对比 2026-11-03）",
+    "what": "Python 爬虫框架，覆盖 HTTP 抓取、隐身浏览器、JS 渲染、Cloudflare Turnstile 处理、自适应元素定位、并发爬虫、代理轮换与断点续爬，并通过 MCP server 与 Agent Skill 直接给 AI agent 使用。",
+    "why": "11-03 的 92,926★ 到 107,485★，29 天 +14,559★；12-01 有提交，是样本里增速最快的仓库之一，说明“给 agent 稳定取网页”是刚需。",
+    "insight": "给 agent 接网页时，把“取数”做成独立能力层：选择器自适应、失败重试、代理与限速、结构化导出都应由框架兜底；别让每个 agent 自己写 Playwright，维护成本会失控。",
+    "image": "images/2026-12-02/d4vinci-scrapling.jpg"
+  },
+  {
+    "rank": 5,
+    "repo": "cheaper-inference/OmniRoute",
+    "url": "https://github.com/cheaper-inference/OmniRoute",
+    "stars": 91681,
+    "trend": "+7,691 stars/29天（对比 2026-11-03）",
+    "what": "MIT 许可的 AI 网关：一个 OpenAI 兼容端点聚合 375 家提供商（仓库称其中 150+ 有免费额度）、1,400+ 模型，并提供配额看板；README 称按共享配额去重后单账号每月约 90M 免费 token。",
+    "why": "11-03 的 83,990★ 到 91,681★，29 天 +7,691★；12-02 有提交。免费额度聚合类项目在涨，反映团队在压 agent 推理成本。",
+    "insight": "多供应商网关适合做成本与可用性兜底，但免费额度有条款与稳定性风险：生产上保留可切换的付费主通道，网关只做路由、限额与观测，不把业务逻辑绑死在某家免费层。",
+    "image": "images/2026-12-02/cheaper-inference-omniroute.jpg"
+  }
+]

@@ -1,0 +1,83 @@
+[
+  {
+    "rank": 1,
+    "title": "Amazon Ergo: A fast, cost-effective open-weights model",
+    "title_cn": "亚马逊 Ergo：快速低成本的开源权重模型",
+    "url": "https://www.aboutamazon.com/amazon-ergo",
+    "date": "2026-12-01",
+    "source": "Amazon 官方博客，Hacker News 944 分 / 398 评论",
+    "what": "亚马逊发布开源权重模型 Ergo，面向软件工程与 agentic workflow，强调速度快、成本低；官方称其在美国开源权重模型中 7 项编码基准全部第一，DeepSWE 74.2 排第二（Kimi K3.1 Pro 77.9），AutomationBench-AA 70.0 排第二，Terminal-Bench Science 0.1 为 21.3 排第四。",
+    "why": "12-01 发布，HN 944 分 / 398 评论；开源权重模型开始在 agent 编码基准上逼近闭源前沿，同时把“可自托管、可用自有数据定制”作为卖点。",
+    "insight": "选型时把“开源权重”当作部署与数据主权选项，而不是单纯看榜单：先在自己的工具链上复现 DeepSWE/AutomationBench 类任务，再比较单位任务成本与微调后的收益。",
+    "image": "images/2026-12-02/amazon-ergo-a-fast-cost-effective-open-weights-m.jpg"
+  },
+  {
+    "rank": 2,
+    "title": "A Visual Guide to Agent Harnesses",
+    "title_cn": "Agent Harness 可视化指南",
+    "url": "https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-agent-harnesses",
+    "date": "2026-11-30",
+    "source": "Maarten Grootendorst 通讯，Hacker News 438 分 / 75 评论",
+    "what": "一篇图解文章，比较 Pi、OpenCode、Hermes、OpenClaw 四种 agent harness 的设计哲学：同一个 LLM 放进去会得到四个不同 agent——Pi 极简、OpenCode 用共享服务端接多客户端、Hermes 把 skills 回流到记忆、OpenClaw 支持 30+ 聊天渠道。",
+    "why": "11-30 发布，HN 438 分 / 75 评论；它把“harness 决定 agent 行为”讲成了可对照的结构差异，而不是泛泛的框架推荐。",
+    "insight": "选 harness 前先列出必须能力（多客户端、技能回流、渠道覆盖、沙箱），再用同一模型跑同一任务做 A/B；不要用“功能列表”代替行为评测。",
+    "image": "images/2026-12-02/a-visual-guide-to-agent-harnesses.jpg"
+  },
+  {
+    "rank": 3,
+    "title": "Claude 5-minute prompt cache vs GPT 30-minute cache: the cost of pauses",
+    "title_cn": "Claude 与 GPT 提示缓存成本差",
+    "url": "https://www.requesty.ai/blog/claude-5-minute-prompt-cache",
+    "date": "2026-12-01",
+    "source": "Requesty 博客，Hacker News 332 分 / 143 评论",
+    "what": "Requesty 基于 10-24 至 11-22 的 30 天编码 agent 流量分析：23.1% 的流量落在 5–30 分钟的停顿区间，Claude 因 5 分钟缓存过期损失了 15.2% 的账单，GPT 仅 0.8%；文中还给出 5–10 分钟区间比隔夜更贵等具体成本曲线。",
+    "why": "12-01 发布，HN 332 分 / 143 评论；多 agent/长会话把“人类停顿”变成了可观的缓存成本，而定价页通常不写这一项。",
+    "insight": "给 agent 做成本模型时，把用户思考/审批停顿计入缓存失效：对长会话设置保活或分段重放，按任务时长选缓存窗口；评估供应商要看“停顿分布下的有效单价”，不是标价。",
+    "image": "images/2026-12-02/claude-5-minute-prompt-cache-vs-gpt-30-minute-ca.jpg"
+  },
+  {
+    "rank": 4,
+    "title": "Finding and fixing an 18-year-old vulnerability in server firmware",
+    "title_cn": "发现并修复服务器固件中潜伏 18 年的漏洞",
+    "url": "https://www.anthropic.com/research/server-firmware-vulnerability",
+    "date": "2026-11-30",
+    "source": "Anthropic 研究博客（2026-11-30）",
+    "what": "Anthropic Frontier Red Team 用未公开的内部研究模型审计 EDK II（多数服务器固件的基础），发现并协助修复潜伏 18 年的漏洞 CVE-2026-97631，并在参考固件上复现；文章说明漏洞机理、可利用性与修复扩散可能需要数月。",
+    "why": "11-30 发布；这是“AI 做安全审计”从演示走向真实 CVE 的案例，且暴露了固件供应链修复慢的结构性问题。",
+    "insight": "把 AI 审计定位为“发现加速器”而非“修复闭环”：发现后仍需人工验证、厂商协调与部署跟踪；内部应记录从发现到补丁落地的 SLA，否则漏洞会被“已发现”掩盖。",
+    "image": "images/2026-12-02/finding-and-fixing-an-18-year-old-vulnerability-.jpg"
+  },
+  {
+    "rank": 5,
+    "title": "Accurate scientific data curation and citation verification with Google Antigravity",
+    "title_cn": "Antigravity 科研数据与引文核验",
+    "url": "https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/",
+    "date": "2026-12-01",
+    "source": "Google DeepMind 博客（2026-12-01）",
+    "what": "Google DeepMind 在 Antigravity 推出 Scientific Literature 插件，含 Dataset Curator（跨 PDF/图表/补充材料抽取数据并逐条回链来源）和 Citation Checker（对照 CrossRef/OpenAlex 查参考文献是否存在，并判断引文是否真的支持论点）；在 12 个专家基准、1,036 篇论文上，Gemini 4 Carbon 达 0.65 F1、约 $1.05/篇，Neon 0.63 F1、约 $0.38/篇；引文存在性检查精确率 90.2%、召回 70.1%。",
+    "why": "12-01 发布；它把“可溯源”做成 agent 的硬约束（每个抽取值带页码/图表坐标，验证器确定性校验），而不是让模型自证。",
+    "insight": "做企业文档 agent 时，要求每个结论带可点击的原文位置，并用确定性校验器复核；把“引用存在”和“引用支持论点”分开评估，前者可自动化，后者仍需人审。"
+  },
+  {
+    "rank": 6,
+    "title": "OpenAI and AWS expand partnership at re:Invent",
+    "title_cn": "OpenAI 与 AWS 扩大合作",
+    "url": "https://openai.com/index/openai-aws-reinvent-2026",
+    "date": "2026-12-01",
+    "source": "OpenAI 官方博客（2026-12-01）",
+    "what": "OpenAI 与 AWS 扩大合作：Cyber 模型上 Amazon Bedrock，Codex 可在 Bedrock 使用，Bedrock Managed Agents for OpenAI 进入公测；向符合条件的客户提供最高 2,500 万美元 AWS credits（每家 5 万），JPMorgan Chase 用其做红队与渗透测试。",
+    "why": "12-01 发布；OpenAI 在 Bedrock 上不到 6 个月增长快于其他供应商，说明企业更愿意在既有云与合规边界内消费前沿模型。",
+    "insight": "企业落地 agent 时，优先复用现有云的市场、结算与安全边界；把模型调用、agent 运行时、漏洞验证串在同一条云内链路，能减少数据出域与采购摩擦。"
+  },
+  {
+    "rank": 7,
+    "title": "Hetzner Inference API",
+    "title_cn": "Hetzner 推理 API",
+    "url": "https://www.hetzner.com/ai/inference-api/",
+    "date": "2026-12-01",
+    "source": "Hetzner 官网，Hacker News 533 分 / 174 评论",
+    "what": "Hetzner 在欧盟上线 OpenAI/Anthropic 兼容的推理 API，提供 GLM 5.3（753B，1M 上下文）、GLM 5.3 Flash（320B，支持图像）、Kolibri 1（78B）与 BGE M3 嵌入；价格按百万 token 计，GLM 5.3 Flash 输入 €0.10/输出 €0.40，Kolibri 1 输入 €0.07/输出 €0.28，零数据保留、单 token 默认 €10 消费上限。",
+    "why": "12-01 登上 HN（533 分 / 174 评论）；欧洲托管 + 开源权重 + 低价，给“数据不出境”与成本敏感场景提供了新的默认选项。",
+    "insight": "对成本敏感的批处理/离线 agent，把“托管在哪个法域、是否零保留、是否兼容 OpenAI 协议”作为与价格同级的选型项；先用 1% 流量做影子对比，再迁移主链路。"
+  }
+]

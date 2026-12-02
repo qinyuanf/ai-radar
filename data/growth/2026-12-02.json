@@ -1,0 +1,57 @@
+[
+  {
+    "rank": 1,
+    "repo": "nexu-io/opengame",
+    "url": "https://github.com/nexu-io/opengame",
+    "stars": 4565,
+    "trend": "2026-11-25 后新建，7 天内 4,565★（首日快照），2026-12-02 有提交",
+    "what": "开源 Super Game Agent：把 DeepSeek(DSH)、Claude Code、Codex、Gemini 等编码 agent 变成 Unity/Unreal 游戏工作室，提供 25 个可玩模板、逻辑校验、平衡模拟与无头试玩，并可发布到 8 个游戏平台或导出 9:16 试玩广告。",
+    "why": "2026-11-25 新建，7 天 4,565★，12-02 仍有提交；它把“agent 产物”直接接到发布与变现链路，而不是停在 demo。",
+    "insight": "评估“agent 能否交付”时，把验收点放在可执行产物与发布链路（构建、试玩、平台合规），而不是生成代码的观感；模板化起点能显著降低 agent 的自由度与返工。",
+    "image": "images/2026-12-02/nexu-io-opengame.jpg"
+  },
+  {
+    "rank": 2,
+    "repo": "DeadInternetStudios/100x-engineer-skill",
+    "url": "https://github.com/DeadInternetStudios/100x-engineer-skill",
+    "stars": 3277,
+    "trend": "2026-11-23 后新建，9 天内 3,277★（首日快照），2026-12-01 有提交",
+    "what": "面向 Claude Code/Codex/Cursor 的 agent skill，把提示词转成经形式化验证的生产代码；作者称用它在生产每月提交 1,000+ PR、回滚率低于 2%，仓库带 CI 与安全评分。",
+    "why": "2026-11-23 新建，9 天 3,277★，12-01 有提交；它把“形式化验证”塞进 agent 日常编码流程，而不只是写规格文档。",
+    "insight": "对高风险改动，先让 agent 产出可检查的不变量/规格，再生成实现并跑验证；把“验证通过”作为合并门禁，比让 agent 自评“已完成”可靠。",
+    "image": "images/2026-12-02/deadinternetstudios-100x-engineer-skill.jpg"
+  },
+  {
+    "rank": 3,
+    "repo": "sherwinvishesh/clara",
+    "url": "https://github.com/sherwinvishesh/clara",
+    "stars": 562,
+    "trend": "2026-11-26 后新建，6 天内 562★（首日快照），2026-12-01 有提交",
+    "what": "给编码 agent 用的项目管理工具：看板是仓库里的 Markdown 文件，无服务器/数据库/账号；人和 agent 通过 CLI 或 MCP（19 个工具）认领工单，agent 在各自 git worktree 里干活并提交评审，旁边还有一份随工单维护的项目 wiki。",
+    "why": "2026-11-26 新建，6 天 562★，12-01 有提交；把多 agent 并行协作的状态放进 Git，而不是另建一套 SaaS。",
+    "insight": "多 agent 并行时，任务状态与代码必须放在同一版本体系里：用 Markdown 工单 + 独立 worktree + 统一评审入口，能避免“agent 各自为战、合并时才发现冲突”。",
+    "image": "images/2026-12-02/sherwinvishesh-clara.jpg"
+  },
+  {
+    "rank": 4,
+    "repo": "itsthecsguy/ratchet",
+    "url": "https://github.com/itsthecsguy/ratchet",
+    "stars": 331,
+    "trend": "2026-11-28 后新建，4 天内 331★（首日快照），2026-12-01 有提交",
+    "what": "Rust 写的 agent skill 静态检查与运行时管控工具：把 CLAUDE.md、AGENTS.md、SKILL.md 里的约束变成确定性规则，毫秒级 lint（35k 文件仓库约 36ms），并在工具调用前约 1.8ms 拦截禁止命令、越权写入、敏感读取与跳过测试等行为。",
+    "why": "2026-11-28 新建，4 天 331★，12-01 有提交；它不靠 LLM 判断，而是把 agent 的行为约束做成可执行、可审计的规则。",
+    "insight": "把 agent 的“禁止事项”从提示词移到确定性执行层：能用静态规则拦截的（命令、路径、写入、测试跳过）就不要交给模型自觉；审计日志与规则版本一起管。",
+    "image": "images/2026-12-02/itsthecsguy-ratchet.jpg"
+  },
+  {
+    "rank": 5,
+    "repo": "langchain-samples/Persistent-Agent",
+    "url": "https://github.com/langchain-samples/Persistent-Agent",
+    "stars": 195,
+    "trend": "2026-11-24 后新建，8 天内 195★（首日快照），2026-11-30 有提交",
+    "what": "基于 LangChain Managed Deep Agents 的常驻 Slack 助手模板：为每个用户维护个人记忆与目标，后台运行研究/评审子 agent，夜间“dreaming”任务清理并压缩记忆，支持 playbook、浏览器操作与 Gmail/GitHub/Slack/Linear 等工具。",
+    "why": "2026-11-24 新建，8 天 195★，11-30 有提交；它把“always-on 数字同事”拆成记忆、目标、后台任务、渠道线程四个可复用部件。",
+    "insight": "做常驻数字员工，先设计记忆的写入/压缩/遗忘周期（夜间 consolidation）与目标状态机；再谈多工具接入，否则上下文会随运行时长失控。",
+    "image": "images/2026-12-02/langchain-samples-persistent-agent.jpg"
+  }
+]
