@@ -1,0 +1,56 @@
+[
+  {
+    "rank": 1,
+    "repo": "alesha-pro/llm.asm",
+    "url": "https://github.com/alesha-pro/llm.asm",
+    "stars": 5023,
+    "trend": "2026-11-25 后新建，8 天内 5,023★；首日快照，2026-12-02 有提交",
+    "what": "100% 纯 x86-64 NASM 汇编实现的一组“AI 放进不该放的地方”项目：12 KB 的 Qwen3-0.6B 推理、22 KB 的可引导裸机 OS、32 KB 从零写的 Mini-GPT 训练器（带盲文 TUI），零 C、零 libc、零依赖；还包含 528 KB 的裸机 GPU 引擎（Qwen3.6-35B-A3B）。",
+    "why": "2026-11-25 新建，8 天 5,023★，12-02 仍有提交；用极小二进制在裸金属上跑推理，把“推理栈到底有多重”这个问题推到极致。",
+    "insight": "评估推理栈开销时，把“依赖与运行时体积”当一等指标；这类极限实现能帮你判断哪些抽象是真必要、哪些只是框架负担，从而在边缘/嵌入式场景做裁剪。",
+    "image": "images/2026-12-03/alesha-pro-llm-asm.jpg"
+  },
+  {
+    "rank": 2,
+    "repo": "xuliang2024/wechat-notify-agent",
+    "url": "https://github.com/xuliang2024/wechat-notify-agent",
+    "stars": 257,
+    "trend": "2026-11-30 后新建，3 天内 257★；首日快照，2026-12-01 有提交",
+    "what": "自托管的企业微信推送与个人微信通知网关（Server酱/PushPlus 的开源替代）：填一次企业微信应用凭据拿 API Key，之后 Claude Code、Codex、Cursor、CI/CD 或定时任务用一条 HTTP 请求就能把结果推送到个人微信，支持 Docker 一键部署。",
+    "why": "2026-11-30 新建，2 天 257★；长任务与定时自动化的“结果送达”是高频刚需，而官方通道比公众号方案门槛更低。",
+    "insight": "自动化任务要有独立于模型的送达通道；把“执行”和“通知”解耦成 webhook 网关，任务失败/成功都能推，避免结果只留在终端里。",
+    "image": "images/2026-12-03/xuliang2024-wechat-notify-agent.jpg"
+  },
+  {
+    "rank": 3,
+    "repo": "shifulegend/claude-ready",
+    "url": "https://github.com/shifulegend/claude-ready",
+    "stars": 143,
+    "trend": "2026-11-28 后新建，5 天内 143★；首日快照，2026-11-29 有提交",
+    "what": "一个 Claude Code 手动技能 /claude-ready：审计任意仓库并生成精简的 CLAUDE.md、按路径分域的 .claude/rules/，以及 .claude/settings.json 里的权限与 hooks；只做每个项目都要重复的初始化与配置审计，不重复 Claude Code 已有工作流。",
+    "why": "2026-11-28 新建，1 天 143★；说明团队开始把“agent 工程规范”本身做成可复用的技能。",
+    "insight": "把仓库初始化规范（规则、权限、hooks）沉淀成一键技能，能显著降低新项目的 agent 配置漂移；权限与 hooks 要按路径分域，避免全局放开。"
+  },
+  {
+    "rank": 4,
+    "repo": "op7418/guizang-magi2-skill",
+    "url": "https://github.com/op7418/guizang-magi2-skill",
+    "stars": 107,
+    "trend": "2026-11-25 后新建，8 天内 107★；首日快照，2026-11-25 有提交",
+    "what": "歸藏的 MAGI-2 Agent Skill：打通 Video to Code（先花几毛钱生成参考视频，再让 AI 写出一镜到底的滚动交互网页）与 Code to Video（先用代码预演动作，再交给 MAGI-2 重绘成水墨/3D 成片），内置 MAGI-2 提示词优化与 LibTV MCP 修复。",
+    "why": "2026-11-25 新建，107★；它把“代码可控”与“视频质感”接起来，给出便宜的混合创作路径。",
+    "insight": "创意任务可先低成本出参考物，再让代码模型对齐实现；关键是保留“可改的中间态”（代码灰盒），而不是直接对最终视频反复抽卡。",
+    "image": "images/2026-12-03/op7418-guizang-magi2-skill.jpg"
+  },
+  {
+    "rank": 5,
+    "repo": "123zhaozheng/SlideForge",
+    "url": "https://github.com/123zhaozheng/SlideForge",
+    "stars": 96,
+    "trend": "2026-11-26 后新建，7 天内 96★；首日快照，2026-12-01 有提交",
+    "what": "一个 agent 优先的 PPT 生成技能：把文档、想法或扁平 AI 幻灯片，通过多批 AI 组件图与 OOXML 分层重建，转成 100% 原生可编辑的 .pptx；每个文本框、渐变卡片、边框、连接线都是独立原生对象，并用真实 PowerPoint/LibreOffice 渲染校验。",
+    "why": "2026-11-26 新建，5 天 96★，12-01 仍有提交；它解决“AI 生成 PPT 不可编辑”的痛点。",
+    "insight": "文档类交付物要以“能否在目标软件里继续编辑”为验收标准；用原生格式分层重建，比导出图片/PDF 更利于后续人工接手。",
+    "image": "images/2026-12-03/123zhaozheng-slideforge.jpg"
+  }
+]

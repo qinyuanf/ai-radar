@@ -1,0 +1,57 @@
+[
+  {
+    "rank": 1,
+    "repo": "unclecode/crawl4ai",
+    "url": "https://github.com/unclecode/crawl4ai",
+    "stars": 88408,
+    "trend": "+1,214 stars/22天（对比 2026-11-11）",
+    "what": "Crawl4AI 的开源爬虫内核（Apache-2.0），把网页转成干净 Markdown 供 RAG、抽取结构化 JSON 或做实时搜索；官方同时运营同源的 Crawl4AI Cloud 托管 API 与 MCP 接入，可给 Claude Code、Cursor、Codex 提供网页抓取能力，也支持自托管。",
+    "why": "11-11 的 87,194★ 到 88,408★，22 天 +1,214★；11-30 有提交，仓库已把“云 API + 开源内核 + MCP”打包成 agent 直接可用的取数层。",
+    "insight": "给 agent 接网页时先固定“页面→Markdown/结构化 JSON”的清洗口径，再谈检索；自托管内核与托管 API 同源时，可以先用 API 验证抽取质量，再决定是否私有化部署。",
+    "image": "images/2026-12-03/unclecode-crawl4ai.jpg"
+  },
+  {
+    "rank": 2,
+    "repo": "lobehub/lobehub",
+    "url": "https://github.com/lobehub/lobehub",
+    "stars": 86372,
+    "trend": "首日快照：总 86,372★，2026-12-02 有提交",
+    "what": "LobeHub 把定位改为“团队里的超级智能体”：把 super-agent 加进团队已经在用的聊天里，让它们自行承接任务并按周改进；仓库同时覆盖 agent 协作、skill、任务管理与 MCP 等主题。",
+    "why": "12-02 有提交，星数 86,372★；组织方式从“个人 AI 客户端”转向“团队常驻 agent 成员”，与今年 agent harness 化趋势一致。",
+    "insight": "数字员工要进团队工作流，关键不是多一个聊天入口，而是把任务认领、进度和技能沉淀接进现有群聊与任务系统；先做“能接单、可追溯”的常驻 agent，再扩能力。",
+    "image": "images/2026-12-03/lobehub-lobehub.jpg"
+  },
+  {
+    "rank": 3,
+    "repo": "OpenMontageInc/OpenMontage",
+    "url": "https://github.com/OpenMontageInc/OpenMontage",
+    "stars": 85121,
+    "trend": "首日快照：总 85,121★，2026-12-01 有提交",
+    "what": "开源的 agentic 视频制作系统：12 条制作流水线、100+ 工具、700+ agent skill 与制作知识文件，把 Claude/Cursor/Copilot 等编码 agent 变成完整视频工作室，用自然语言完成调研、脚本、素材生成、剪辑与合成。",
+    "why": "2026-03-29 建仓，11-30 起热度抬升，12-01 有提交；它把“agent 产出”直接接到成片交付，而不是停在脚本或 demo。",
+    "insight": "多阶段创意任务要拆成可检查的流水线（脚本→素材→剪辑→合成），每个阶段留可回滚产物；用“成品能否直接交付”当验收线，而不是看单步生成效果。",
+    "image": "images/2026-12-03/openmontageinc-openmontage.jpg"
+  },
+  {
+    "rank": 4,
+    "repo": "headroomlabs-ai/headroom",
+    "url": "https://github.com/headroomlabs-ai/headroom",
+    "stars": 81397,
+    "trend": "+2,077 stars/22天（对比 2026-11-11）",
+    "what": "在内容进入 LLM 前压缩工具输出、日志、文件和 RAG 片段：官方实测编码 agent 输入 token 减少 21%~57%，重复 JSON 数组与日志行减少 90%+，散文几乎不压；以库、代理和 MCP server 三种形态提供（PyPI/npm 包名 headroom-ai），压缩在本机完成。",
+    "why": "11-11 的 79,320★ 到 81,397★，22 天 +2,077★；12-03 仍有提交，说明“上下文工程”正从提示技巧变成独立基础设施层。",
+    "insight": "把上下文压缩做成 agent 的独立中间层，先压工具输出与日志这类高冗余结构化内容，别指望压散文；上线前用同一批任务对比“压缩前后答案一致率与 token 成本”再放量。",
+    "image": "images/2026-12-03/headroomlabs-ai-headroom.jpg"
+  },
+  {
+    "rank": 5,
+    "repo": "mem0ai/mem0",
+    "url": "https://github.com/mem0ai/mem0",
+    "stars": 69961,
+    "trend": "+824 stars/15天（对比 2026-11-18）",
+    "what": "面向 agent 的长期记忆层：以可插拔记忆基础设施提供跨会话持久上下文；README 给出 2026-04 新记忆算法的基准（LoCoMo 92.5、LongMemEval 94.4、BEAM 1M 64.1），采用单次 ADD-only 抽取，记忆只累加不覆盖，托管平台含开源 SDK 不具备的专有优化。",
+    "why": "11-18 的 69,137★ 到 69,961★，15 天 +824★；11-27 有提交，记忆层开始用标准基准而不是“感觉记住了”来证明效果。",
+    "insight": "给数字员工加记忆时，先定“记什么、何时读、怎么评”三件事，并用 LoCoMo/LongMemEval 这类基准做回归；注意托管版与开源 SDK 的能力差，别拿厂商分数直接当自建预期。",
+    "image": "images/2026-12-03/mem0ai-mem0.jpg"
+  }
+]

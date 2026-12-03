@@ -1,0 +1,81 @@
+[
+  {
+    "rank": 1,
+    "title": "CellGemma: Predicting cell responses to help accelerate cancer research",
+    "title_cn": "CellGemma：预测细胞反应助力癌症研究",
+    "url": "https://deepmind.google/models/gemma/cellgemma/",
+    "date": "2026-12-01",
+    "source": "Google DeepMind（Gemma），Hacker News 564 分 / 112 评论",
+    "what": "Google DeepMind 的 CellGemma 预测细胞受处理后基因表达的上下调变化，输出相对群体平均偏移的基因清单，用来刻画哪些细胞耐受治疗或激活备用存活通路；官方称在其研究的 32 项基准评测中，它是唯一全面超过群体平均的模型，并提供 Hugging Face、Colab 与 Google AI Edge 入口。",
+    "why": "12-01 发布并登上 Hacker News 564 分 / 112 评论；它把“相对群体平均的增益”作为模型价值门槛，而不是只看单点评测。",
+    "insight": "做预测型能力时，先把“群体平均/历史基线”设成硬门槛，稳定超过基线才接入；同时优先选能导出、可本地部署的小模型，便于私有数据场景。"
+  },
+  {
+    "rank": 2,
+    "title": "The demand for frontier intelligence",
+    "title_cn": "对前沿智能的需求",
+    "url": "https://openai.com/index/the-demand-for-frontier-intelligence",
+    "date": "2026-12-02",
+    "source": "OpenAI 官方博客",
+    "what": "OpenAI 公布使用数据：业务用户对大型推理模型的请求量是 7 个月前的 3 倍；技术领域用户使用前沿模型更频繁；GDPval 基准表现提升更快的前沿模型，使用量增长也更快。",
+    "why": "12-02 官方发布；它把“前沿模型需求”与可量化的基准提升挂钩，说明业务侧正把更难的任务交给推理模型。",
+    "insight": "做容量与成本规划时，按“推理模型请求量 7 个月 3 倍”这类增速预留预算与限流；把高价值难任务路由到推理模型，并单独计量其 token 成本。"
+  },
+  {
+    "rank": 3,
+    "title": "Anthropic suspended us in the busiest week of the year",
+    "title_cn": "在最忙的一周被 Anthropic 暂停",
+    "url": "https://weli.dev/blog/anthropic-suspended-us-in-the-most-critical-time-of-the-year/",
+    "date": "2026-12-01",
+    "source": "Weli 博客，Hacker News 501 分 / 364 评论",
+    "what": "一家为电商做客服 agent 的创业公司称，黑色星期五后最忙的一周，其依赖的 claude-opus-5-5 被 Anthropic 以使用政策为由对该组织暂停，所有请求返回同一句 suspended 提示；起因疑似固定测试对话套件多次运行并由模型打分被判定为蒸馏，事前只给 24 小时申诉窗口。",
+    "why": "12-01 发布，Hacker News 501 分 / 364 评论；它暴露 agent 业务对单一模型供应商的强依赖，以及“评测流量”被风控误判的现实风险。",
+    "insight": "生产 agent 要准备多供应商回退与快速切换；固定评测集高频重跑会触发蒸馏风控，应保留用途说明、限频并区分评测与线上流量。",
+    "image": "images/2026-12-03/anthropic-suspended-us-in-the-busiest-week-of-th.jpg"
+  },
+  {
+    "rank": 4,
+    "title": "Anthropic and OpenAI should release their secret internal models",
+    "title_cn": "两家实验室应公开内部模型",
+    "url": "https://www.dwarkesh.com/p/no-internal-external-gap",
+    "date": "2026-12-02",
+    "source": "Dwarkesh Podcast，Hacker News 520 分 / 340 评论",
+    "what": "Dwarkesh Patel 的评论文章主张：如果 Anthropic 与 OpenAI 声称公开模型与内部模型之间没有能力差距，就应把内部模型公开出来接受外部评测（文章 slug 为 no-internal-external-gap）。",
+    "why": "12-02 登上 Hacker News，520 分 / 340 评论；争论焦点是“内部-外部差距”能否被外部独立验证。",
+    "insight": "选模型与写评测时坚持可复现：要求评测口径、版本与数据可被第三方重跑；无法复现的“内测更强”结论不进入选型决策。"
+  },
+  {
+    "rank": 5,
+    "title": "OpenAI and Salesforce expand partnership to bring Salesforce workflows to ChatGPT and dots",
+    "title_cn": "OpenAI 与赛富时扩大合作",
+    "url": "https://openai.com/index/expanding-our-salesforce-partnership",
+    "date": "2026-12-02",
+    "source": "OpenAI 官方博客",
+    "what": "OpenAI 与 Salesforce 扩大合作：团队可在 ChatGPT 与 dots 中直接使用 Salesforce 工作流，Salesforce 也会用 OpenAI 模型构建更多产品并扩大 ChatGPT 与 Codex 的使用，沿用既有的 Salesforce 权限与管控。",
+    "why": "12-02 官方发布；企业 agent 的落地路径从“新入口”转向“嵌进已有业务系统与权限体系”。",
+    "insight": "企业内 agent 接入优先复用目标系统的权限与审计模型，把 agent 当现有系统的调用方，而不是另建账号与授权。"
+  },
+  {
+    "rank": 6,
+    "title": "Accurate scientific data curation and citation verification with Google Antigravity",
+    "title_cn": "用 Antigravity 做科研引文核验",
+    "url": "https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/",
+    "date": "2026-12-01",
+    "source": "Google DeepMind 博客",
+    "what": "Google DeepMind 介绍用 Google Antigravity 搭建 agentic 科学文献工作流，用于科研数据整理与引文核验，让 agent 在整理文献的同时核对引用是否准确。",
+    "why": "12-01 官方博客；把“引文核验”这类易错环节交给 agent，是科研场景对可靠性的直接要求。",
+    "insight": "把“先取证、再下结论、结论附可复查引用”固化成 agent 强制步骤；对引用与事实类输出，用独立核验 pass 而不是让生成 pass 自证。"
+  },
+  {
+    "rank": 7,
+    "title": "Code-driven AI illustrations are more useful than images from dedicated image models",
+    "title_cn": "代码驱动的 AI 插图比文生图更有用",
+    "url": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/",
+    "date": "2026-11-28",
+    "source": "Simon Willison's Weblog，Hacker News 445 分 / 197 评论",
+    "what": "Simon Willison 观察到 2026 下半年的前沿文本模型在视觉推理与设计上明显变强：直接让文本模型用代码生成 2D 图（甚至 3D 模型）往往比调用文生图模型更可控，因为产物是代码、可以继续精确编辑，而不必反复抽卡。",
+    "why": "11-28 发布，12-02 在 Hacker News 445 分 / 197 评论；它给出“代码即图形”的实用替代路径。",
+    "insight": "配图、示意图与 UI 草稿优先让代码模型产出 SVG/HTML/Canvas，便于版本化与精确修改；文生图只用于照片质感素材。",
+    "image": "images/2026-12-03/code-driven-ai-illustrations-are-more-useful-tha.jpg"
+  }
+]
