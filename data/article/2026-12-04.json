@@ -1,0 +1,83 @@
+[
+ {
+  "rank": 1,
+  "title": "Prelude 9B: the first open model from OpenEuroLLM",
+  "title_cn": "Prelude 9B：欧洲开源联盟首发",
+  "url": "https://openeurollm.eu/blog/prelude-announcement",
+  "date": "2026-12-03",
+  "source": "OpenEuroLLM 官方博客，Hacker News 807 分 / 200 评论",
+  "what": "OpenEuroLLM 联盟发布首个模型 Prelude 9B：dense 文本基座，沿用 Qwen3 架构（36 层），在欧洲超算 Leonardo 上用 1,024 张卡、约 10 万亿 token 训练，覆盖 35 种语言；基座、中间 checkpoint、训练数据、配置、代码、W&B 日志与评测全部以 Apache 2.0 开放。",
+  "why": "12-03 发布并登上 HN 807 分 / 200 评论；它把「全流程可复现」做到连训练数据和日志都开放，且明确说明这是未对齐的基座、不能直接当聊天机器人。",
+  "insight": "评估开源基座时，优先看「数据与训练配置是否可复现」：能重跑的数据配方比榜单分数更有长期价值；同时把「基座/指令版」分开评估，别拿未对齐模型的流畅度当准确率。",
+  "image": "images/2026-12-04/prelude-9b-the-first-open-model-from-openeurollm.jpg"
+ },
+ {
+  "rank": 2,
+  "title": "How Far Behind Are Open-Weight Models?",
+  "title_cn": "开源权重模型落后闭源多少？",
+  "url": "https://sebastianraschka.com/blog/2026/how-far-behind-are-open-weight-models.html",
+  "date": "2026-12-03",
+  "source": "Sebastian Raschka 博客，Hacker News 504 分 / 420 评论",
+  "what": "Raschka 用 Artificial Analysis Progress Index v1 统计 2024-05 至 2026-12 每次开源权重发布时的滞后：12-03 当天 Claude Fable 5.2 以 368 分领跑，开源最强的 Kimi K3.1 Pro 337 分相当于 93 天前的闭源水平（发布时差 64 天）；美国开源最强的 Amazon Ergo 323 分相当于 177 天前（发布时差 175 天）。",
+  "why": "12-03 发布并登上 HN 504 分 / 420 评论；把「落后几个月」从感觉变成逐次发布可复算的数据，并指出中、美开源领头羊之间也差约 3 个月。",
+  "insight": "选型按「可接受的滞后天数」而不是「是否最强」：差距 90~180 天的任务可用开源权重自托管；时效极敏感的链路保留闭源兜底，并每季度重算滞后天数。",
+  "image": "images/2026-12-04/how-far-behind-are-open-weight-models.jpg"
+ },
+ {
+  "rank": 3,
+  "title": "MiniMax-M4, an open-weight, natively multimodal Mixture-of-Experts model",
+  "title_cn": "MiniMax-M4：原生多模态开源模型",
+  "url": "https://github.com/MiniMax-AI/MiniMax-M4",
+  "date": "2026-12-03",
+  "source": "MiniMax 官方仓库与技术报告，Hacker News 403 分 / 144 评论",
+  "what": "MiniMax 公布 M4 技术报告：2.74T 总参数、每 token 激活 66B 的原生多模态 MoE，1M token 上下文；用 MSA2 稀疏注意力与 MFlashKV 把 KV 缓存卸载到 SSD，并用多教师 on-policy 蒸馏把并行训练的专家模型合并成一个统一模型。",
+  "why": "12-03 放出仓库与技术报告并登上 HN 403 分；README 写明权重「即将发布」，但 1M 上下文 + SSD KV 卸载的路线已经明确。",
+  "insight": "长上下文成本要按「KV 放哪里」算，而不是只看参数量：把 KV 卸载到 SSD、用稀疏注意力压激活，是在显存受限硬件上跑长任务的现实路径；接入前先确认权重与推理框架的支持时间。",
+  "image": "images/2026-12-04/minimax-m4-an-open-weight-natively-multimodal-mi.jpg"
+ },
+ {
+  "rank": 4,
+  "title": "Agent Harnesses Need Their eBPF",
+  "title_cn": "Agent 框架需要自己的 eBPF",
+  "url": "https://ut-infraai.github.io/2026/12/01/agent-harnesses-need-their-ebpf/",
+  "date": "2026-12-01",
+  "source": "UT Austin InfraAI 博客，Hacker News 283 分 / 83 评论",
+  "what": "UT Austin 团队提出 ext：借鉴 eBPF「先验证再加载」的模型，让 agent 为自己写执行策略（如上下文压缩时机），由 verifier 证明策略满足操作者设定的规则后才生效；文中用 Opus 5.5 在 100K 上下文预算下构建 Mastodon 服务作为对照。",
+  "why": "12-01 发布并登上 HN 283 分 / 83 评论；它把「harness 该固定还是该让 agent 自己改」的争论，落成了可验证的机制设计。",
+  "insight": "允许 agent 改自己的执行策略时，必须同时提供「策略验证器 + 操作者规则」；先开放低风险决策（压缩阈值、重试预算），把沙箱、权限、计费边界留在不可自改层。"
+ },
+ {
+  "rank": 5,
+  "title": "The bitter lesson ate your AI factory",
+  "title_cn": "苦涩教训吃掉了你的 AI 工厂",
+  "url": "https://zmievsa.org/posts/the-bitter-lesson-ate-your-ai-factory/",
+  "date": "2026-10-26",
+  "source": "Stanislav Zmiev 博客，Hacker News 419 分 / 297 评论",
+  "what": "作者按代际列出被更强模型淘汰的工程层：o1 让 few-shot/CoT 提示失去意义，Sonnet 3.7 让精雕 prompt 失效，GPT-5.4 让 plan mode/规格驱动/Ralph loop 变得多余；并引用 Dan Luu 的 26 条测试指令实验、Kun Chen 的 TDD 实验与 mini-swe-agent 在 DeepSWE 上的对照。",
+  "why": "10-26 发布，12-04 仍在 HN 首页拿到 419 分 / 297 评论；争论点不在观点新，而在「每代模型都会让一层工程胶水贬值」已成可重复观察。",
+  "insight": "把工程投入押在「模型变强也不会消失」的层：需求澄清、验收标准、权限与审计、数据与工具接口；对 harness/工作流组件设折旧周期，每换一代模型重跑裸基线对照。",
+  "image": "images/2026-12-04/the-bitter-lesson-ate-your-ai-factory.jpg"
+ },
+ {
+  "rank": 6,
+  "title": "How we measure alignment",
+  "title_cn": "OpenAI：我们如何衡量对齐",
+  "url": "https://openai.com/index/how-we-measure-alignment",
+  "date": "2026-12-03",
+  "source": "OpenAI 官方博客",
+  "what": "OpenAI 说明对齐测量的三条路径：静态评测衡量已知风险、训练与部署期监控观察真实行为、用 AI agent 做对抗性审计主动诱发失配；并逐条列出局限（评测可被模型「应试」、部署监控会漏报、严重失败不能靠上线发现）。",
+  "why": "12-03 发布；它把「对齐无法穷举测试」这个前提写进方法论，明确单一手段都不足以支撑结论。",
+  "insight": "数字员工上线前至少准备三套证据：固定回归集、真实流量抽检、红队对抗；任何一套单独通过都不算过门禁，且要把「评测信息集」写进协议，防止模型针对评测表现。"
+ },
+ {
+  "rank": 7,
+  "title": "Bringing dots to more people in ChatGPT",
+  "title_cn": "ChatGPT 的 dots 全面开放",
+  "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt",
+  "date": "2026-12-02",
+  "source": "OpenAI 官方博客",
+  "what": "OpenAI 把 dots（可持续承担职责的主动型助理）扩展到全球 Plus/Pro/Business 并在企业版默认启用：它会盯账单异常、发现买过的商品降价并代发起退款、找房源、发现排期冲突；工作场景里还能跟进线索、改 deck、盯 pipeline。",
+  "why": "12-02 发布；这是把 agent 从「被动应答」改成「常驻主动执行」的产品化落地，且直接在企业版默认开启。",
+  "insight": "主动型数字员工的难点不是「能不能做」，而是「何时该主动」：需要为用户可见的触发条件、审批点和可撤销动作设计边界；先把「发现问题→提议→经批准执行」做成默认流程，再逐步放开自动执行。"
+ }
+]

@@ -1,0 +1,90 @@
+[
+  {
+    "rank": 1,
+    "title": "Grounded Policy Learning for Computer Use Agents",
+    "title_cn": "让计算机操作 agent 真正看屏幕",
+    "url": "https://arxiv.org/abs/2612.04357",
+    "date": "2026-12-02",
+    "source": "arXiv 2612.04357（cs.AI / cs.CL）",
+    "what": "论文指出计算机操作 agent 常给出「看起来合理但与当前屏幕无关」的动作，根因是模仿学习里示范动作几乎都生效；作者提出 GPL，用反事实屏幕对（换一句描述或换一个界面元素）做 RL 奖励，并发布 CUASense 屏幕敏感度指标。仅 1K 示范就把 OSWorld-Verified 从 37.6% 提到 48.0%（Qwen3.5-9B）、63.6%→68.3%（UI-Venus-2-9B）。",
+    "why": "12-02 新论文；用「只改屏幕，动作是否变化」直接量化 grounding，并给出可复现的训练配方与基准。",
+    "insight": "评测屏幕操作 agent 时加一条敏感度测试：只改屏幕、不改指令，动作必须随之变化；训练侧用反事实屏幕对做偏好，比堆更多成功轨迹更能治「不看屏」。"
+  },
+  {
+    "rank": 2,
+    "title": "What Survives Preregistered Testing in Multi-Agent Handoffs?",
+    "title_cn": "多 agent 交接什么经得起检验",
+    "url": "https://arxiv.org/abs/2612.04274",
+    "date": "2026-12-02",
+    "source": "arXiv 2612.04274（cs.AI）",
+    "what": "用 7 层预注册、8,000+ 工作流、9 个模型、不用 LLM 裁判的精确评分，检验「子 agent 看全文还是简报、返回摘要还是结构化记录、合并者是否重读原始请求」等接口设计。结果：没有任何接口效应能跨任务集稳定成立；重读只在原始任务上帮到 Qwen3-8B（+5.6 分），换新任务即失效。单 agent 读完整请求在成本上最优，GPT-6.1 下成本不到任何并行设计的 1/5。",
+    "why": "12-02 新论文；用预注册与等价性检验推翻了「多 agent 拆分会更好」的默认假设。",
+    "insight": "默认从单上下文开始，只有实测撞到上下文或并行上限才拆分；拆分时把「合并者重读原始需求」设为必选，并在多个任务集上验证，别用单套 benchmark 定接口。"
+  },
+  {
+    "rank": 3,
+    "title": "Locally Correct, Globally Wrong: The Defects Humans Had to Catch in an Agent-Built System",
+    "title_cn": "局部正确、整体错误：agent 代码缺陷",
+    "url": "https://arxiv.org/abs/2612.04234",
+    "date": "2026-12-02",
+    "source": "arXiv 2612.04234（cs.SE / cs.AI）",
+    "what": "对一个已部署系统做 blame 关联，把 agent 提交与后续人工修正对上，识别出 57 个 agent 提交里的 95 个缺陷；很多缺陷落在既有函数级错误分类之外，集中在「事实来源不一致」和「变更传播不完整」，且只有少数被自动化测试捕获。",
+    "why": "12-02 新论文；提供了第一批以「人工修正」为参照的 agent 代码缺陷数据集，直接说明测试通过不等于系统正确。",
+    "insight": "代码 agent 验收要加两类检查：跨模块事实来源一致性（同一配置/常量是否唯一出处）与变更传播完整性（改一处是否覆盖所有消费点）；只跑单测会漏掉大部分这类缺陷。"
+  },
+  {
+    "rank": 4,
+    "title": "Multi Surface Attack: An Agent Is Only as Safe as Its Weakest Surface",
+    "title_cn": "多面攻击：agent 安全取决于最弱面",
+    "url": "https://arxiv.org/abs/2612.04309",
+    "date": "2026-12-02",
+    "source": "arXiv 2612.04309（cs.CR / cs.AI）",
+    "what": "把同一条恶意提示分别从用户消息、系统提示、工具输出、环境状态等 9 个攻击面注入，在 5 个模型、4 个基准上评测：换到更脆弱的面可把攻击成功率相对基线提高最多 100%；同时攻击多个面不一定更有效，面与面之间存在正负交互；并发布多面攻击基准。",
+    "why": "12-02 新论文；补上以往只测单一注入面的空白，并给出可复用的评测集。",
+    "insight": "安全评审按面逐一列威胁模型（用户输入、工具返回、环境文件、记忆），不能只测 prompt 注入；对工具输出与检索内容做与用户输入同级的不可信处理，并固定回归攻击集。"
+  },
+  {
+    "rank": 5,
+    "title": "SpatialDarwin: Harness Evolution for Spatial Reasoning",
+    "title_cn": "SpatialDarwin：自进化推理框架",
+    "url": "https://arxiv.org/abs/2612.04338",
+    "date": "2026-12-02",
+    "source": "arXiv 2612.04338（cs.AI / cs.CL）",
+    "what": "让 VLM 编码 agent 围绕冻结策略自动进化空间推理 harness，在 prompt-only、prompt+tools、prompt+tools+code 三种条件下都提升留出集表现；进化出的 harness 收敛到多视图流程与 SIFT、光流等经典视觉方法，在 MMSI-Bench 上达 69.3%（专家设计 70.6%）而每题推理 token 少 12 倍以上，并零样本迁移到 5 个新基准和 5 个新策略。",
+    "why": "12-02 新论文；用「进化 harness 而非训模型」逼近专家设计，并证明结果可迁移。",
+    "insight": "空间/多步推理类能力可先不动模型权重，让 agent 针对任务自动搜索工具组合与流程；评估时同时看分数与 token 成本，避免进化出「高分但巨贵」的 harness。"
+  },
+  {
+    "rank": 6,
+    "title": "Unwrite: Deleting Records from Linear Attention Memory without Replay",
+    "title_cn": "Unwrite：不回放删除注意力记忆",
+    "url": "https://arxiv.org/abs/2612.04321",
+    "date": "2026-12-02",
+    "source": "arXiv 2612.04321（cs.CL / cs.LG）",
+    "what": "线性注意力把 token 混进固定大小的递归状态，没有逐 token 条目，删除一条已读入记录很难；Unwrite 在读取时并行维护「跳过该记录」的状态副本并低秩保存差值，使删除只需一次加法、无需原文或 checkpoint。在三个线性注意力模型上答案与回放一致，单次删除约 1.4ms，比 Gated DeltaNet 1.3B 的 checkpoint 回放快最多 739 倍。",
+    "why": "12-02 新论文；把「用户要求删除敏感信息」从重放整段历史，降到毫秒级操作。",
+    "insight": "涉及用户隐私删除的场景，把「能否定点删除」列进模型/架构评估：支持线性注意力 + 可逆差分的栈，能在不回放的前提下满足删除诉求；否则要在应用层设计可重建的会话边界。"
+  },
+  {
+    "rank": 7,
+    "title": "StratEdit: Curing Overthinking via 0.3% Weight Edits Without RL",
+    "title_cn": "StratEdit：0.3% 权重治过度思考",
+    "url": "https://arxiv.org/abs/2612.04220",
+    "date": "2026-12-02",
+    "source": "arXiv 2612.04220（cs.LG / cs.CL）",
+    "what": "针对长 CoT 模型「过度思考」，提出无需 RL、无需答案的静态权重编辑：从简单题分层 rollout 中提取与长度耦合的 Fisher 方向，对不到 0.3% 的权重做一次校准更新。Qwen3-8B 与 Qwen3.5-35B-A3B 上思考长度砍 57%，简单题答后回退从 14-20 次降到约 4 次，难易长度比从 3.0x 拉到 4.2-4.3x；35B 上盲测 MATH 还 +10.1pp。",
+    "why": "12-02 新论文；给出零推理开销、可迁移到非数学任务的降延迟手段。",
+    "insight": "推理延迟优化不一定要上 RL 或改解码：先测「简单题答后回退次数」这类过度思考指标；若明显，可尝试小比例权重编辑，把预算花在难题上。"
+  },
+  {
+    "rank": 8,
+    "title": "What the Judge Sees Decides What It Measures: Checking Training Labels with LLM Judges on Verifiable Financial QA",
+    "title_cn": "评审看到什么，决定它测的是什么",
+    "url": "https://arxiv.org/abs/2612.04322",
+    "date": "2026-12-02",
+    "source": "arXiv 2612.04322（cs.CL / cs.AI）",
+    "what": "用 19,269 条可执行验算的金融 QA 与构造错答，考察 5 个 LLM 评审的「答案支持度」和「问题确定性」打分：答案可见时，本应测「上下文是否唯一确定答案」的评审也会区分对错（较大模型的区分度达支持度评审的 94-99%），隐藏答案后该区分消失；在模型与参考答案一致的样本上，评审对参考答案打分比对该模型答案打分更能分出对错（AUROC 0.64-0.75 对 0.49-0.62）。",
+    "why": "12-02 新论文；直接指出「一致性/可重复性不等于测量有效」，评审的信息集本身就是测量协议的一部分。",
+    "insight": "用 LLM 当裁判或自动标注时，固定并记录裁判能看到什么（是否给参考答案、是否给 rubric），并做「换信息集结果是否变化」的敏感性测试；不要把多次一致当成标签正确。"
+  }
+]

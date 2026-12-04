@@ -1,0 +1,56 @@
+[
+ {
+  "rank": 1,
+  "repo": "ollama/ollama",
+  "url": "https://github.com/ollama/ollama",
+  "stars": 189025,
+  "trend": "+1,754 stars/17天（对比 2026-11-17）",
+  "what": "本地/云端跑开源模型的运行时：一条 `ollama launch claude` 可把本地模型接进 Claude Code、Codex、Copilot CLI 等编码 agent，模型库覆盖 Kimi、GLM、MiniMax、DeepSeek、gpt-oss、Qwen、Gemma。",
+  "why": "+1,754 stars/17天（对比 2026-11-17），2026-12-04 有提交；新增的启动器让「换模型」不必换整套工具链，直接对冲闭源 API 成本。",
+  "insight": "成本敏感或数据不能出内网的场景，先用 ollama 把开源模型挂到现有 agent 上跑对照，只替换模型层；评测通过再谈替换，避免一开始就重写工具链。",
+  "image": "images/2026-12-04/ollama-ollama.jpg"
+ },
+ {
+  "rank": 2,
+  "repo": "Significant-Gravitas/AutoGPT",
+  "url": "https://github.com/Significant-Gravitas/AutoGPT",
+  "stars": 188273,
+  "trend": "+210 stars/17天（对比 2026-11-17）",
+  "what": "AutoGPT 已从「自主循环」转为多专家产品：Otto 负责拆活派活，Maria（SEO 内容）、Max（客户拓展）、Frankie（行政助理）等专家各有角色、技能与已连接应用，用自然语言下 brief，也可自托管。",
+  "why": "+210 stars/17天（对比 2026-11-17），2026-12-04 有提交；它把多 agent 协作收敛成「一个协调者 + 角色化专家 + 应用连接」的产品形态，是数字员工组织方式的直接参照。",
+  "insight": "多 agent 别按功能拆，按岗位拆：每个专家绑定清晰职责、上下文与可连接应用，协调者只负责分派与回收；先在单团队跑通「brief→交付→复盘」闭环，再扩岗位。",
+  "image": "images/2026-12-04/significant-gravitas-autogpt.jpg"
+ },
+ {
+  "rank": 3,
+  "repo": "huggingface/transformers",
+  "url": "https://github.com/huggingface/transformers",
+  "stars": 169589,
+  "trend": "+505 stars/17天（对比 2026-11-17）",
+  "what": "Hugging Face 的模型定义框架：文本、视觉、音频、视频与多模态模型在 PyTorch 里各定义一次，同一份定义复用于训练和推理，并可直接对接 vLLM、SGLang、llama.cpp 等推理引擎。",
+  "why": "+505 stars/17天（对比 2026-11-17），2026-12-04 有提交；README 的文档示例已到 v5.22.2，并明确建议从 llms.txt 读取当前版本文档——「给 agent 读的文档」正成为基础设施的一部分。",
+  "insight": "内部组件文档也应按「llms.txt + 每页 Markdown」发布，让编码 agent 读当前版本而不是凭记忆写代码；模型侧坚持定义一次、训练推理共用，避免上线前后两套实现漂移。",
+  "image": "images/2026-12-04/huggingface-transformers.jpg"
+ },
+ {
+  "rank": 4,
+  "repo": "PaddlePaddle/PaddleOCR",
+  "url": "https://github.com/PaddlePaddle/PaddleOCR",
+  "stars": 93714,
+  "trend": "首日快照：总 93,714★，2026-12-03 有提交",
+  "what": "把 PDF/图片转成 LLM 可用的结构化 Markdown/JSON：PP-OCRv6 中档模型以 34.5M 参数在检测/识别上比 PP-OCRv5_server 高 4.6%/5.1%，端到端 CPU 推理快 5.2 倍；另有 0.9B 的 PaddleOCR-VL-1.8 做版面分析与多页后处理。",
+  "why": "2026-12-03 有提交；Dify、RAGFlow、Cherry Studio 都在用它做文档入口，说明「文档→结构化」已是 agent 数据链路的标准件。",
+  "insight": "做企业知识接入时，先用轻量 OCR 管线（版面分析 + 区域识别）产出带结构的 Markdown，再交给模型；整页图片直接丢给大模型，成本和稳定性都更差。",
+  "image": "images/2026-12-04/paddlepaddle-paddleocr.jpg"
+ },
+ {
+  "rank": 5,
+  "repo": "datawhalechina/hello-agents",
+  "url": "https://github.com/datawhalechina/hello-agents",
+  "stars": 88643,
+  "trend": "+1,399 stars/16天（对比 2026-11-18）",
+  "what": "Datawhale 的开源教程《从零开始构建智能体》：从概念与经典范式讲到上下文工程、Memory、协议、评估，并带一个基于 OpenAI 原生 API 自研的 HelloAgents 框架与 Agentic RL（SFT→GRPO）实战。",
+  "why": "+1,399 stars/16天（对比 2026-11-18），2026-12-03 有提交；中文社区少见地把「原理—框架—训练—真实项目」串成一条线的系统教程。",
+  "insight": "团队内部培养 agent 工程师，可直接用它的章节顺序做课程骨架：先手写最小 agent 循环，再补记忆/工具/评估，最后做 RL；比一上来教框架更容易建立正确直觉。"
+ }
+]
