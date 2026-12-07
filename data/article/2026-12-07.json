@@ -1,0 +1,81 @@
+[
+  {
+    "rank": 1,
+    "title": "Joint statement from Anthropic and OpenAI on recent advances in cryptography",
+    "title_cn": "两大实验室联署披露加密弱点",
+    "url": "https://www.anthropic.com/news/joint-statement-cryptography",
+    "date": "2026-12-05",
+    "source": "Anthropic 官方公告（与 OpenAI 联署），Hacker News 1,221 分 / 816 评论",
+    "what": "两家实验室称在测试未发布模型时，各自发现互联网部分加密算法的基础数学弱点——弱点一直存在，不影响 NIST 后量子标准，也不是对公众的即时威胁；它们已向美国政府报告并配合披露节奏，政府 12-02 公告引用了这些发现。",
+    "why": "HN 1,221 分 / 816 评论，是当日最热；前沿模型被用来找密码学漏洞，且两家选择联署、走政府披露流程，等于给「模型能力—安全披露」立了先例。",
+    "insight": "评估前沿模型时，把「发现基础库/协议弱点」列为独立风险项：模型能自动找漏洞后，披露与修复窗口会缩短；涉及自研加密或鉴权代码的团队应提前做一次模型辅助审计。",
+    "image": "images/2026-12-07/joint-statement-from-anthropic-and-openai-on-rec.jpg"
+  },
+  {
+    "rank": 2,
+    "title": "Making open-source models reliable research assistants for mathematicians",
+    "title_cn": "开源模型做数学研究助手",
+    "url": "https://hy.tencent.ai/research/hymath?langVersion=en",
+    "date": "2026-12-02",
+    "source": "腾讯混元研究博客（HYM140 评测 + HyProver 开源），Hacker News 770 分 / 287 评论",
+    "what": "腾讯混元构造 HYM140：140 道真实未解开放数学题（几何、分析、代数、数论、组合、图论、理论计算机），横评 7 个前沿模型；开源权重 Hy4 独立解出 52 道，多智能体证明系统 HyProver 再解 13 道，合计 65 道，并公开全部 416 条推理轨迹，其中含一道 65 年历史的几何断层成像问题。",
+    "why": "12-02 发布、12-06 登上 HN 770 分；评测用 Claude Code/Codex 等对手的 harness，并开放全部轨迹，这种「可复现的自证」在厂商评测里少见。",
+    "insight": "评估 agent 能力时优先看公开的失败轨迹而不是成功率：416 条轨迹能说明模型卡在哪一步、是工具用错还是推理断链；做数学/证明类任务可先复现 HyProver 的多智能体分工。"
+  },
+  {
+    "rank": 3,
+    "title": "LLM UI smells and how to avoid them",
+    "title_cn": "大模型生成界面的坏味道",
+    "url": "https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb",
+    "date": "2026-12-06",
+    "source": "GitHub Gist（birep），Hacker News 724 分 / 282 评论",
+    "what": "一篇把「AI 生成 UI 垃圾」系统化的指南：把紫渐变、玻璃拟态、无意义视差、装饰性徽章称为「无动机的运镜」，归因于分布收敛、RLHF 偏好「看起来努力」和上下文泄漏；给出「每个视觉元素必须说明状态或引导动作，否则删掉」的判定规则。",
+    "why": "HN 724 分 / 282 评论；它把「AI 味」从审美吐槽变成可执行评审清单，正好对上大量 agent 直接产出前端代码的现状。",
+    "insight": "给 agent 加一条 UI 验收规则：新增的每个视觉元素都要能回答「传达什么状态/引导什么动作」，答不上就删；把这条写进提示词与 code review checklist，比事后返工便宜。"
+  },
+  {
+    "rank": 4,
+    "title": "The bitter lesson for agent memory",
+    "title_cn": "agent 记忆的苦涩教训",
+    "url": "https://hatchery.build/blog/the-bitter-lesson-for-agent-memory",
+    "date": "2026-12-02",
+    "source": "Hatchery 博客（Arjun Kumar），Hacker News 564 分 / 177 评论",
+    "what": "作者对比多种记忆方案后给出结论：不压缩、不总结，保留原始事件日志让 agent 在查询时自己检索，在主要记忆基准上都达到 SOTA 且随模型变强而提升；「做梦」（离线整理记忆）在强模型上没有额外收益。",
+    "why": "12-02 发布、12-06 HN 564 分；它反驳了「记忆要压缩成摘要」的主流做法，主张等查询时再压缩。",
+    "insight": "数字员工记忆先落原始事件 + 可检索索引（SQLite/Markdown 即可），把摘要压缩推迟到查询时；同时记录检索命中，否则分不清是记忆缺失还是检索失败。评论区提醒纯全文检索对语义跳转不够，向量检索要一起测。",
+    "image": "images/2026-12-07/the-bitter-lesson-for-agent-memory.jpg"
+  },
+  {
+    "rank": 5,
+    "title": "Local models are good enough now",
+    "title_cn": "本地模型已经够用了",
+    "url": "https://www.potluria.com/blog/local-models-are-good-enough-now",
+    "date": "2026-12-06",
+    "source": "alec potluri 博客，Hacker News 517 分 / 407 评论",
+    "what": "作者称自 Qwen3.8-27B 起退订 Claude 订阅：开源权重模型在其问题域几乎能解所有任务；新出的 Inkling 2 Mini 在其私有基准上也「够用」，并讨论本地推理在隐私、成本与稳定性上的取舍。",
+    "why": "HN 517 分 / 407 评论，是当日讨论最激烈的观点文；它代表「够用即切换」的实用派，与前沿模型阵营正面碰撞。",
+    "insight": "是否切本地模型，用自家任务集做 A/B：量化「隐私要求、单任务成本、失败重试成本」三项，而不是看公开榜单；评论区共识是先自建评测，harness+模型稳定通过才算够用。"
+  },
+  {
+    "rank": 6,
+    "title": "Mistral Vibe: The coding agent for chonky codebases",
+    "title_cn": "Vibe：面向大仓库编程 agent",
+    "url": "https://mistral.ai/products/vibe/",
+    "date": "2026-12-05",
+    "source": "Mistral 官方产品页，Hacker News 482 分 / 161 评论",
+    "what": "Mistral 把 Le Chat 并入 Vibe，并把编程模式（Vibe Code）推到前台：CLI、VS Code 扩展与云端沙箱三种入口，强调长周期任务与仓库级上下文；agent 可读写文件、跑命令、开 PR，敏感操作前需批准、可随时中断。",
+    "why": "12-05 上线即登 HN 482 分；编码 agent 赛道已挤满 Claude Code/Codex/Copilot/Cursor，Mistral 用「欧洲 + 开源权重 + 统一助手」差异化切入。",
+    "insight": "选编码 agent 时重点测「大仓库定位」与「中断/审批粒度」，这两项决定它能否进生产流程；远程会话适合长任务，但要先确认代码不出境与沙箱权限边界。"
+  },
+  {
+    "rank": 7,
+    "title": "MAI Transcribe 2.5: The new frontier of speech recognition",
+    "title_cn": "MAI 语音识别新前沿",
+    "url": "https://microsoft.ai/news/mai-transcribe-2-5/",
+    "date": "2026-12-04",
+    "source": "Microsoft AI 官方博客，Hacker News 409 分 / 123 评论",
+    "what": "微软 MAI 的新语音识别模型：支持 65 种语言与自动语种检测，1 小时音频不到 6 秒转完；官方称在 David AI 多语种榜的 21 种语言上平均错误率最低。HN 用户实测 24 分钟 mp3 约 20 秒出结果。",
+    "why": "12-04 发布、12-06 HN 409 分；速度与多语种同时提升，语音作为 agent 入口的成本进一步下降。",
+    "insight": "给数字员工加语音入口前先算「转写成本 + 纠错成本」：速度已不是瓶颈，专有名词与口音错误率才是；用自家录音做小样本 WER 测试，再决定是否替换现有 ASR。"
+  }
+]

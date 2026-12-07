@@ -1,0 +1,57 @@
+[
+  {
+    "rank": 1,
+    "repo": "HKUDS/Game-Anything",
+    "url": "https://github.com/HKUDS/Game-Anything",
+    "stars": 761,
+    "trend": "2026-12-06 新建，1 天内 761★；首日快照：总 761★，2026-12-07 有提交",
+    "what": "港大数据智能实验室（HKUDS）的「把想学的知识变成可玩游戏」框架：给 agent 学习目标，它生成规则里编码知识的浏览器游戏；另配 AGX 在线竞技场，让 agent 在同一规则下训练。Node 20+/Python 3.10+，MIT。",
+    "why": "12-06 建仓，次日已有 761★ / 75 fork 且 2026-12-07 有提交；把游戏环境当 agent 训练场，是 RL 环境供给的新方向。",
+    "insight": "给数字员工做评测环境可借「规则即知识」：用游戏化小环境造可重复决策任务，比纯对话评测更能暴露策略错误；但生成的环境要先审规则是否真编码了目标知识。",
+    "image": "images/2026-12-07/hkuds-game-anything.jpg"
+  },
+  {
+    "rank": 2,
+    "repo": "l0K1ngg/how-to-train-your-gpt-zh",
+    "url": "https://github.com/l0K1ngg/how-to-train-your-gpt-zh",
+    "stars": 466,
+    "trend": "2026-12-01 新建，6 天内 466★；首日快照：总 466★，2026-12-04 有提交",
+    "what": "中文版《从零训练你的 GPT》：基于 Raiyan Yahya 的 MIT 教程翻译改写，12 章 + 28 篇中文专题，从分词、注意力到训练推理，再覆盖 LoRA/QLoRA/DPO 微调，新增中文语料训练章节，代码带中文注释。",
+    "why": "12-01 建仓，6 天 466★ / 42 fork；中文从零训练材料仍稀缺，它把「看得懂」和「跑得通」放在同一仓库。",
+    "insight": "新人补 LLM 基础时，让其在单卡上按章节跑通一遍（尤其注意力与 LoRA），比只读论文更能建立对显存、token 与损失曲线的直觉。",
+    "image": "images/2026-12-07/l0k1ngg-how-to-train-your-gpt-zh.jpg"
+  },
+  {
+    "rank": 3,
+    "repo": "EL4CTEO/rust-blender-mcp",
+    "url": "https://github.com/EL4CTEO/rust-blender-mcp",
+    "stars": 215,
+    "trend": "2026-12-03 新建，4 天内 215★；首日快照：总 215★，2026-12-05 有提交",
+    "what": "用 Rust 重写的 Blender MCP 服务器：Blender 4.2+ 插件 + Rust 侧 MCP，宣称工具调用比 Python 版快约 20 倍；同时发布到 crates.io 与 npm，供 Claude Code 等 MCP 客户端接入。",
+    "why": "12-03 建仓，4 天 215★；MCP 工具链的性能瓶颈正被逐个重写，3D/设计类工具是第一批。",
+    "insight": "自研 MCP server 先量工具往返耗时：高频小工具（选中/变换/查询）用系统语言重写收益最大；但插件协议要跟 Blender 版本走，别锁死单一版本。",
+    "image": "images/2026-12-07/el4cteo-rust-blender-mcp.jpg"
+  },
+  {
+    "rank": 4,
+    "repo": "NandhaKishorM/sthiti",
+    "url": "https://github.com/NandhaKishorM/sthiti",
+    "stars": 160,
+    "trend": "2026-12-02 新建，5 天内 160★；首日快照：总 160★，2026-12-05 有提交",
+    "what": "让语言模型「一次学一条事实」且不遗忘的库：每个新主体在早期 FFN 层旁挂 2 个新神经元（键/阈值/值），不改原有权重；有无答案都能学（无答案时模型自出题自检）。作者报告 Qwen3.5-0.8B 连学 1,000 条后仍答对 52.4% 旧事实，MMLU/WikiText 波动 1 分内，而 LoRA 同流仅 5.7%。",
+    "why": "12-02 建仓，5 天 160★；它把「持续学习不灾难遗忘」做成可 pip 安装的实现，并公开全部数字与结果文件。",
+    "insight": "给数字员工补长期事实可评估「外挂神经元」而非全量微调：优势是增量、可回滚；但要接受每条事实秒级 GPU 写入、CPU 上约 5 分钟的现实成本。",
+    "image": "images/2026-12-07/nandhakishorm-sthiti.jpg"
+  },
+  {
+    "rank": 5,
+    "repo": "d3xvn/pawn",
+    "url": "https://github.com/d3xvn/pawn",
+    "stars": 118,
+    "trend": "2026-12-06 新建，1 天内 118★；首日快照：总 118★，2026-12-06 有提交",
+    "what": "0.94M 参数的国际象棋 transformer，不做树搜索、每步一次前向：在 DeepMind 的 1 万道谜题集上解出 74.6%，约 2000 Elo；用 Lichess 公开评估数据，在一台 M4 Pro MacBook 上约 10 小时从零训完。",
+    "why": "12-06 建仓当天 118★；它用极小模型验证「无搜索策略」的上限，并给出单机可复现配方。",
+    "insight": "做低延迟决策类 agent 可先测「小模型 + 无搜索」基线：若允许离线蒸馏评估函数，单机训练就能拿到可用策略；但 74.6% 对 85.5% 的差距说明容量仍换得来准确率，别过早砍模型。",
+    "image": "images/2026-12-07/d3xvn-pawn.jpg"
+  }
+]

@@ -1,0 +1,90 @@
+[
+  {
+    "rank": 1,
+    "title": "Agentic Geometric Perception",
+    "title_cn": "让 agent 自己写程序做三维感知",
+    "url": "https://arxiv.org/abs/2612.06322",
+    "date": "2026-12-03",
+    "source": "arXiv 2612.06322",
+    "what": "论文把「从图像/视频恢复三维结构与运动」交给现成 coding agent：给它任务描述和现有方法作为工具，让它为每个样本现场写程序并执行；在相机/物体位姿、点跟踪、新视角合成等 12 项任务、16 个基准设置中 15 个超过最强现有方法，最高提升 5.8 倍，且不做任务特定训练。",
+    "why": "12-03 新论文；它验证了「测试时搜索推理过程本身」比固定推理管线更能处理野外输入，且只用一个通用 coding agent。",
+    "insight": "做感知/数据处理流水线时，与其穷举固定管线，不如把现有方法包成工具让 agent 按样本编排；关键是把中间结果做成可检查量（位姿、重投影误差），否则 agent 无法自我纠错。"
+  },
+  {
+    "rank": 2,
+    "title": "Learning to Learn Experiential Knowledge",
+    "title_cn": "让模型学会怎么记经验",
+    "url": "https://arxiv.org/abs/2612.06319",
+    "date": "2026-12-03",
+    "source": "arXiv 2612.06319",
+    "what": "论文研究「把历史任务轨迹变成可复用文本经验」：提出 NoteTaker，用 SFT + RL 训练一个 9B 笔记本模型，每轮任务后重写持久笔记，奖励只来自后续能被该笔记影响的任务；在 AppWorld/ALFWorld/MiniGrid 的 40 任务流上把 Qwen3.5-9B 的留出成功率从 33.6% 提到 53.8%，并泛化到新工具、新环境与更长任务流。",
+    "why": "12-03 新论文；它指出「记忆 harness 不够，要学记忆更新策略」，并用因果累积奖励证明经验常隔几个任务才兑现。",
+    "insight": "数字员工的经验库不要只写「这次做了什么」，要按「后续任务能否受益」筛选：把笔记更新当作可训练策略，用延迟奖励评估；否则经验库会堆满不复用的任务细节。"
+  },
+  {
+    "rank": 3,
+    "title": "Introspective Features for Failure Prediction in Vision-Language-Action Models",
+    "title_cn": "提前预测 VLA 何时会失败",
+    "url": "https://arxiv.org/abs/2612.06308",
+    "date": "2026-12-03",
+    "source": "arXiv 2612.06308",
+    "what": "论文提出 WAIT 特征：从 VLA 模型内部的注意力权重、value 向量与隐状态关系里提取四类信号（世界敏感性、注意力归因一致性、内部协调、时间一致性），再用 episode 级结果标签学时间模式；在 3 个策略家族、2 个 LIBERO 任务设置上比现有方法更早更准地预测失败，并泛化到未见任务。",
+    "why": "12-03 新论文；机器人/具身 agent 的失败预测此前多靠输入输出，这篇证明「内部信号之间的关系」更有预测力。",
+    "insight": "给 agent 加运行时保护时，可从模型内部一致性做早期预警（注意力与归因背离、隐状态抖动），比只看输出置信度更早；但要按任务采集 episode 标签，冷启动成本不低。"
+  },
+  {
+    "rank": 4,
+    "title": "FireAnt: Efficient on-device agentic phone control",
+    "title_cn": "FireAnt：端侧手机 agent",
+    "url": "https://arxiv.org/abs/2612.06285",
+    "date": "2026-12-03",
+    "source": "arXiv 2612.06285",
+    "what": "论文主张效率是「环境 + agent」的联合属性：把目标 App 用轻量 FastAPI 服务模拟，agent 只在结构化 API 上规划与行动、不碰像素；用 Portable Action Layer 抹平模拟环境与真机差异，同一策略可直接部署真机。在 MobileWorld 与 MobileGym++ 上成功率-效率帕累托优于 GUI 基线与前沿通用模型。",
+    "why": "12-03 新论文；手机 agent 一直被「截图 + 大视觉模型」锁死成本，这篇把训练环境换成 API mock，绕开像素推理。",
+    "insight": "做端侧/移动端自动化时先问「能否用 API 替代 GUI」：能用结构化接口就别用视觉模型；训练用 mock 环境、部署用适配层，是控制延迟与内存的可复制套路。"
+  },
+  {
+    "rank": 5,
+    "title": "Language to Co-Design (L2D): Towards Self Evolving Robots",
+    "title_cn": "用语言协同设计机器人",
+    "url": "https://arxiv.org/abs/2612.06259",
+    "date": "2026-12-03",
+    "source": "arXiv 2612.06259",
+    "what": "训练无关的机器人协同设计框架：输入一句需求和一台初始机器人，语言模型决定「改什么」、物理仿真决定「改多少」，覆盖机械臂、夹爪、灵巧手、四足与人形；优化后的零件可 3D 打印并上真机。在 5 类机器人、15 项任务上验证，其中 2 项跑在真实硬件。",
+    "why": "12-03 新论文；它把「设计-控制」的慢循环压成「描述-仿真-打印」，并给出跨形态的统一设计空间。",
+    "insight": "硬件相关 agent 项目要把「仿真到真机」纳入评测：只在仿真里调参容易过拟合；L2D 的做法是把可制造性与负载约束提前放进优化，而不是最后再补。"
+  },
+  {
+    "rank": 6,
+    "title": "PLAIDEval: A Prompt-Level Axis-controlled Instruction Dataset for Instruction Following with Uniform Evaluation Verifiers",
+    "title_cn": "更严格的指令遵循评测集",
+    "url": "https://arxiv.org/abs/2612.06258",
+    "date": "2026-12-03",
+    "source": "arXiv 2612.06258",
+    "what": "论文分析 11 个指令遵循基准，归纳出 78 类约束，发现「推理指令、上下文示例」稀缺、「无解指令」几乎缺失；据此构建 PLAIDEval：1,450 条样本分 Base/Reason/ICL/Agentic/Unsolvable 五组，每条带自动验证器。最强前沿模型在 1,300 条非无解样本上 STRICT 通过率仅 0.37，最好本地模型 0.25（现有基准普遍 0.70–0.95）。",
+    "why": "12-03 新论文并开源（Apache-2.0）；它说明现有指令遵循分数被高估，模型主要在推理指令/示例/无解上掉分。",
+    "insight": "验收 agent 的指令遵循别只看总分：单独测「无解指令是否敢拒绝」「多约束是否全满足」；把验证器写成可执行代码，比人评更稳定。"
+  },
+  {
+    "rank": 7,
+    "title": "Take It with a Grain of Salt: When Watermarking Undermines Uncertainty Quantification for LLMs",
+    "title_cn": "水印会削弱不确定性估计",
+    "url": "https://arxiv.org/abs/2612.06243",
+    "date": "2026-12-03",
+    "source": "arXiv 2612.06243",
+    "what": "论文发现给 LLM 加水印会改变 token 选择，从而破坏不确定性量化：在 SynthID/GumbelSoft 等方案下，基于 token 概率的 AUROC 平均降 0.05–0.09，基于自一致性的降 0.10–0.15；作者提出 echoed-salt generation（每次采样前加不同随机串再去掉），在 4 种水印、5 个开源模型上把自一致性 AUROC 恢复到距无水印 0.01 以内，并在 2 个商用模型上恢复大部分损失。",
+    "why": "12-03 新论文；监管推动水印与「检测幻觉」同时落地，这篇指出两者会互相打架，并给出黑盒修复。",
+    "insight": "若线上同时开内容水印与幻觉检测，先复测 UQ 指标：自一致性方法受水印影响最大；用 echoed-salt 这类黑盒采样扰动可在不改模型的情况下恢复大部分能力。"
+  },
+  {
+    "rank": 8,
+    "title": "Style or Signature? Emoji Fingerprints of AI Coding Agents in Pull Requests",
+    "title_cn": "agent 的 emoji 指纹",
+    "url": "https://arxiv.org/abs/2612.06172",
+    "date": "2026-12-03",
+    "source": "arXiv 2612.06172",
+    "what": "论文在 AIDev（6 个 AI 编程 agent 产生的 769 万 PR）上区分「模板 emoji」与「agent 自己写的 emoji」：41% 的 PR 含 emoji，去掉模板后只剩 8.4%；剩下的自写 emoji 在密度、位置、范围上仍能识别 agent（未见仓库上 macro-F1 0.62，随机 0.17）。Google Jules 的标题模板影响最大。",
+    "why": "12-03 新论文；它提醒用 PR 文本研究 agent 的人：大部分「风格差异」其实是工具模板，不先清洗会高估 agent 个性。",
+    "insight": "分析 agent 产出（提交、PR、文档）前先去模板：固定前缀/页脚会污染风格与质量统计；反过来，若要做 agent 溯源，模板是最强信号，自写内容只是弱补充。"
+  }
+]

@@ -1,0 +1,57 @@
+[
+  {
+    "rank": 1,
+    "repo": "n8n-io/n8n",
+    "url": "https://github.com/n8n-io/n8n",
+    "stars": 213334,
+    "trend": "+3,001 stars/24天（对比 2026-11-13）",
+    "what": "fair-code 工作流自动化平台：可视化拖拽节点、可写自定义代码，内置 AI/LLM 与 Agent 节点，能把模型、工具和业务系统串成自动化流程，同时提供云端与自托管版本。",
+    "why": "24 天新增 3,001★，2026-12-07 仍有提交；AI 能力被并进通用自动化平台，说明企业更愿意在既有工作流里挂 agent，而不是新起一套系统。",
+    "insight": "做数字员工编排可参考「节点即能力」：把 agent 拆成可复用节点、复用既有触发器；但 fair-code 许可限制对外托管售卖，内部自建没问题，商业化前先核许可。",
+    "image": "images/2026-12-07/n8n-io-n8n.jpg"
+  },
+  {
+    "rank": 2,
+    "repo": "Graphify-Labs/graphify",
+    "url": "https://github.com/Graphify-Labs/graphify",
+    "stars": 157834,
+    "trend": "+7,167 stars/17天（对比 2026-11-20）",
+    "what": "把代码库（含文档、SQL schema、配置、PDF、图片）转成可查询知识图谱的 CLI：代码用 tree-sitter AST 本地解析、不调 LLM，每条边带 EXTRACTED/INFERRED 置信标记；一条 /graphify 接入 Claude Code、Cursor、Codex 等 20+ agent。",
+    "why": "17 天新增 7,167★，2026-12-06 有提交；它把「agent 反复读文件」换成一次建图 + 按图查询，直接对上长会话的上下文成本。",
+    "insight": "给 agent 做代码上下文时，先建确定性 AST 图（零 LLM、零外传）再用子图喂模型，比全量向量索引更可解释；推断边与抽取边要分开标注，否则模型会把猜的依赖当事实。",
+    "image": "images/2026-12-07/graphify-labs-graphify.jpg"
+  },
+  {
+    "rank": 3,
+    "repo": "github/spec-kit",
+    "url": "https://github.com/github/spec-kit",
+    "stars": 154174,
+    "trend": "+3,470 stars/17天（对比 2026-11-20）",
+    "what": "GitHub 官方的规格驱动开发工具包：specify init 初始化，用 /speckit-constitution、specify、plan、tasks 等命令把「先写规格再实现」固化成 agent 可执行流程，支持 Copilot、Claude Code 等集成与 presets/workflows 扩展。",
+    "why": "17 天新增 3,470★，2026-12-04 有提交；它把需求→规格→计划→任务做成可复用命令，等于给 coding agent 补流程约束。",
+    "insight": "把需求转成 agent 能吃的规格时可直接借它的阶段拆分；关键在每阶段产物可评审，否则 SDD 只是把跑偏提前固化。",
+    "image": "images/2026-12-07/github-spec-kit.jpg"
+  },
+  {
+    "rank": 4,
+    "repo": "langchain-ai/langchain",
+    "url": "https://github.com/langchain-ai/langchain",
+    "stars": 150455,
+    "trend": "+526 stars/17天（对比 2026-11-20）",
+    "what": "agent 工程平台/框架：统一模型、工具、检索与状态抽象，可把多步 agent 编排成可观测的链；主线同时提供 LangGraph 等有状态编排组件。",
+    "why": "17 天仅新增 526★，但 2026-12-07 仍有提交——热度趋稳、迭代未停，说明它已从新框架变成存量基建。",
+    "insight": "新项目别默认从 LangChain 起步：先确认是否只需几十行直连模型调用；确实需要状态机/多 agent 时再上 LangGraph，避免为一层抽象付出排障成本。",
+    "image": "images/2026-12-07/langchain-ai-langchain.jpg"
+  },
+  {
+    "rank": 5,
+    "repo": "Shubhamsaboo/awesome-llm-apps",
+    "url": "https://github.com/Shubhamsaboo/awesome-llm-apps",
+    "stars": 147089,
+    "trend": "+2,712 stars/26天（对比 2026-11-11）",
+    "what": "100+ 个可运行的开源 AI 应用合集（Apache-2.0）：starter agents、advanced agents、agent skills、RAG 等目录，每个示例端到端可跑；skills 可用 npx skills add 直接装进 Claude Code、Codex、Cursor。",
+    "why": "26 天新增 2,712★，2026-12-05 有提交；示例带真实代码和 CI 门槛，比只列链接的清单更接近可复用起点。",
+    "insight": "做 agent 原型先用同类示例做基线，再替换成自家工具与数据；示例多为演示级权限与错误处理，安全与成本控制要自己补。",
+    "image": "images/2026-12-07/shubhamsaboo-awesome-llm-apps.jpg"
+  }
+]
