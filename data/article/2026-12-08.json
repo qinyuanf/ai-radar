@@ -1,0 +1,80 @@
+[
+  {
+    "rank": 1,
+    "title": "LLM UI smells and how to avoid them",
+    "title_cn": "LLM 生成界面的常见坏味道",
+    "url": "https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb",
+    "date": "2026-12-08",
+    "source": "GitHub Gist（birep），Hacker News 1,095 分 / 349 评论",
+    "what": "一篇把电影「无动机运镜」类比到 AI 生成界面的批评指南：列出紫色渐变光球、玻璃拟态、无意义滚动视差、装饰性 eyebrow 等 slop 特征，并归因到模型的统计均值收敛、RLHF 偏好浮夸、以及把内部提示词泄漏到界面文案。",
+    "why": "HN 1,095 分 / 349 评论，是当日最高热帖且 2026-12-08 仍在更新；AI 写前端已普及，但「能跑」和「像人设计」之间差的是克制。",
+    "insight": "给前端 agent 的提示词加一条硬规则：任何视觉元素必须能回答「它传达了什么状态、引导了什么动作」，答不上就删；把这条写进评审清单，比堆「现代、精致」这类形容词更能压住模板味。"
+  },
+  {
+    "rank": 2,
+    "title": "Local models are good enough now",
+    "title_cn": "本地小模型已经够用了",
+    "url": "https://www.potluria.com/blog/local-models-are-good-enough-now",
+    "date": "2026-12-06",
+    "source": "alec potluri 博客，Hacker News 626 分 / 489 评论",
+    "what": "作者以 Qwen3.8-27B 与 Inkling 2 Mini 为例，论证「够用」的小模型已能在 24GB 显卡上量化运行、支持视觉输入、用 8-bit KV cache 撑到 20 万 token 以上，并以自己的私有任务集做基线，认为多数日常任务不必再租云端大模型。",
+    "why": "HN 626 分 / 489 评论，讨论集中在「够用的阈值怎么定」；量化损失、单卡成本与上下文长度三个约束同时被满足，是本地部署转向实用的信号。",
+    "insight": "给数字员工选模型按「任务分布」而不是榜单选：先用 20~50 个真实任务建私有基线，再决定哪些走本地小模型、哪些升级到前沿模型；可把 24GB 单卡 + 8-bit KV cache 作为本地档位参考配置。"
+  },
+  {
+    "rank": 3,
+    "title": "How we measure alignment",
+    "title_cn": "OpenAI 如何度量对齐",
+    "url": "https://openai.com/index/how-we-measure-alignment",
+    "date": "2026-12-03",
+    "source": "OpenAI 官方博客（Safety and Alignment），2026-12-03",
+    "what": "OpenAI 说明对齐度量的三条路径：静态评测测已知风险、生产环境观察真实行为、用 AI agent 对抗式诱发失准；并逐项列出盲区——静态评测易被「应试」、线上观察难比较且罕见故障难覆盖、对抗搜索的发现不等于生产频率。",
+    "why": "官方首次把三类测量的适用边界写成对照表；在 agent 大规模上线阶段，「评测通过」与「线上可靠」之间的落差需要被显式管理。",
+    "insight": "给 agent 建评测至少分两层：离线静态集管回归，线上采样管未知故障，二者都不能单独作为放行依据；把「模型是否意识到自己在被评测」当独立风险项，用例要混入真实流量并定期轮换。"
+  },
+  {
+    "rank": 4,
+    "title": "The demand for frontier intelligence",
+    "title_cn": "前沿智能的需求曲线",
+    "url": "https://openai.com/index/the-demand-for-frontier-intelligence",
+    "date": "2026-12-02",
+    "source": "OpenAI 官方研究博客（Economic Research），2026-12-02",
+    "what": "OpenAI 经济研究团队统计 4 月至 11 月企业用户行为：单活跃用户每周对大型推理模型的请求量增长 3.5 倍，而总请求量只增 1.4 倍；工程与 IT 等技术岗位使用前沿模型更多，基准能力提升越大的部门用量增长越快。",
+    "why": "这是厂商侧少见的用量结构披露：增长主要来自「更难的任务」而非「更多人随便用」，说明企业正把前沿模型放到关键路径。",
+    "insight": "做成本规划别按「人均调用量线性增长」估，而要按「难任务占比上升」估：把请求按难度分层，给推理模型预算单独设阈值与降级策略，避免关键路径被普通流量挤占。"
+  },
+  {
+    "rank": 5,
+    "title": "They are vibecoding in the field",
+    "title_cn": "田野里的氛围编程",
+    "url": "https://fig.blue/posts/they-are-vibecoding-in-the-field/",
+    "date": "2026-12-08",
+    "source": "fig.blue 博客，Hacker News 439 分 / 260 评论",
+    "what": "一位为海洋科学家做工具的工程师在珊瑚礁保护会议上观察到：几乎没有编程经验、常驻供电不稳地区的野外工作者，正用 Claude 等 agent 自建标注系统、募款站点，并把 GitHub 上的模型直接跑在自己的 GoPro 素材上。",
+    "why": "HN 439 分 / 260 评论；作者据此提出两个判断——工程师必须更贴近用户，否则用户自己用 agent 做出「够用」版本；掌握数据与 API 的系统记录方会更有价值。",
+    "insight": "数字员工的产品边界要往「数据与 API」收：界面层会因 agent 生成而迅速商品化，难替代的是权威数据、稳定接口与权限；做需求先问「我们的系统记录和数据接口是不是比界面更值钱」。"
+  },
+  {
+    "rank": 6,
+    "title": "What AI math is like: a look into the sub-n-log-n multiplication algorithm",
+    "title_cn": "AI 做数学：次 n log n 乘法",
+    "url": "https://vitalik.eth.limo/general/2026/12/07/what_ai_math_is_like_a_look_into_the_sub-n-log-n_multiplication_algorithm.html",
+    "date": "2026-12-07",
+    "source": "Vitalik Buterin 博客，Hacker News 237 分 / 97 评论",
+    "what": "Vitalik 拆解近期「次 n log n 整数乘法」结果，展示 AI 在数学研究中实际扮演的角色：不是一次性给出定理，而是在大量候选构造、形式化验证与反例搜索之间迭代，人类负责判断方向与验证价值。",
+    "why": "HN 237 分 / 97 评论，正值业界讨论「AI 能否独立做研究」；这篇给了一个具体且可检验的协作流程样本。",
+    "insight": "把 agent 用在硬任务上，流程应是「生成大量候选 → 自动验证/证伪 → 人挑方向」，而不是让模型一次交付答案；验证器（测试、形式化检查、对照实验）的能力决定 agent 的上限。"
+  },
+  {
+    "rank": 7,
+    "title": "Build a 100% Local Family Medical Companion on Mac with Google MedGemma 2",
+    "title_cn": "用 MedGemma 2 搭本地家庭病历助手",
+    "url": "https://ashutoshai.com/showcase/guides/local-family-medical-companion",
+    "date": "2026-12-07",
+    "source": "ashutoshai.com 实战指南，Hacker News 254 分 / 102 评论",
+    "what": "一份 7 章实战教程：在 Apple Silicon 上用本地 Ollama 跑 Google MedGemma 2，离线解析加密的化验单 PDF、按 88 个 LOINC 码归一化指标、导出 HL7 FHIR R4，并用单个 Swift WKWebView 文件包成不到 2MB 的原生 Mac 应用，全程只绑定 127.0.0.1。",
+    "why": "HN 254 分 / 102 评论；它把「敏感数据的本地 agent」从口号落到可复现栈：本地推理 + 结构化医疗标准 + 最小化原生壳，并列出 Ollama 与 macOS 的实际坑。",
+    "insight": "处理敏感数据的数字员工优先做「本地推理 + 标准格式映射」：输出对齐行业标准（如 FHIR/LOINC）比自定义 JSON 更容易被下游接受；服务绑定回环地址并默认离线，比事后脱敏更可靠。",
+    "image": "images/2026-12-08/build-a-100-local-family-medical-companion-on-ma.jpg"
+  }
+]

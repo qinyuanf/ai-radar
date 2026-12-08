@@ -1,0 +1,57 @@
+[
+  {
+    "rank": 1,
+    "repo": "wrong-nebula/sculta",
+    "url": "https://github.com/wrong-nebula/sculta",
+    "stars": 12771,
+    "trend": "2026-12-02 新建，6 天内 12,771★；首日快照：总 12,771★，2026-12-07 有提交",
+    "what": "用 Rust 重写的无头 3D 建模引擎（约 1.7MB 原生 / 0.8MB WASM），替代 953MB 的 headless Blender + bpy：自带声明式管道语言、语义化边/面选择器、严格流形布尔运算和零 GPU 预览渲染，同时提供 CLI、WASM 与 MCP server。",
+    "why": "12-02 建仓，6 天 12,771★ / 1,029 fork；作者给出冷启动 + GLB 导出比 Blender 快 77–89 倍的对比，MCP 直接对接 agent。",
+    "insight": "给 agent 配 3D/CAD 工具时先算「启动开销 × 调用次数」：把重型桌面软件换成小二进制 + MCP 能显著降低每次工具调用的固定成本；但必须先验证几何内核（布尔/流形）在你的模型上正确，速度不能替代正确性。",
+    "image": "images/2026-12-08/wrong-nebula-sculta.jpg"
+  },
+  {
+    "rank": 2,
+    "repo": "mocasus/unprompted",
+    "url": "https://github.com/mocasus/unprompted",
+    "stars": 714,
+    "trend": "2026-11-29 新建，9 天内 714★；首日快照：总 714★，2026-12-05 有提交",
+    "what": "给编码 agent 的设计方向协议：7 个通过 WCAG 校验的版式原型、67 项检查 + 6 条契约的证据门禁与自动修复、Tailwind v4/shadcn 导出，以及 6 个工具的 MCP server。",
+    "why": "11-29 建仓，9 天 714★ / 25 fork；它针对的正是「AI 生成紫色渐变模板」的同质化问题，把设计约束变成可执行检查。",
+    "insight": "前端 agent 的产出质量可以用「检查清单 + 自动修复」兜底：把可访问性、间距、对比度写成 60 多条确定性规则，先过门禁再让人评审，比只写「请生成好看的界面」有效得多。",
+    "image": "images/2026-12-08/mocasus-unprompted.jpg"
+  },
+  {
+    "rank": 3,
+    "repo": "itsthecsguy/ratchet",
+    "url": "https://github.com/itsthecsguy/ratchet",
+    "stars": 475,
+    "trend": "2026-11-28 新建，10 天内 475★；首日快照：总 475★，2026-12-08 有提交",
+    "what": "把 CLAUDE.md、AGENTS.md、SKILL.md 里的约束「类型检查」化：用约 4MB 的 Rust 二进制把自然语言护栏转成确定性规则，在 Claude Code、Codex、Cursor 等不同 agent 框架上统一执行。",
+    "why": "11-28 建仓，10 天 475★ / 32 fork；agent 规则文件正在变成事实标准，但「写了没人执行」是普遍问题。",
+    "insight": "我们的 skill/AGENTS 约束应逐步从自然语言迁到可执行校验：能写成脚本检查的（目录白名单、禁止命令、必填字段）就别只写在提示词里，提示词只保留判断类规则。",
+    "image": "images/2026-12-08/itsthecsguy-ratchet.jpg"
+  },
+  {
+    "rank": 4,
+    "repo": "aporiafox/AI-Xue",
+    "url": "https://github.com/aporiafox/AI-Xue",
+    "stars": 412,
+    "trend": "2026-12-04 新建，4 天内 412★；首日快照：总 412★，2026-12-04 有提交",
+    "what": "《AI学》高中人工智能通识教材：上下两册共 178 页，提供 Typst 源码与高清 PDF，配在线试读和互动数学实验，内容许可 CC BY-NC-SA 4.0。",
+    "why": "12-04 建仓，当天 412★ / 45 fork；中文 AI 通识教材仍稀少，且用可编译的 Typst 写源码，便于校本化修改。",
+    "insight": "做内部 AI 培训材料可参考「源码即教材」：用 Typst/Markdown 管内容、公式与实验，版本可 diff、可局部替换，比发 PDF 更适合快速迭代和本地化。",
+    "image": "images/2026-12-08/aporiafox-ai-xue.jpg"
+  },
+  {
+    "rank": 5,
+    "repo": "xintu1314/screenbench",
+    "url": "https://github.com/xintu1314/screenbench",
+    "stars": 284,
+    "trend": "2026-11-30 新建，8 天内 284★；首日快照：总 284★，2026-12-05 有提交",
+    "what": "给编码 agent 的多屏 UI 设计系统与本地 MCP 视觉工作台：提供 41 种风格、36 种动效、多屏设计 token 与参考流程，支持在页面上点击标注 DOM 后回传给 Claude Code、Cursor、Codex。",
+    "why": "11-30 建仓，8 天 284★ / 43 fork；它把「设计参考 + 视觉反馈」做成 agent 可调用的本地工具，补上纯文本提示缺的视觉闭环。",
+    "insight": "想让 agent 改 UI，先给它「可点选的视觉反馈通道」：在本地页面标注问题区域并回传 DOM 路径，比截图加文字描述更少歧义；设计 token 要从同一份源导出，避免风格与代码两套。",
+    "image": "images/2026-12-08/xintu1314-screenbench.jpg"
+  }
+]

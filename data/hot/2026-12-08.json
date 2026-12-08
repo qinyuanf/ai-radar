@@ -1,0 +1,57 @@
+[
+  {
+    "rank": 1,
+    "repo": "TauricResearch/TradingAgents",
+    "url": "https://github.com/TauricResearch/TradingAgents",
+    "stars": 125731,
+    "trend": "+2,549 stars/18天（对比 2026-11-20）",
+    "what": "多智能体金融研究 agent：把投研拆成基本面/新闻/情绪/技术等分析师、多空研究员、交易员与风控角色，辩论式协作产出结论，每个数字都标来源并附编号引用；现已做成可安装的 TypeScript CLI，支持任意模型、计划模式与导出 PDF 报告。",
+    "why": "18 天新增 2,549★，2026-12-04 仍有提交，仓库累计 2.4 万 fork；它把「多角色辩论 + 每个事实带出处」做进投研流程，是可验证型 agent 的现成样板。",
+    "insight": "做分析型数字员工可直接借它的「结论必须带来源编号」约束：把每个事实绑到检索片段或接口字段，评审先看引用覆盖率再看结论对错；多角色辩论只保留能给出反例的角色，否则容易互相附和。",
+    "image": "images/2026-12-08/tauricresearch-tradingagents.jpg"
+  },
+  {
+    "rank": 2,
+    "repo": "browser-use/browser-use",
+    "url": "https://github.com/browser-use/browser-use",
+    "stars": 122987,
+    "trend": "+1,460 stars/18天（对比 2026-11-20）",
+    "what": "开源浏览器 agent 基础设施：模型在持久 Python REPL 里写代码，通过 browser-harness 辅助函数和原生 Chrome DevTools 协议操作真实浏览器，支持任意 LLM、本地或云端浏览器，云版本提供 stealth、验证码与住宅代理（约 $0.06/浏览器小时）。",
+    "why": "18 天新增 1,460★，2026-12-07 有提交；它把「agent 操作网页」收敛成 REPL + CDP 两个原语并保持 MIT 许可，是当前自建网页自动化的主流基座。",
+    "insight": "自建网页自动化优先接 CDP 而不是再包一层 DOM 抽象：让模型写可重放的小脚本、失败时读 REPL 输出再改，比逐步点选更容易定位问题；生产要精确 pin 版本，并把验证码/代理成本提前算进预算。",
+    "image": "images/2026-12-08/browser-use-browser-use.jpg"
+  },
+  {
+    "rank": 3,
+    "repo": "rasbt/LLMs-from-scratch",
+    "url": "https://github.com/rasbt/LLMs-from-scratch",
+    "stars": 109684,
+    "trend": "+1,572 stars/28天（对比 2026-11-10）",
+    "what": "《Build a Large Language Model (From Scratch)》官方代码：用 PyTorch 从分词、注意力、预训练一路手写到指令微调，配套 Jupyter Notebook 可按章节逐步运行。",
+    "why": "28 天新增 1,572★，2026-12-05 有提交；模型能力快速商品化后，团队仍需要能读懂 KV cache、位置编码与训练损失的人来做上下文与成本取舍。",
+    "insight": "把它当团队 onboarding 基线课：要求做 agent 的同学至少手跑注意力与 LoRA 章节，再讨论上下文长度、显存与量化时才不会被框架参数糊住；不追求训练效果，重点是能解释每步的显存与计算开销。",
+    "image": "images/2026-12-08/rasbt-llms-from-scratch.jpg"
+  },
+  {
+    "rank": 4,
+    "repo": "tt-a1i/archify",
+    "url": "https://github.com/tt-a1i/archify",
+    "stars": 105485,
+    "trend": "首日快照：总 105,485★，2026-12-08 有提交",
+    "what": "面向编码 agent 的画图技能：把想法、方案或代码库转成可交互 HTML，内置 10 种图类型、4 种一页纸答案、架构诊断、PR/MR 讲解与 1080p 视频，可一条命令接入 Claude Code、Codex、Cursor。",
+    "why": "首次进入热门榜就 10.5 万★，2026-12-08 仍在提交；说明「让 agent 产出可交互图」已成独立技能品类，而不是 markdown 渲染的附属能力。",
+    "insight": "评审架构方案时可让 agent 直接产出交互图 + 一页纸结论，人只看图和差异；但图必须由代码与依赖事实生成，别让模型凭印象画，否则漂亮的图会掩盖错误的调用关系。",
+    "image": "images/2026-12-08/tt-a1i-archify.jpg"
+  },
+  {
+    "rank": 5,
+    "repo": "hugohe3/ppt-master",
+    "url": "https://github.com/hugohe3/ppt-master",
+    "stars": 83050,
+    "trend": "+3,758 stars/15天（对比 2026-11-23）",
+    "what": "把 PDF、DOCX、网页等文档转成原生 PowerPoint：输出真实形状、转场与动画、数据图表，可按演讲备注生成配音，并支持套用企业自有 .pptx 模板。",
+    "why": "15 天新增 3,758★，是本周期涨幅最大的热门仓，2026-12-07 仍有提交；企业里「文档→汇报材料」是高频且可验收的 agent 场景。",
+    "insight": "做文档类数字员工优先产出「原生可编辑文件」而不是截图或 PDF：下游还要改版式和品牌模板，纯渲染结果没法二次编辑；模板套用要做成显式参数，避免每次生成风格漂移。",
+    "image": "images/2026-12-08/hugohe3-ppt-master.jpg"
+  }
+]
