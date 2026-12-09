@@ -1,0 +1,80 @@
+[
+  {
+    "rank": 1,
+    "title": "State of AI, 2026",
+    "title_cn": "2026 年 AI 现状报告",
+    "url": "https://openrouter.ai/state-of-ai/2026",
+    "date": "2026-12-08",
+    "source": "OpenRouter 年度报告（HN 298 分 / 113 评论）",
+    "what": "覆盖 2025-12 至 2026-11 约 3.13 千万亿 token、2090 亿次请求的年度报告：11 月 79% 的 token 来自 agent 类 API key，agent 请求平均 8.6 万 token、约为人类的 24 倍；平台均价一年降 84%，开源权重模型拿下 78% 的 token，但闭源仍占约四分之三花费。",
+    "why": "HN 298 分 / 113 评论，发布当天即在工程圈发酵；它用一手流量数据坐实了「agent 已成 token 消费主体」和「缓存把成本打下来」，而不是靠厂商口径。",
+    "insight": "估算成本时按「agent 请求 ≈ 24× 人类长度、输入占 99%、缓存命中约 91%」建模，别套聊天场景均价；优化优先级应是提示缓存 > 模型档位 > 输出长度。",
+    "image": "images/2026-12-09/state-of-ai-2026.jpg"
+  },
+  {
+    "rank": 2,
+    "title": "Nano Banana 3 brings precise creative control to your images",
+    "title_cn": "Nano Banana 3：更精确的图像控制",
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
+    "date": "2026-12-08",
+    "source": "Google 官方博客（HN 826 分 / 410 评论）",
+    "what": "Google 发布 Nano Banana 3 图像模型，官方定位是「最精确」的一代：支持透明背景、角色一致性和可延续的多轮编辑，已在其图像产品中上线。",
+    "why": "HN 826 分 / 410 评论，是当天热度最高的产品发布；图像编辑从「一次性出图」转向「多轮可控修改」，直接影响素材/配图类工作流。",
+    "insight": "做内容/素材自动化时优先用「多轮编辑 + 角色/风格一致」能力，把一次生成拆成可回退的编辑步骤，比反复重抽更稳更省。"
+  },
+  {
+    "rank": 3,
+    "title": "On Donald Knuth's lecture “Claude and The Art of Computer Programming”",
+    "title_cn": "评 Knuth 讲座《Claude 与编程艺术》",
+    "url": "https://www.lesswrong.com/posts/g4fRpj6S9joAhSkWk/donald-knuth-near-the-end",
+    "date": "2026-12-08",
+    "source": "LessWrong（HN 649 分 / 472 评论）",
+    "what": "LessWrong 上一篇评述 Donald Knuth 讲座《Claude and The Art of Computer Programming》的文章——讲座由《计算机程序设计艺术》作者本人谈 Claude 与程序设计。",
+    "why": "登上 HN 649 分 / 472 评论，是当天讨论热度最高的 AI 话题之一；一线奠基者对 LLM 的态度常被用来校准「AI 到底替代码农多少」。",
+    "insight": "别把「大师也用 AI」当采用理由；更该抄的是他的验证习惯——LLM 生成的算法与证明仍要能被人逐行复核，否则只是把不确定性往后挪。"
+  },
+  {
+    "rank": 4,
+    "title": "Ask HN: Is AI “Skill” Irrelevant?",
+    "title_cn": "AI 时代，「技能」还重要吗？",
+    "url": "https://news.ycombinator.com/item?id=50796504",
+    "date": "2026-12-07",
+    "source": "Hacker News 讨论（478 分 / 432 评论）",
+    "what": "Hacker News 上的讨论帖，追问在模型越来越强的当下，个人「AI 技能」（提示、工具编排等）是否正在贬值，还是被重新定义。",
+    "why": "478 分 / 432 评论，评论数接近分数，说明这是从业者的真实焦虑而非围观；与近期大量「agent harness / skills」类仓库爆发相互印证。",
+    "insight": "对我们而言值得押注的不是提示词技巧，而是任务分解、工具契约与失败兜底这类可验证的工程能力——团队培养和考核都应向这三项倾斜。"
+  },
+  {
+    "rank": 5,
+    "title": "Scaling a coordinated response to critical vulnerabilities",
+    "title_cn": "用 AI 协同响应关键漏洞",
+    "url": "https://openai.com/index/vulnerability-response-with-ai",
+    "date": "2026-12-08",
+    "source": "OpenAI 官方博客",
+    "what": "OpenAI 介绍如何用 Codex 协同处置关键漏洞：跨产品评估风险、在补丁可用前先测试防御，把漏洞响应流程的一部分交给编码 agent。",
+    "why": "2026-12-08 发布，是官方少见的「agent 用于安全响应」一手流程披露；把 agent 从写代码推进到安全运营环节。",
+    "insight": "安全类数字员工要先划权限边界：让 agent 做评估、复现、写测试这类只读或可回滚动作，真正的打补丁与放量仍由人确认，才敢接生产。"
+  },
+  {
+    "rank": 6,
+    "title": "How we measure alignment",
+    "title_cn": "我们如何衡量对齐",
+    "url": "https://openai.com/index/how-we-measure-alignment",
+    "date": "2026-12-03",
+    "source": "OpenAI 官方博客",
+    "what": "OpenAI 说明其对齐度量方式：静态评测、训练与部署期的监控、以及对抗性审计三条线，并交代每种手段能看到什么、看不到什么。",
+    "why": "2026-12-03 发布；在 agent 大规模上线、评测分数与真实流量背离（同期 OpenRouter 报告亦指出榜单与用量脱节）的背景下，方法论比单一分数更重要。",
+    "insight": "给数字员工建评测照这三层铺：离线静态用例、线上行为监控、红队对抗；并写清每层覆盖的失败类型，别用一个 benchmark 分数代替上线门禁。"
+  },
+  {
+    "rank": 7,
+    "title": "Local LLM Development is here?",
+    "title_cn": "本地大模型开发时代到了吗？",
+    "url": "https://blog.klabbet.com/2026/12/07/local-llm-development-is-here/",
+    "date": "2026-12-07",
+    "source": "Klabbet 博客（HN 244 分 / 268 评论）",
+    "what": "一篇实测博客：用 Qwen4 35B A3B（12-04 发布）在本地跑编码任务，对比 GPT Terra 6.1——规划耗时接近（4 分 30 秒 vs 5 分），但实现阶段本地模型 89 分钟 / 10 次返工，云端 58 分钟 / 4 次返工。",
+    "why": "HN 244 分 / 268 评论；它给出少见的同任务对照数据，而不是笼统的「本地模型也能用」，正面回应隐私与成本诉求。",
+    "insight": "评估本地模型别看榜单，按「规划质量 / 实现返工次数 / 安全缺口」在真实任务上打分；当返工成本高于省下的 API 费时，本地化只在隐私强约束场景才划算。"
+  }
+]

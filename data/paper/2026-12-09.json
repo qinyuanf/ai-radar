@@ -1,0 +1,90 @@
+[
+  {
+    "rank": 1,
+    "title": "Customizing Agents from Past Trajectories: An Interaction Design Space and Self-Grounded Probe",
+    "title_cn": "从历史轨迹定制智能体的交互设计",
+    "url": "https://arxiv.org/abs/2612.11660",
+    "date": "2026-12-07",
+    "source": "arXiv 2612.11660",
+    "what": "研究如何从开发者过去的会话轨迹里挖规则、写进 AGENTS.md 和 skills 来定制编码 agent；基于 10 个已部署系统与 6 位从业者访谈，抽象出 6 层 16 维的交互设计空间，并做了可运行的自 grounding 探针。",
+    "why": "2026-12-07 上传；它把「从轨迹自动生成 agent 规则」从技术管线推进到交互设计层面，恰好对应近期 ECC、claude-mem 等仓库的爆发。",
+    "insight": "做技能/规则自动沉淀时，先定义「哪一层给谁看、怎么让用户用自己的日志对照」；只做后台挖规则、不给可解释的对照界面，用户不会信任也不会采纳。"
+  },
+  {
+    "rank": 2,
+    "title": "When Knowledge Goes Stale: Evaluating and Repairing Externalized Knowledge in GUI Agents under Environment Drift",
+    "title_cn": "环境漂移下 GUI 智能体知识的失效与修复",
+    "url": "https://arxiv.org/abs/2612.11614",
+    "date": "2026-12-07",
+    "source": "arXiv 2612.11614",
+    "what": "提出 WebArena-Drift 基准：在保持任务可完成的前提下改动界面与流程，测记忆增强型 GUI agent 的旧知识是否失效；结果显示漂移后约四分之一旧记忆被判过期，并提出 MemoryRepair 按失败任务回探、选择性更新记忆。",
+    "why": "2026-12-07 上传；它量化了「记忆会过期」这一常被忽视的运维成本，并给出可操作的修复路径。",
+    "insight": "长期记忆必须带「有效期 / 来源」并能被失败反查：当某段记忆关联的任务连续失败，自动回探它的来源任务重新验证，而不是继续注入。"
+  },
+  {
+    "rank": 3,
+    "title": "Action Decision Models for Computer Use",
+    "title_cn": "面向电脑操作的动作决策模型",
+    "url": "https://arxiv.org/abs/2612.11711",
+    "date": "2026-12-07",
+    "source": "arXiv 2612.11711",
+    "what": "提出动作决策模型（ADM）：用带前瞻的教师模型比较候选动作的短续写，蒸馏出学生模型的动作偏好；在三个网页基准上把任务成功率提升 5% 以上（隐身浏览器 7.2%，WebVoyager 约 10%），4M 参数的头就能接近 4B 解码器。",
+    "why": "2026-12-07 上传；它证明「选对动作」可以和「生成动作」解耦，用很小的判别头换大幅成功率提升。",
+    "insight": "电脑操作类 agent 可拆成「生成候选动作 + 小判别器择优」两段：判别器便宜、可单独迭代，比一味加大多模态主干更划算。"
+  },
+  {
+    "rank": 4,
+    "title": "Outcome-Gated Reread Credit: Zero-Hyperparameter Token-Level Credit Assignment for Grounded RLVR",
+    "title_cn": "结果门控重读：token 级信用分配",
+    "url": "https://arxiv.org/abs/2612.11646",
+    "date": "2026-12-07",
+    "source": "arXiv 2612.11646",
+    "what": "针对工具调用/检索生成里「一处错值毁掉整段正确输出」的问题，提出 ARG：只在语法有效但结果错的混合样本上，用冻结的重读标注器给 token 级信用加权，零超参、零新增可训练参数。",
+    "why": "2026-12-07 上传；它纠正了 GRPO 类方法把整段失败均匀罚的粗粒度问题，直击函数调用场景的信用分配。",
+    "insight": "给工具型 agent 做 RL/微调时别把失败 rollout 整段当负样本；先定位哪几个 token 不支持事实，只惩罚错误片段，否则会把正确的语法和事实一起压掉。"
+  },
+  {
+    "rank": 5,
+    "title": "HIVE: Graph-Valued Probabilistic Latent Memory for Cooperative Multi-Agent Language Models",
+    "title_cn": "多智能体协作的图值概率潜记忆",
+    "url": "https://arxiv.org/abs/2612.11675",
+    "date": "2026-12-07",
+    "source": "arXiv 2612.11675",
+    "what": "提出 HIVE：用一个持久的概率潜图在多个语言模型 agent 间传递「潜在」证据，而不是把内部表示解码成自然语言再重编码；潜节点数与 agent 数解耦，支持异构主干、有向通信与共享不确定性。",
+    "why": "2026-12-07 上传；它给「多 agent 协作」提供了绕过自然语言瓶颈的通信方案，并给出联合分布的推导。",
+    "insight": "多 agent 系统若卡在「互相读小作文」，可评估用共享结构化状态（潜向量/图）替代部分自然语言通信；但要先验证异构模型间表示是否可比，否则共享的只是噪声。"
+  },
+  {
+    "rank": 6,
+    "title": "The AI Efficient Market Hypothesis: Ensemble Arbitrage and Model Monoculture",
+    "title_cn": "AI 有效市场假说与模型同质化",
+    "url": "https://arxiv.org/abs/2612.11677",
+    "date": "2026-12-07",
+    "source": "arXiv 2612.11677",
+    "what": "提出 AI 有效市场假说：在给定单次推理预算下，守规矩的简单集成（投票、路由、验证选择）相对最优单模型难有大幅超额；并用无套利条件推导出三类集成都隐含某种「模型单一化」。",
+    "why": "2026-12-07 上传；它为「堆模型集成是否值得」提供了理论边界，呼应 OpenRouter 报告里「多模型并用成为常态」的现实。",
+    "insight": "做模型路由/集成前先算账：若各模型在同一预算下错误高度重叠，投票和路由的增益会很小；先把预算花在能改变错误分布的差异化模型上，再谈集成。"
+  },
+  {
+    "rank": 7,
+    "title": "Many Benign Errors are Better than A Few Severe Ones: Evaluating Hallucination Severity",
+    "title_cn": "幻觉严重度评估：多良性错胜少重错",
+    "url": "https://arxiv.org/abs/2612.11636",
+    "date": "2026-12-07",
+    "source": "arXiv 2612.11636",
+    "what": "把幻觉从「有/无」的二元判定改成两个可解释维度：不合理性（相对来源/常识有多离谱）与影响（被当真后的误导/危害），并在多领域标注上发现大量幻觉其实既合理又无害；按严重度评测会改变模型排名。",
+    "why": "2026-12-07 上传；它解释了为什么「幻觉率」常和用户体验对不上，并给出可落地的分级口径。",
+    "insight": "给摘要/报告类 agent 定质量门禁时别只统计幻觉条数：按「不合理性 × 影响」分级，优先拦高影响失真、放过无害的合理推断，减少误杀与无效返工。"
+  },
+  {
+    "rank": 8,
+    "title": "What Learned KV-Cache Compensation Actually Repairs",
+    "title_cn": "学习式 KV 缓存补偿到底修复了什么",
+    "url": "https://arxiv.org/abs/2612.11620",
+    "date": "2026-12-07",
+    "source": "arXiv 2612.11620",
+    "what": "追问「学到的 KV 缓存补偿到底修了什么」：其 CalKV 用两个小网络修正被丢弃 token 的均值 key/value，但换成另一篇文档的统计量仍保留 82–92% 收益，同等大小、不看统计的适配器也能打平；说明补偿主要修的是一个与丢弃内容无关的系统性偏移。",
+    "why": "2026-12-07 上传；这是一个少见的「负结果 / 去魅」研究，直接挑战「补偿网络学到了内容」的假设。",
+    "insight": "做 KV 压缩时先把「系统性偏移」和「内容损失」分开测：若增益来自固定偏移，一个简单校准就够，别再堆复杂补偿网络和超大循环状态。"
+  }
+]

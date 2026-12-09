@@ -1,0 +1,57 @@
+[
+  {
+    "rank": 1,
+    "repo": "HKUDS/Game-Anything",
+    "url": "https://github.com/HKUDS/Game-Anything",
+    "stars": 3583,
+    "trend": "+2,822 stars/2天（对比 2026-12-07，2026-12-06 建仓）",
+    "what": "HKU 的 HKUDS 团队开源项目，让 agent 通过「玩游戏」来学习：把浏览器游戏当作可交互的训练/评测环境，走 game-based learning 路线。",
+    "why": "2026-12-06 建仓，2 天新增约 2,822★ 冲到 3,583★，是本周增速最高的新仓库之一（12-08 仍有提交）。",
+    "insight": "想把 agent 能力做进评测闭环，浏览器游戏是低成本、可自动判分的交互环境；先接一两个确定性小游戏做回归，比纯对话评测更易暴露工具调用缺陷。",
+    "image": "images/2026-12-09/hkuds-game-anything.jpg"
+  },
+  {
+    "rank": 2,
+    "repo": "l0K1ngg/how-to-train-your-gpt-zh",
+    "url": "https://github.com/l0K1ngg/how-to-train-your-gpt-zh",
+    "stars": 628,
+    "trend": "+162 stars/2天（对比 2026-12-07，2026-12-01 建仓）",
+    "what": "《How to Train Your GPT》中文版：从分词、注意力、训练到推理，再到 LoRA/QLoRA/DPO 微调，逐行带中文注释地手写一个 GPT，并配 B 站视频。",
+    "why": "2026-12-01 建仓，2 天 +162★ 到 628★（对比 12-07），在中文 LLM 教学类新仓库里增速靠前。",
+    "insight": "团队新人想补齐「模型内部怎么跑」的底子，这类可运行的中文注释教材比啃论文快；建议配一个最小可训 demo 作为 onboarding 任务。",
+    "image": "images/2026-12-09/l0k1ngg-how-to-train-your-gpt-zh.jpg"
+  },
+  {
+    "rank": 3,
+    "repo": "NVlabs/nanolize",
+    "url": "https://github.com/NVlabs/nanolize",
+    "stars": 486,
+    "trend": "首日快照：总 486★，2026-12-08 有提交（2026-12-04 建仓）",
+    "what": "NVIDIA Labs 的工具：把任意仓库「纳缩」成极简版——砍掉约一半代码，同时保留（选定的）行为，用于提炼可维护的最小实现。",
+    "why": "2026-12-04 建仓，12-08 仍有提交、4 天到 486★；「用 agent 做代码瘦身且行为可验证」正卡在遗留系统维护的痛点上。",
+    "insight": "治理历史包袱时可用「保留指定行为 + 大幅减码」做增量重写：先圈定必须保留的行为用例，再让工具剪枝，最后用用例回归守住等价性。",
+    "image": "images/2026-12-09/nvlabs-nanolize.jpg"
+  },
+  {
+    "rank": 4,
+    "repo": "d3xvn/pawn",
+    "url": "https://github.com/d3xvn/pawn",
+    "stars": 330,
+    "trend": "+212 stars/2天（对比 2026-12-07，2026-12-06 建仓）",
+    "what": "一个仅 94 万参数的国际象棋 Transformer，不靠搜索、纯由模型落子，在 DeepMind 的棋题基准上拿到 74.6% 正确率。",
+    "why": "2026-12-06 建仓，2 天 +212★ 到 330★（对比 12-07），用极小模型挑战「必须搜索」的直觉。",
+    "insight": "它提醒我们：很多任务的瓶颈在「表示」而非「搜索预算」。设计决策类 agent 时先把状态编码和打分头做对，再考虑加搜索或多轮，往往更省算力。",
+    "image": "images/2026-12-09/d3xvn-pawn.jpg"
+  },
+  {
+    "rank": 5,
+    "repo": "zellige-ai/basinkv",
+    "url": "https://github.com/zellige-ai/basinkv",
+    "stars": 219,
+    "trend": "+42 stars/5天（对比 2026-12-04，2026-12-01 建仓）",
+    "what": "面向 llama.cpp、SGLang、vLLM V1 的稀疏 KV 缓存服务：用「有界显存」策略让长上下文推理在有限 GPU 上跑得起来。",
+    "why": "2026-12-01 建仓，5 天 +42★ 到 219★（对比 12-04）；同期 arXiv 也在追问「学到的 KV 压缩到底修了什么」，说明长上下文成本是硬约束。",
+    "insight": "自建推理时把 KV 缓存当一等资源做配额与淘汰，而非无脑加显存；先量化「上下文长度—显存—质量」三条曲线，再决定压缩策略。",
+    "image": "images/2026-12-09/zellige-ai-basinkv.jpg"
+  }
+]
