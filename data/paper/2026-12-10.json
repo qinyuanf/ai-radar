@@ -1,0 +1,90 @@
+[
+  {
+    "rank": 1,
+    "title": "Reference-Free Skill-Based Self-Evolution for Professional Work",
+    "title_cn": "无参考答案的技能自进化",
+    "url": "https://arxiv.org/abs/2612.13587",
+    "date": "2026-12-08",
+    "source": "arXiv 2612.13587",
+    "what": "研究没有外部验证器时 agent 能否自进化：把 SkillOpt 改成 SkillOpt-GDP，用 LLM 批判轨迹、生成技能并验证更新，不依赖标准答案或评分细则。GDPval 加权分最多提升 5.0 分，学到的技能迁移到未见过的 JobBench 最多提升 4.3 分；并提出 GDPJudgeBench 诊断批判与验证质量。",
+    "why": "2026-12-08 上传；多数专业任务的成败是定性、隐式的，这篇文章把「技能自沉淀」从有评分器的场景推进到无评分器场景，同时点明 LLM 自验证是瓶颈。",
+    "insight": "做技能自动沉淀时把「生成」和「验证」拆成两个独立环节，并定期人工抽检批判质量；否则错误技能会被固化，越用越偏。"
+  },
+  {
+    "rank": 2,
+    "title": "OSCP: Ordered State-Change Prediction for Reinforcement Learning of Agents",
+    "title_cn": "排序状态变化预测：agent 的辅助监督",
+    "url": "https://arxiv.org/abs/2612.13675",
+    "date": "2026-12-08",
+    "source": "arXiv 2612.13675",
+    "what": "提出 OSCP：复用当前策略的 rollout，从成功轨迹里抽取任务相关的状态变化并按时间排序，作为多步辅助预测目标，与 RL 目标联合训练。Qwen2.5-7B 上 ALFWorld 达 84.6%、WebShop 73.9%，比 GRPO 高 9.5 / 5.8 个百分点；ScienceWorld 达到 40% 成功率所需 rollout 少 40.6%。",
+    "why": "2026-12-08 上传；环境交互是 agent RL 最贵的资源，它用「未来状态变化」替代「重建下一句观测」，且推理时零额外开销。",
+    "insight": "训练工具型 agent 别只回放动作 token：把成功轨迹的状态差异抽成监督信号，样本效率明显更高，适合内部小模型与有限沙箱预算。"
+  },
+  {
+    "rank": 3,
+    "title": "AmphionLive: An Open-Source Full-Duplex Voice Interaction Agent",
+    "title_cn": "全双工语音交互 agent 开源栈",
+    "url": "https://arxiv.org/abs/2612.13684",
+    "date": "2026-12-08",
+    "source": "arXiv 2612.13684",
+    "what": "开源全双工语音 agent：常开语音前端 + 异步后端 LLM，支持打断、插话与边说边调工具；发布 EmiliaDuplex 5.58 万小时双声道对话数据与 1.7B/4B/9B 模型，每 80ms 做轮次与 barge-in 决策，可直接接入 DeepSeek Harness、Pi、Claude Code、Codex CLI。",
+    "why": "2026-12-08 上传；首个带异步委派标注的公开语料加可落地 harness，把语音交互从回合制推到「边说边做」。",
+    "insight": "语音数字员工把「听说」和「做事」解耦：前端只做 VAD、打断与播报，任务编排交给异步 agent；80ms 级决策窗口是体验门槛，别把 LLM 放在音频主循环里。"
+  },
+  {
+    "rank": 4,
+    "title": "Training Language Models to Orchestrate Their Own Exploration",
+    "title_cn": "训练模型自己编排探索",
+    "url": "https://arxiv.org/abs/2612.13552",
+    "date": "2026-12-08",
+    "source": "arXiv 2612.13552",
+    "what": "发现 CoT 越长越容易「探索收缩」——大量算力花在重复已有方向；现成 LLM 做多 agent 编排会重复提案、过早终止，且加规模不改善。提出 LOrE 两阶段训练（合成轨迹中训 + 多轮 RL，任务奖励叠加探索奖励），9B/27B 编排者在 100 万 token 以上预算下持续提升。",
+    "why": "2026-12-08 上传；它给「多 agent 是否值得」提供了可训练路径，并指出瓶颈在编排能力而非单个模型规模。",
+    "insight": "上多 agent 之前先测编排器：统计重复提案率、提前终止率、算力分配曲线；三项不达标时，加 agent 数量只会放大浪费。"
+  },
+  {
+    "rank": 5,
+    "title": "Safe Deployment-Time Learning from Untrusted Users",
+    "title_cn": "部署后从不可信用户学习的安全机制",
+    "url": "https://arxiv.org/abs/2612.13633",
+    "date": "2026-12-08",
+    "source": "arXiv 2612.13633",
+    "what": "给出 DTL 管线的两条攻击通道：攻击者抢先命名新类可让 89.1% 测试图被错误归入已有类；只展示 VLM 认可的错图可让错误标签几乎全部被学习。提出 SafeDTL：视觉证据决定是否合并、LLM 同义词判断只作提案、反复被驳的声明删除；四个基准上首类攻击 ≤2.2%，伪装错标 ≤26.2%（原方案 95–100%）。",
+    "why": "2026-12-08 上传；上线后持续学习的 agent 必然吃进不可信输入，这篇文章把攻击面写清楚并给出可落地的防护顺序。",
+    "insight": "任何「从用户反馈自动更新」的回路都要有：写入前证据门槛、可疑标签隔离区、可回滚记录，以及「重命名不覆盖旧类」的硬约束。"
+  },
+  {
+    "rank": 6,
+    "title": "What Memory Do World Models Need?",
+    "title_cn": "世界模型需要什么样的记忆",
+    "url": "https://arxiv.org/abs/2612.13504",
+    "date": "2026-12-08",
+    "source": "arXiv 2612.13504",
+    "what": "提出 AptMem：按注意力头分配长程摘要（KV 压缩）、原始 KV 样例或两者兼有，用「该头对完整历史的注意力响应误差 + 存储成本」做分配。WBench 上综合质量优于各类记忆压缩基线、接近全历史 KV，同时延迟与峰值显存更低。",
+    "why": "2026-12-08 上传；长上下文记忆的成本是硬约束，它给出「按部件分配记忆形态」的折中，而不是全局一刀切压缩。",
+    "insight": "agent 记忆别统一摘要：关键实体保留原始片段、背景走摘要，并按「谁要用」分配；评测同时看质量、延迟、显存三项，只看质量会选出跑不动的方案。"
+  },
+  {
+    "rank": 7,
+    "title": "The Mismeasure of Toxicity: Most Published Scores Cannot Be Identified, Reproduced, or Validated",
+    "title_cn": "毒性评分大多不可复现",
+    "url": "https://arxiv.org/abs/2612.13623",
+    "date": "2026-12-08",
+    "source": "arXiv 2612.13623",
+    "what": "普查 8,215 篇论文、21,729 次毒性工具使用：仅 11.3% 标明了可识别的工具版本，6.8% 同时报告可复现配置；重打 52 个数据集发现专有工具无版本漂移（Perspective 德语分数自 2024 年下降 0.32）；177 位作者中只有 37% 能复现自己的测量。提出 ToxTrace 记录模式并公开 3.86 亿条评分。",
+    "why": "2026-12-08 上传；Perspective 将于 2026 年底关停，评测基础设施的可复现性问题会直接冲击所有「模型安全分数」的跨期比较。",
+    "insight": "内部评测报告必须记录「工具 + 版本或查询日期 + 配置 + 目标构念」并归档原始输出；否则跨月对比的安全指标不可信，出问题也无法归因。"
+  },
+  {
+    "rank": 8,
+    "title": "Heimdal: A PII Masking Model That Outperforms OpenAI's Privacy Filter and GLiNER2",
+    "title_cn": "PII 脱敏：先掩码再交给大模型",
+    "url": "https://arxiv.org/abs/2612.13614",
+    "date": "2026-12-08",
+    "source": "arXiv 2612.13614",
+    "what": "25 种欧洲语言的 PII 掩码模型：先把个人数据掩码再送进 LLM，回答后回填真实值。REDACT 的 13 种语言上残留 7.9% 个人数据字符（GLiNER2 为 12.9%、OpenAI privacy-filter 为 16.0%），全部基准泄漏都低于两者；但英文 Gretel 上不如 bardsai v3，且所有基准均为合成数据。",
+    "why": "2026-12-08 上传；在数据最小化与出境约束下，前置脱敏是比「模型承诺不训练」更可验证的控制点，而且现在有了公开对比数字。",
+    "insight": "把 PII 脱敏做成独立前置层，映射表只留本地；选型用第三方基准 + 成对置信区间，别只看厂商自测，也别忽略语言覆盖差异。"
+  }
+]

@@ -1,0 +1,83 @@
+[
+  {
+    "rank": 1,
+    "title": "Kimi K3.1 Pro performs comparably to Claude Mythos 5 on our new cyber ranges",
+    "title_cn": "开放权重模型攻防能力追平闭源前沿",
+    "url": "https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges",
+    "date": "2026-12-08",
+    "source": "英国 AI 安全研究所 AISI 博客（HN 306 分 / 110 评论）",
+    "what": "AISI 用三个新靶场（Doing Life、Doing Life Advanced、Zero Energy）测 Moonshot 的 Kimi K3.1 Pro：DL 端到端成功 3/10、Claude Mythos 5 为 2/10；DLA 上 Kimi 成功 1/10；两者都没攻破 Zero Energy。Kimi 未拒绝任何任务，一次成功约花 42 美元。",
+    "why": "2026-12-08 发布、HN 306 分；这是首个开放权重模型在长程攻防任务上追平 6 月闭源前沿的公开评测，4–7 个月的能力差仍在，但绝对水位整体抬高了。",
+    "insight": "agent 沙箱按「有实时杀软、流量签名、无默认口令」的基线加固，别把安全寄托在模型拒答上——开放权重模型可被去保护，拒答不构成控制点。",
+    "image": "images/2026-12-10/kimi-k3-1-pro-performs-comparably-to-claude-myth.jpg"
+  },
+  {
+    "rank": 2,
+    "title": "Copilot Fusion: #1 among coding agents, at one-third the cost",
+    "title_cn": "多模型编排把编码 agent 成本降到三分之一",
+    "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+    "date": "2026-12-07",
+    "source": "GitHub 官方博客（HN 221 分 / 127 评论）",
+    "what": "GitHub 的逐轮多模型编排：每轮在 Single / Cascade / Critique 三种工作流中选择模型与推理档。Artificial Analysis 编码 agent 榜第一（60 分、$4.13/任务），Terminal-Bench 4.1 达 71.2%，比 Opus 5.5 方案省 67%，缓存命中率 95%。",
+    "why": "2026-12-07 发布、HN 221 分；它把「多模型编排」做成有独立榜单与逐任务成本的产品，证明成本优化点已经从模型单价转到路由与提示缓存。",
+    "insight": "多模型编排必须保「一个 root 模型持有上下文」：judge/critic 只读不改写主上下文，否则每次换模型都会整段历史重新计费——他们靠这条把 root 切换率从 52% 降到 37%。",
+    "image": "images/2026-12-10/copilot-fusion-1-among-coding-agents-at-one-thir.jpg"
+  },
+  {
+    "rank": 3,
+    "title": "Theta – A foundation model trained on neural network weights directly",
+    "title_cn": "首个直接学习神经网络权重的基础模型",
+    "url": "https://weightspacelabs.ai/theta/",
+    "date": "2026-12-08",
+    "source": "Weight Space Labs 发布（HN 481 分 / 160 评论）",
+    "what": "Theta 是 3B 参数的自编码器，用从 320 万个 Hugging Face 模型中筛出的 5 万个模型权重训练：把权重按神经元切成 256 维 token、压到 128 维潜空间。ResNet-50 压缩 2 倍重建后 top-1 为 60.4%，潜空间精修 10 步到 67.4%，仍低于原模型 76.3%。",
+    "why": "2026-12-08 发布、HN 481 分；第一次把「权重作为数据模态」做到大规模预训练并开源权重，权重检索、谱系与潜空间优化从论文走进可复现实验。",
+    "insight": "模型资产治理可以先做权重指纹：用统一嵌入做相似度与来源检索，比 README 元数据可靠；但重建还差 9 个百分点，现阶段别把它当模型替换或微调的替代品。"
+  },
+  {
+    "rank": 4,
+    "title": "Updates to our Usage Policy and cyber safeguards for cryptanalysis",
+    "title_cn": "Claude 收紧密码学攻防类使用政策",
+    "url": "https://claude.com/changelog/cyber-safeguards-cryptanalysis",
+    "date": "2026-12-08",
+    "source": "Anthropic / Claude Changelog（HN 227 分 / 222 评论）",
+    "what": "Anthropic 更新使用政策与网络安全防护：禁止用 Claude 研发新的或改进的破解广泛使用密码学的方法，或求解其安全依赖的数学问题。防护已上线 Opus 5.5、Fable 5.2、Mythos 5.2，预计影响 Opus 上不到 0.006% 的会话；给应用加密、修密码学代码 bug 仍允许。",
+    "why": "2026-12-08 发布、HN 227 分；与 12-05 OpenAI/Anthropic 联合声明、BBC 报道同属「模型数学能力外溢到密码学」事件簇，厂商开始用政策而非模型能力兜底。",
+    "insight": "安全类 agent 要划清「工程性 vs 研究性」：允许审计、修复、迁移这类可回滚动作，禁止产出新攻击方法；同时在上线评测里记录误杀率，政策型拦截一定会有误伤。",
+    "image": "images/2026-12-10/updates-to-our-usage-policy-and-cyber-safeguards.jpg"
+  },
+  {
+    "rank": 5,
+    "title": "How much water and electricity does AI use?",
+    "title_cn": "OpenAI 首次公布单次查询的水电开销",
+    "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use",
+    "date": "2026-12-09",
+    "source": "OpenAI 官方博客（附技术报告 PDF）",
+    "what": "OpenAI 用 2026 年 7 月的真实请求给出分位数：单次查询电力中位 0.33 Wh、平均 2.9 Wh；数据中心水耗中位 0.002 mL、平均 0.97 mL；发电用水（仅美国站点）中位 0.91 mL、平均 11 mL。样本覆盖略超四分之一的推理容量。",
+    "why": "2026-12-09 发布；把「一封邮件一瓶水」的传闻替换成可核对的中位/平均/P90 口径，并披露 3–7 月平均每查询电力降 27%、水降 49%。",
+    "insight": "做成本或碳核算时用中位数与 P90 双口径，并注明是否含发电用水；agent 长任务落在长尾，用平均值估会同时高估典型任务、低估重任务。"
+  },
+  {
+    "rank": 6,
+    "title": "Anneal – Formal verification for Rust programs in Lean 4",
+    "title_cn": "Anneal：用 Lean 4 验证 Rust 程序",
+    "url": "https://github.com/google/anneal",
+    "date": "2026-12-09",
+    "source": "Google 开源仓库 google/anneal（HN 749 分 / 207 评论）",
+    "what": "Google 开源的 Rust 形式化验证器：把 rustc 的 MIR 忠实转成 Lean 4，用户提供程序、规格与证明，Anneal 输出版式可读的「回执」，明确区分已证明、假设成立与不成立。目标是把安全保证从 safe Rust 的内存安全扩展到 unsafe 代码与自定义契约，目前为 alpha。",
+    "why": "HN 749 分；在「AI 生成代码越来越难人工审」的背景下，它把正确性问题引向可机器检查的规格与证明，并用差异测试、变异测试和红队守住可信基。",
+    "insight": "对高风险 agent 产出（权限、计费、数据迁移）先写机器可检查的规格再让工具验证；短期内按作者定位把它当「bug 检测器」用，而不是正确性神谕。",
+    "image": "images/2026-12-10/anneal-formal-verification-for-rust-programs-in-.jpg"
+  },
+  {
+    "rank": 7,
+    "title": "HCSEC-2026-64 – Security Update Regarding HashiCorp CI Systems",
+    "title_cn": "HashiCorp CI 系统遭未授权访问",
+    "url": "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-9-2026/78844",
+    "date": "2026-12-09",
+    "source": "HashiCorp 安全公告 HCSEC-2026-64（HN 798 分 / 347 评论）",
+    "what": "HashiCorp 于 12-05 发现 CI 系统被恶意访问，12-09 进一步确认 HCP Terraform 环境内存在未授权访问并暂停该服务。自查称已发布版本、Signore1 签名密钥与 12-04 至 12-08 的发布签名活动均未见篡改，但调查仍在进行；建议锁定 Terraform 依赖、只用官方渠道、暂停自动升级。",
+    "why": "HN 798 分 + 更新帖 399 分；构建、签名、分发链路是 CI 凭据最集中的地方，也是 agent 自动化最容易拿到高权限的入口，事件尚未收口。",
+    "insight": "今天就做三件事：Terraform provider 全量锁版本、CI 令牌最小化并轮换、发布流水线禁止自动升级；并把「签名密钥不落在 CI 明文环境变量」写成硬约束。"
+  }
+]

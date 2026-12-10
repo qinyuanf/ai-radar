@@ -1,0 +1,57 @@
+[
+  {
+    "rank": 1,
+    "repo": "morluto/rea",
+    "url": "https://github.com/morluto/rea",
+    "stars": 494787,
+    "trend": "+14,971 stars/13天（对比 2026-11-27）",
+    "what": "面向逆向工程的工具链：从 App 行为一路分析到原生二进制，提供 CLI，并以 agent skill / MCP 方式接入 Claude Code 等编码 agent；仓库主语言 TypeScript。",
+    "why": "+14,971★/13 天、12-10 仍有提交、总量 49.5 万★，说明「把重型分析工具包装成 agent 可调用能力」已是主流形态，而不是让模型自己看原始数据。",
+    "insight": "做分析类数字员工时照这个分层抄：原始字节处理留在本地 CLI，agent 只负责编排与解释，上下文里永远不放二进制或大段原始输出。",
+    "image": "images/2026-12-10/morluto-rea.jpg"
+  },
+  {
+    "rank": 2,
+    "repo": "openclaw/openclaw",
+    "url": "https://github.com/openclaw/openclaw",
+    "stars": 395944,
+    "trend": "+498 stars/10天（对比 2026-11-30）",
+    "what": "跨平台个人 AI 助手：主打「真的替你把事做完」，强调可自托管、数据归自己，覆盖任意操作系统与平台，提供托管站点 openclaw.ai。",
+    "why": "总量 39.6 万★、8.3 万 fork，但 10 天只 +498★，同时积累了 1 万+ 未关闭 issue——热度见顶后，多平台分发与维护成本开始显形。",
+    "insight": "内部要自建通用助理，先收窄到一个平台与一组高频任务，把「工具执行面 + 权限边界」做扎实；多端适配是最贵的部分，不要一开始就做。",
+    "image": "images/2026-12-10/openclaw-openclaw.jpg"
+  },
+  {
+    "rank": 3,
+    "repo": "obra/superpowers",
+    "url": "https://github.com/obra/superpowers",
+    "stars": 335508,
+    "trend": "+9,666 stars/15天（对比 2026-11-25）",
+    "what": "一套 agentic skills 框架与开发方法论：把头脑风暴、计划、编码、评审拆成可复用技能，并采用 subagent 驱动的开发流程，主语言是 Shell。",
+    "why": "+9,666★/15 天、12-09 仍有提交、33.5 万★；在「skills 即流程资产」这件事上，它是目前最完整的公开范式之一，未关闭 issue 仅 231。",
+    "insight": "把团队 SDLC 拆成显式技能文件（做什么、判据、产出），并用子 agent 分工并行；比一条长提示词更容易回归测试和按角色授权。",
+    "image": "images/2026-12-10/obra-superpowers.jpg"
+  },
+  {
+    "rank": 4,
+    "repo": "DietrichGebert/ponytail",
+    "url": "https://github.com/DietrichGebert/ponytail",
+    "stars": 207915,
+    "trend": "+11,012 stars/17天（对比 2026-11-23）",
+    "what": "让编码 agent 像「最懒的资深工程师」一样思考：先判断这段代码能不能不写、能不能删、能不能复用，主打 YAGNI 与最小改动，含 Cursor 规则与 Claude Code 插件。",
+    "why": "+11,012★/17 天、12-10 仍有提交、20.8 万★；在 agent 生成代码量暴涨后，「少写」本身成了被市场认可的质量目标。",
+    "insight": "给 agent 加一道写码前的否决关：先输出「复用/删除/不写」的结论与依据，再允许生成；用测试守住底线，防止过度删减引入回归。",
+    "image": "images/2026-12-10/dietrichgebert-ponytail.jpg"
+  },
+  {
+    "rank": 5,
+    "repo": "Panniantong/Agent-Reach",
+    "url": "https://github.com/Panniantong/Agent-Reach",
+    "stars": 119087,
+    "trend": "+4,818 stars/16天（对比 2026-11-24）",
+    "what": "给 agent 装「眼睛」的统一 CLI：读取与搜索 Twitter、Reddit、YouTube、GitHub、Bilibili、小红书，宣称零 API 费用，可作为 MCP 工具接入。",
+    "why": "+4,818★/16 天、12-04 有提交、11.9 万★；外部信息接入从「每个源一个 SDK」收敛成一个命令层，符合 agent 工具标准化的方向。",
+    "insight": "接外部信息优先做统一出口 + 每源限速/合规开关：爬虫型数据源必须可熔断、可脱敏，否则一次封禁会拖垮整条 agent 链路。",
+    "image": "images/2026-12-10/panniantong-agent-reach.jpg"
+  }
+]

@@ -1,0 +1,57 @@
+[
+  {
+    "rank": 1,
+    "repo": "liebridunin1973/meshmuse",
+    "url": "https://github.com/liebridunin1973/meshmuse",
+    "stars": 1416,
+    "trend": "首日快照：2026-12-07 建仓，3 天 1416★",
+    "what": "Blender 的 AI 助手与 MCP 桥：用本地或云端模型在场景里对话式生成物体、材质和灯光，也允许外部 AI 客户端通过 MCP 连接操作 Blender。",
+    "why": "2026-12-07 建仓，3 天到 1,416★；同期 Blender 相关 MCP 仓库集中冒头，说明 3D 创作正在复刻「代码 agent 接 IDE」的路径。",
+    "insight": "把创作工具接进 agent 时，优先用 MCP 暴露「原子操作 + 场景状态查询」，而不是让模型直接生成脚本；前者可回滚、可预览，出错成本低得多。",
+    "image": "images/2026-12-10/liebridunin1973-meshmuse.jpg"
+  },
+  {
+    "rank": 2,
+    "repo": "mrnote-ai/MRNote",
+    "url": "https://github.com/mrnote-ai/MRNote",
+    "stars": 1188,
+    "trend": "首日快照：2026-12-02 建仓，8 天 1188★",
+    "what": "AI 原生工作台：把写作、绘图、规划和 Word/Excel/PPT/PDF 的真实格式编辑放在一起，基于开源编辑器与 CRDT 协同，支持 MCP，从 MR Office 项目独立而来。",
+    "why": "2026-12-02 建仓，8 天 1,188★（12-09 仍有提交）；「AI 生成 + 真格式落地」比纯 Markdown 工作台更贴近企业文档交付。",
+    "insight": "文档类 agent 的最后一公里是格式保真：让模型产出结构化中间表示，再由真实编辑器渲染成 docx/pptx，避免「内容对、版式全崩」。",
+    "image": "images/2026-12-10/mrnote-ai-mrnote.jpg"
+  },
+  {
+    "rank": 3,
+    "repo": "DominikScholz/walzer",
+    "url": "https://github.com/DominikScholz/walzer",
+    "stars": 645,
+    "trend": "首日快照：2026-12-07 建仓，3 天 645★",
+    "what": "把音频当代码写：用几行 JavaScript 描述歌曲，在实时编辑器里试听，再用小型 Rust/WASM 引擎在任意应用中播放，MIT 许可、主打 AI 友好。",
+    "why": "2026-12-07 建仓，2 天 645★；「DSL + 轻量运行时」让模型生成的内容可被确定性执行，正好绕开音频生成模型不可控的问题。",
+    "insight": "需要可控产物的生成任务（音频、图表、排版），优先选「结构化 DSL + 确定性渲染器」：模型只写 DSL，正确性由运行时保证，可 diff 可回放。",
+    "image": "images/2026-12-10/dominikscholz-walzer.jpg"
+  },
+  {
+    "rank": 4,
+    "repo": "erkamyaman/sleepytoken",
+    "url": "https://github.com/erkamyaman/sleepytoken",
+    "stars": 556,
+    "trend": "首日快照：2026-12-08 建仓，2 天 556★",
+    "what": "把用不完的 AI 配额「睡后利用」：在你睡觉时消费剩余 token，把笔记里的想法自动做成项目原型，面向 claude-code 等编码 agent 的批处理场景。",
+    "why": "2026-12-08 建仓，2 天 556★；当订阅额度成为沉没成本，「把非实时任务排到空闲时段批跑」开始被产品化。",
+    "insight": "内部 agent 平台可以做「离线队列 + 配额感知调度」：把文档整理、回归重跑、依赖升级这类非实时任务放到低峰/空闲额度执行，成本几乎为零。",
+    "image": "images/2026-12-10/erkamyaman-sleepytoken.jpg"
+  },
+  {
+    "rank": 5,
+    "repo": "Eas00000n/persona-loop",
+    "url": "https://github.com/Eas00000n/persona-loop",
+    "stars": 165,
+    "trend": "首日快照：2026-12-06 建仓，4 天 165★",
+    "what": "把人设调到「像人在说话」的技能：批量生成几百条样本 → 由 agent 盲审打分 → 修改人设 → 循环迭代，直到语气自然，适配 Claude Code、Codex 等。",
+    "why": "2026-12-06 建仓，1 天 165★（中文项目）；它把「人设调优」从一次性写作变成带反馈回路的评测循环，和本期 arXiv 的技能自进化研究同向。",
+    "insight": "人设/话术优化别靠感觉改提示词：先定 5–8 个可判定的维度（口语度、信息密度、越界率），批量采样后让独立 agent 盲评，再改，循环 3 轮即可收敛。",
+    "image": "images/2026-12-10/eas00000n-persona-loop.jpg"
+  }
+]
