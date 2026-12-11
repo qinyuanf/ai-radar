@@ -1,0 +1,57 @@
+[
+  {
+    "rank": 1,
+    "repo": "f/prompts.chat",
+    "url": "https://github.com/f/prompts.chat",
+    "stars": 179795,
+    "trend": "+1,347 stars/16天（对比 2026-11-25）",
+    "what": "社区提示词共享库（前身 Awesome ChatGPT Prompts）：可按主题浏览、收藏、自托管，组织内可完全私有部署，主语言 MDX。",
+    "why": "16 天 +1,347★、12-11 仍有提交、17.9 万★，是「提示词资产」体量最大的公开入口；在提示词正被 skills / 结构化资产取代的阶段，它反映存量沉淀的规模。",
+    "insight": "内部提示词库别停在散装文本：按「场景-输入-判据-输出」编号版本化，并转成可回归测试的 skill 文件，否则只是搜得到、难复用。",
+    "image": "images/2026-12-11/f-prompts-chat.jpg"
+  },
+  {
+    "rank": 2,
+    "repo": "open-webui/open-webui",
+    "url": "https://github.com/open-webui/open-webui",
+    "stars": 160757,
+    "trend": "+1,298 stars/16天（对比 2026-11-25）",
+    "what": "自托管的大模型交互界面，支持 Ollama 与 OpenAI 兼容 API，多用户、可接 MCP，前端用 Svelte。",
+    "why": "16 天 +1,298★、12-10 仍有提交、16 万★；自托管「一层 UI + 网关」已是企业接入多模型的最低成本方案。",
+    "insight": "多模型接入先做统一网关（Key / 额度 / 审计）再配一层 UI，别让每个业务各自直连模型；网关层最容易补限流与成本归因。",
+    "image": "images/2026-12-11/open-webui-open-webui.jpg"
+  },
+  {
+    "rank": 3,
+    "repo": "Comfy-Org/ComfyUI",
+    "url": "https://github.com/Comfy-Org/ComfyUI",
+    "stars": 150809,
+    "trend": "+2,513 stars/17天（对比 2026-11-24）",
+    "what": "基于节点图的扩散模型（图像 / 视频 / 音频）GUI、API 与后端，强调本地推理与可编排工作流，主语言 Python。",
+    "why": "17 天 +2,513★、12-11 仍有提交、15 万★，但未关闭 issue 已达 5,807——节点生态繁荣的同时维护负担显著。",
+    "insight": "需要可控生成时用「节点 / DSL + 确定性运行时」：流程可版本化、可回放；但要设插件准入与版本锁定，否则可复现性会被节点生态吃掉。",
+    "image": "images/2026-12-11/comfy-org-comfyui.jpg"
+  },
+  {
+    "rank": 4,
+    "repo": "harry0703/MoneyPrinterTurbo",
+    "url": "https://github.com/harry0703/MoneyPrinterTurbo",
+    "stars": 148724,
+    "trend": "+3,477 stars/17天（对比 2026-11-24）",
+    "what": "根据主题或关键词，用大模型加自动化工作流一键生成高清短视频（脚本、素材、字幕、合成一条龙），主语言 Python。",
+    "why": "17 天 +3,477★、12-09 仍有提交、14.9 万★；「一句话到成片」把多步内容流水线收敛为一个入口，是 agent 编排在内容生产的成熟范式。",
+    "insight": "内容类 agent 用「固定流水线 + 每步可替换模型」而非一个巨型提示词：每步产物落盘可重跑，失败只补那一步，成本与排障都可控。",
+    "image": "images/2026-12-11/harry0703-moneyprinterturbo.jpg"
+  },
+  {
+    "rank": 5,
+    "repo": "HKUDS/DeepTutor",
+    "url": "https://github.com/HKUDS/DeepTutor",
+    "stars": 66790,
+    "trend": "+3,998 stars/15天（对比 2026-11-26）",
+    "what": "港大开源的个性化长期辅导系统，主题覆盖 ai-agents、multi-agent-systems、deepresearch，提供 CLI 与产品站点。",
+    "why": "15 天 +3,998★、12-10 仍有提交、6.7 万★；在「多 agent 做深领域任务」上，教育辅导最能暴露记忆与规划的缺陷。",
+    "insight": "做辅导 / 助理型 agent，先解决「长期学习者记忆 + 可解释的下一步」再谈多 agent；否则并发发散只会放大不一致。",
+    "image": "images/2026-12-11/hkuds-deeptutor.jpg"
+  }
+]

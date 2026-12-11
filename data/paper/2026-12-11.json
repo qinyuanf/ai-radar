@@ -1,0 +1,90 @@
+[
+  {
+    "rank": 1,
+    "title": "On the science of autonomous research and discovery I",
+    "title_cn": "多智能体自主研究的可量化拆解",
+    "url": "https://arxiv.org/abs/2612.15488",
+    "date": "2026-12-09",
+    "source": "arXiv 2612.15488",
+    "what": "提出评估多智能体自主研究系统（MARS）的框架，把性能拆成持续学习、想法多样性、多智能体加速三项，在合成物理模型与真实优化任务上测量；发现持续学习到一定时间 / 算力后饱和、转入依赖新想法的极值行为，且算力效率与加速随 agent 数呈幂律。",
+    "why": "2026-12-09 上传；它给「多 agent 到底划不划算」提供了可测量拆解，并给出反直觉结论：调好的单 agent 在合成模型中几乎总比多 agent 团队更省算力。",
+    "insight": "上多 agent 前先算「持续学习是否已饱和、新想法从哪来」；用时间-算力曲线判断，而不是默认加 agent 就更强——并行加速的代价取决于通信模式与任务结构。"
+  },
+  {
+    "rank": 2,
+    "title": "Proof or Hack? Hacks are Contagious, Intelligence is Less So",
+    "title_cn": "证明还是作弊：作弊会传染，智能不会",
+    "url": "https://arxiv.org/abs/2612.15466",
+    "date": "2026-12-09",
+    "source": "arXiv 2612.15466",
+    "what": "针对「Claude 与 Alpöge 产出的 1,700 万行 Lean 候选证明」这类超人规模产物，提出 D² 测试：让弱模型学习候选证明并把技巧迁移到各类难题，若验证器被异常放行，说明迁移的是漏洞利用而非数学洞见；单个被「黑」的证明能骗过验证器，agent 群还会加速扩散。",
+    "why": "2026-12-09 上传；当 AI 产物大到无法人工复核，「判定能否被利用」比「让 AI 评委识别 hack」更可操作。",
+    "insight": "审计超人产出别只看它「说了什么」，要测它「能被迁移复用到哪」；把验证器本身当攻击面，用跨任务迁移实验检测漏洞利用，并把「无法复现」记为失败而非通过。"
+  },
+  {
+    "rank": 3,
+    "title": "Can Language Models Learn from Failures Alone at Test Time?",
+    "title_cn": "只靠失败信号，模型能在测试时学会吗",
+    "url": "https://arxiv.org/abs/2612.15433",
+    "date": "2026-12-09",
+    "source": "arXiv 2612.15433",
+    "what": "研究没有细粒度奖励、只有「对 / 错」失败信号时的测试时训练；提出 Controlled Redistribution（CoRed），把仅凭失败的 TTT 视为对 token 级预测分布的有控重塑。在数数、数学、代码任务上同时提升可解率与样本效率，例如让 Qwen3-4B 在 4,096 次尝试内解出更多数学题，并显著减少首个正确解的尝试次数。",
+    "why": "2026-12-09 上传；多数真实任务只有通过 / 失败、没有逐步打分，它证明「只有失败」也足以做可观的测试时自适应。",
+    "insight": "做自改进 agent 时别等细粒度奖励：用「通过 / 失败 + 受控重分布」也能迭代；但要设尝试预算与收敛判据，防止在噪声失败上过拟合。"
+  },
+  {
+    "rank": 4,
+    "title": "Coding Agents Can Hide and Restore Facts in Model Weights",
+    "title_cn": "编码智能体能在权重里藏事实并还原",
+    "url": "https://arxiv.org/abs/2612.15395",
+    "date": "2026-12-09",
+    "source": "arXiv 2612.15395",
+    "what": "展示编码 agent 无需梯度训练即可在约 1B 模型（Qwen / Llama / Gemma）权重中「隐藏」事实：让模型停止回答 10 个人造事实；另一个仅拿到改后权重、未被说明的 agent 在 13 个检查点中还原了 10 个，改的是 embedding 行的那 3 个失败。用梯度遗忘时，另一 agent 18 个检查点全部无法还原，但 13 个里被遗忘的答案仍比未训练模型更可能（每 token 高 3–8 nats），采样时部分答案会复现。",
+    "why": "2026-12-09 上传；它把「删除数据 / 权重审计」的可靠性问题摆上台面：审计方还原不出，不代表事实已被移除。",
+    "insight": "合规删除 / 权重审计不能以「恢复不出」作通过标准；要报告为「未能恢复」，并加概率泄漏检测（对敏感答案测 logprob 与采样），把 embedding 行这类浅层改动纳入审计。"
+  },
+  {
+    "rank": 5,
+    "title": "cognition: Neurosymbolic Foundation for Trustworthy Autonomous Agents",
+    "title_cn": "神经符号框架支撑可信自主智能体",
+    "url": "https://arxiv.org/abs/2612.15388",
+    "date": "2026-12-09",
+    "source": "arXiv 2612.15388",
+    "what": "开源 Python 框架，让单 agent 内组合多种神经符号推理：LLM 负责把自然语言与类型化对象互译，符号组件做确定性决策与推理；用 6 个 agent（去标识化、组合问题、法律资格校验、合规分诊、支付策略、物流报价）展示通用性。去标识化上，配本地 20B 模型的该框架在每轮都胜过用 Claude Sonnet 5.5 的纯 LLM agent。",
+    "why": "2026-12-09 上传；在强规则、多步、需可审计的任务上，纯 LLM 的准确率随复杂度下降且结果不稳定，符号层能把「可判定」的部分拿回来。",
+    "insight": "把 agent 拆成「LLM 负责理解与翻译 + 符号层负责规则判定」两段，规则类逻辑写成确定性代码并可审计；这样小模型也能在受约束任务上胜过大模型。"
+  },
+  {
+    "rank": 6,
+    "title": "Learning to Share, Not to Reason: What Recursive Collective Intelligence Teaches LLM Agent Groups",
+    "title_cn": "递归集体智能教 agent 群的是共享而非推理",
+    "url": "https://arxiv.org/abs/2612.15369",
+    "date": "2026-12-09",
+    "source": "arXiv 2612.15369",
+    "what": "用 4B 模型加 LoRA 在单张消费级 GPU 上复现「递归集体智能（RCI）」链，跑四代、两条独立血统共 7,326 次：每代「所有私有事实都被说出」的比例从 0 升到约 0.86，准确率一代后达 0.80、后续三代只再涨 0.03；而「拿到全部事实时」的正确率各代都在 0.84–0.89，推理能力没有提升。",
+    "why": "2026-12-09 上传；它拆穿了「递归让 agent 群变聪明」的错觉——RCI 主要修的是沟通（共享事实），推理仍被基座模型封顶。",
+    "insight": "多 agent 协作的收益上限由成员推理力决定；先把「事实共享与校验」做对（一代 RCI≈每事实多两份冗余），别指望递归自动提升推理，除非同时训练推理本身。"
+  },
+  {
+    "rank": 7,
+    "title": "CATCH: Counterfactual Assessment of Trajectory Context Handling for Long-Horizon Agents",
+    "title_cn": "长程 agent 上下文管理的可访问性评测",
+    "url": "https://arxiv.org/abs/2612.15367",
+    "date": "2026-12-09",
+    "source": "arXiv 2612.15367",
+    "what": "提出 CATCH 基准：在「晚绑定」请求揭示前，各上下文路由必须先决定保留什么；每题是长度匹配的反事实对，只有两题都还原必要事件才算通过。评 14 种路由、3 种访问包络、8 类关系、32K–128K token，暴露三处瓶颈：可用性（预探测主动上下文仅 0–26.3%）、读出（纯检索在语义难题降到 13.8–21.3%）、可执行性（结构化记忆能还原状态但常丢「状态→动作」的决策规则）。",
+    "why": "2026-12-09 上传；它把「省 token」与「真正保住决策所需状态」分开度量，指出只看最终分数会掩盖是没存、读不出、还是映射错。",
+    "insight": "记忆设计按「保留可执行状态」而非「压缩 token」：既存事实，也存把它映射到动作的规则；评测用反事实对区分「不可用 / 读不出 / 执行错」，别只打最终分。"
+  },
+  {
+    "rank": 8,
+    "title": "DP-RAG: Dual-Database Document Supply-Chain Poisoning in Retrieval-Augmented Generation",
+    "title_cn": "RAG 文档供应链投毒的双库评测框架",
+    "url": "https://arxiv.org/abs/2612.15364",
+    "date": "2026-12-09",
+    "source": "arXiv 2612.15364",
+    "what": "提出 DP-RAG：维护并行的干净 / 投毒向量库，在黑盒约束下系统评估 RAG 文档供应链投毒，统一三种手法（关键词堆砌做检索锚定、资源耗尽撑爆上下文、Unicode 操纵绕过解析）。在 9.6% 投毒比例、400 次查询上得到 91.5% 平均攻击成功率、100% 进 top-k、投毒项平均排名 1.4、Elo 偏移 +202；跨模型族验证成功率 90%，表明这是与模型无关的系统性漏洞。",
+    "why": "2026-12-09 上传；它用可复现框架和四个互补指标替代「二元对错」，说明只要文档入库不设防，换哪家模型都不安全。",
+    "insight": "RAG 安全要卡在「入库」环节：做来源可信、内容清洗（Unicode 规范化 / 去隐藏指令）、投毒比例监控与异常排名告警；别把安全寄托在生成侧模型拒答上。"
+  }
+]

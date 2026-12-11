@@ -1,0 +1,57 @@
+[
+  {
+    "rank": 1,
+    "repo": "NVlabs/nanolize",
+    "url": "https://github.com/NVlabs/nanolize",
+    "stars": 870,
+    "trend": "+384 stars/2天（对比 2026-12-09，2026-12-04 建仓）",
+    "what": "NVIDIA Labs 开源：把任意仓库「纳化」成更小的等价实现，宣称一半代码、保留选定行为；面向 coding agent / MCP，主打 token 效率。",
+    "why": "2026-12-04 建仓，2 天 +384★（12-09 的 486→870），12-10 仍有提交；在 agent 读全仓成本高企时，「先压缩再让模型读」开始被产品化。",
+    "insight": "给 agent 喂大仓前先做「行为保留的等价裁剪」并固化差异测试；裁剪产物要能对原仓跑用例，否则省下的 token 会以回归形式还回来。",
+    "image": "images/2026-12-11/nvlabs-nanolize.jpg"
+  },
+  {
+    "rank": 2,
+    "repo": "boracomet/go-anything",
+    "url": "https://github.com/boracomet/go-anything",
+    "stars": 395,
+    "trend": "首日快照：2026-12-02 建仓，9 天 395★",
+    "what": "把应用「一块一块」重写成 Go，每一步都与原实现做对照校验；覆盖 TypeScript/JS/Python/Rust/Ruby/Java/C/PHP/C#/Kotlin/PowerShell/Swift，作为 coding agent 的迁移技能。",
+    "why": "2026-12-02 建仓，9 天 395★、12-07 有提交；它把「大迁移」拆成可逐步验收的小步，正好匹配 agent 擅长的小改动 + 自检。",
+    "insight": "语言 / 框架迁移交给 agent 时，用「逐步改写 + 每步差分对照原实现」的范式；先建等价测试基线再让模型动代码，否则难以判断语义是否漂移。",
+    "image": "images/2026-12-11/boracomet-go-anything.jpg"
+  },
+  {
+    "rank": 3,
+    "repo": "mingzi206-gh/GemBridge",
+    "url": "https://github.com/mingzi206-gh/GemBridge",
+    "stars": 346,
+    "trend": "首日快照：2026-12-06 建仓，5 天 346★",
+    "what": "把云端 AI 客户端（Gemini Web、Claude Web）通过 HTTPS 接到本地仓库：原生 Remote MCP（/mcp + OAuth 2.1）、本地 MCP Hub、自动 checkpoint，仅 2 个 Python 依赖、uvx 启动。",
+    "why": "2026-12-06 建仓，5 天 346★、12-10 仍有提交；「用网页版模型操作本地代码」需求旺盛，且开始补齐 OAuth 与审计这类企业要件。",
+    "insight": "把外部模型接到内网代码，桥接层必须自带鉴权（OAuth）、最小权限与可回滚 checkpoint；「谁能读哪个仓库」要做成策略而非模型自觉。",
+    "image": "images/2026-12-11/mingzi206-gh-gembridge.jpg"
+  },
+  {
+    "rank": 4,
+    "repo": "ethanplusai/designtaste",
+    "url": "https://github.com/ethanplusai/designtaste",
+    "stars": 328,
+    "trend": "首日快照：2026-12-03 建仓，8 天 328★",
+    "what": "面向 agent 的「设计品味」技能：网站设计灵感库、可分享的 moodboard，以及零鉴权的 MCP server 供 agent 取样式参考。",
+    "why": "2026-12-03 建仓，8 天 328★、12-10 仍有提交；设计类 agent 从「能生成」转向「有可参照的品味来源」，并把素材做成 MCP 能力。",
+    "insight": "让 agent 产出「像样」的 UI，先给它可检索的参考集与设计 token，而不是靠提示词形容风格；参考集走 MCP，便于统一更新与授权。",
+    "image": "images/2026-12-11/ethanplusai-designtaste.jpg"
+  },
+  {
+    "rank": 5,
+    "repo": "michaelheina/threejs-cinematic-skill-for-agents",
+    "url": "https://github.com/michaelheina/threejs-cinematic-skill-for-agents",
+    "stars": 248,
+    "trend": "首日快照：2026-12-04 建仓，7 天 248★",
+    "what": "给 agent 一张图，产出一个可实时运行的 three.js 电影感场景；作为 Claude、Codex 等可用的开放 skill，附两支完整预告片示例。",
+    "why": "2026-12-04 建仓，7 天 248★、12-10 仍有提交；把「视觉创意」编码成可执行 skill + 确定性运行时，是 agent 产出可控富媒体的一条实用路径。",
+    "insight": "富媒体 agent 用「参考图 → 结构化场景 DSL → 运行时渲染」：模型只写 DSL，质量由运行时与后处理保证，产物可 diff、可回放。",
+    "image": "images/2026-12-11/michaelheina-threejs-cinematic-skill-for-agents.jpg"
+  }
+]
