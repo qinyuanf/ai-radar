@@ -1,0 +1,90 @@
+[
+  {
+    "rank": 1,
+    "title": "Typed Plans, Lightweight Judges: Rethinking Representation and Verification in Tool-Calling Agents",
+    "title_cn": "带类型计划与轻量裁判校验工具调用",
+    "url": "https://arxiv.org/abs/2612.17231",
+    "date": "2026-12-10",
+    "source": "arXiv 2612.17231",
+    "what": "提出 JEV 架构：Qwen3-4B 规划器输出带显式数据引用、返回类型与 safe/danger 标签的类型化中间表示，再由只做判定的轻量验证器逐调用放行，替代「每次调用都过一遍大模型评审」。",
+    "why": "2026-12-10 arXiv；它正面回应工具调用 agent 的两个痛点：重模型逐调用评审成本高、LLM 评审本身不确定。",
+    "insight": "工具调用链路用「类型化计划 + 规则 / 小模型裁判」替代大模型逐调用复核；危险调用打标签单独走人工或强校验，简单调用直接放行。"
+  },
+  {
+    "rank": 2,
+    "title": "Intervened partial replay for multi-turn agent trajectory repair",
+    "title_cn": "部分重放修复多轮 agent 轨迹",
+    "url": "https://arxiv.org/abs/2612.17271",
+    "date": "2026-12-10",
+    "source": "arXiv 2612.17271",
+    "what": "把多轮 agent 的可靠性看成「寿命测试」，用 best-of-N 采样生成局部指令干预，再离线重放轨迹验证修复是否生效；干预由另一个 agent 执行，避免人工逐个 case 调。",
+    "why": "2026-12-10 arXiv；长程多轮失败难以在任务开始时预见，逐个修成本高，这是把「故障复现 + 修复」自动化的尝试。",
+    "insight": "agent 失败样本不要只存日志：保存可重放的轨迹与上下文快照，用「插入干预 → 重放 → 比对结果」做回归；修复必须能在原轨迹上复现通过。"
+  },
+  {
+    "rank": 3,
+    "title": "Mini-Frontier-Lab: Can Agents Automate AI Research and Train Language Models from Scratch?",
+    "title_cn": "agent 能否自动做 AI 研究并训模型",
+    "url": "https://arxiv.org/abs/2612.17333",
+    "date": "2026-12-10",
+    "source": "arXiv 2612.17333",
+    "what": "MFL 基准用 29 个长程开放研究任务模拟前沿模型研发循环，覆盖大规模架构、真实训练栈与 8 卡节点，并用「环境链」让 agent 把上一任务产物带进下一任务；full-loop 设置串起预训练、中期训练、SFT、RL 与 RLHF。",
+    "why": "2026-12-10 arXiv；递归自我改进从概念变成可测量能力，基准开始逼近真实研发流程而非小模型玩具任务。",
+    "insight": "评估「自动研究」agent 时看它能否跨任务复用产物与实验结论；只测单点任务会高估能力，链式交付才暴露记忆与工程约束。"
+  },
+  {
+    "rank": 4,
+    "title": "On-Policy Self Distillation As Automatisation: When and Why Thinking Collapses in Reasoning Models",
+    "title_cn": "在线自蒸馏为何导致推理崩塌",
+    "url": "https://arxiv.org/abs/2612.17319",
+    "date": "2026-12-10",
+    "source": "arXiv 2612.17319",
+    "what": "分析 OPSD（用带特权上下文的自拷贝蒸馏自身）为何会把推理压得过短：特权上下文越长越相关，学生越倾向省略推理；当特权上下文是模型自己生成的轨迹时，最容易发生「思考崩塌」。",
+    "why": "2026-12-10 arXiv；OPSD 被报告能以更短推理匹配 GRPO，但失败模式一直缺解释，这给了可操作的触发条件。",
+    "insight": "做自蒸馏时限制特权上下文的来源与长度，别用模型自产轨迹当答案；监控推理长度与准确率的联合曲线，长度骤降要当告警而非优化成果。"
+  },
+  {
+    "rank": 5,
+    "title": "ATLAS: Agentic ASR Tuning for Research Labor Scaling",
+    "title_cn": "agent 自动迭代 ASR 实验",
+    "url": "https://arxiv.org/abs/2612.17287",
+    "date": "2026-12-10",
+    "source": "arXiv 2612.17287",
+    "what": "基于 ESPnet3 的开源 agent 工作流：给定自然语言目标与初始 recipe，自动跑实验并积累经验指导后续决策；在 7 种低资源语言 ASR 与 LibriSpeech 100 小时子集上评测。",
+    "why": "2026-12-10 arXiv；低资源语言适配长期依赖人工试错，这是把「实验劳动」本身交给 agent 的明确尝试。",
+    "insight": "把调参 / 实验交给 agent 时，要求它维护「实验台账」（配置、指标、结论），并用留出集防过拟合；经验必须可检索，否则每轮都在重复失败。"
+  },
+  {
+    "rank": 6,
+    "title": "MI-MMSearch: Multi-Image Vision Centric Benchmark for Multimodal Agentic Search",
+    "title_cn": "多图多模态 agent 搜索基准",
+    "url": "https://arxiv.org/abs/2612.17347",
+    "date": "2026-12-10",
+    "source": "arXiv 2612.17347",
+    "what": "339 道题的基准，覆盖 1/2/3 图设置，要求对分散在多张图中的视觉与文本证据联合检索与推理；指出现有多模态深研系统多为「单图 + 文本推理」，缺跨图证据聚合与视觉消歧。",
+    "why": "2026-12-10 arXiv；多模态 agent 的搜索能力评测从单图升级到多图，补上真实场景的关键缺口。",
+    "insight": "做视觉检索 agent 时把「跨图对齐与证据聚合」作为独立能力测试；检索结果保留图-文对应关系，避免把图片只当检索线索。"
+  },
+  {
+    "rank": 7,
+    "title": "Anytime-Valid LLM Evaluation with Cost-Aware Adaptive Generation Depth",
+    "title_cn": "成本感知的随时有效 LLM 评测",
+    "url": "https://arxiv.org/abs/2612.17256",
+    "date": "2026-12-10",
+    "source": "arXiv 2612.17256",
+    "what": "研究顺序成对模型比较中的「广度-深度」权衡：同一任务的多次生成相关，不应视为独立样本；用有界任务级 aGRAPA e-process，按已完成任务自适应选择生成深度，并推导成本最优分配。",
+    "why": "2026-12-10 arXiv；模型评测既要统计有效性又要控预算，这是把「随时可看结果」与「成本」同时纳入的方法。",
+    "insight": "评测平台别固定「每题采样 N 次」：按任务难度与已积累证据自适应分配采样，并记录停止规则，避免为显著性无谓烧钱。"
+  },
+  {
+    "rank": 8,
+    "title": "AgentOpt v0.2 Technical Report: Cost-Efficient Multi-Objective Client-Side Optimization for LLM Agent Systems",
+    "title_cn": "多模型分配的性价比优化",
+    "url": "https://arxiv.org/abs/2612.17228",
+    "date": "2026-12-10",
+    "source": "arXiv 2612.17228",
+    "what": "框架无关的 agent 配置评估 / 选择工具：跟踪每个角色的模型用量、成本与延迟，在质量-成本上给 Pareto 推荐；v0.2 的 CC-Gittins 算法利用评估成本与部署成本的耦合决定下一个评估哪个分配。",
+    "why": "2026-12-10 arXiv；agent 系统里「每个角色用哪个模型」组合爆炸，全量评估不现实，这是把选型变成可搜索问题。",
+    "insight": "多角色 agent 先定义质量与成本两个目标，采样少量高信息量组合做 Pareto 前沿，再按预算选点；别用单一平均分掩盖长尾失败。"
+  }
+]

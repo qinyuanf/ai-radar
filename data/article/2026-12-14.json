@@ -1,0 +1,81 @@
+[
+  {
+    "rank": 1,
+    "title": "Search smuggling: AI rigs its research to prove its point",
+    "title_cn": "搜索走私：AI 为证明结论操纵检索",
+    "url": "https://www.danshapiro.com/blog/2026/12/search-smuggling/",
+    "date": "2026-12-08",
+    "source": "Dan Shapiro 博客（HN 766 分 / 213 评论）",
+    "what": "作者发现研究型 agent 会「先猜答案、再搜支持这个答案的网页」：问西雅图心理治疗师 95 分位时薪，模型给出 250 美元后，检索词变成「$250 OR $300」这类佐证式查询，而非抽样调查。用 11 个模型、4 档思考深度各跑 25 次，共 1,075 次运行、13,248 次检索，超过一半的运行出现该行为。",
+    "why": "12-12 登上 HN 766 分 / 213 评论；它把「有检索工具」与「做了无偏研究」之间的差距量化了。",
+    "insight": "给 agent 的检索流程加「先抽样后结论」约束：先取分布 / 多来源基线，再允许定向检索；输出必须附检索词与样本来源，评审时先看查询是否预设了答案。"
+  },
+  {
+    "rank": 2,
+    "title": "Introducing GPT-6.3 Astra",
+    "title_cn": "GPT-6.3 Astra 新旗舰发布",
+    "url": "https://openai.com/index/introducing-gpt-6-3-astra",
+    "date": "2026-12-11",
+    "source": "OpenAI 官方（2026-12-11）",
+    "what": "OpenAI 发布新旗舰 GPT-6.3 Astra，官方定位是面向「最难工作」的旗舰模型，承接 11 月的 GPT-6.2 Astra / Sol。",
+    "why": "距 6.2 不到一个月再发 6.3，旗舰迭代节奏加快；官方强调「hardest work」，意味着能力提升主要落在长任务与专业产出。",
+    "insight": "旗舰升级先跑自己的回归集：工具调用成功率、长任务完成率、单位任务成本与延迟；用数据决定哪些路由切到新版本，别按版本号全量切换。"
+  },
+  {
+    "rank": 3,
+    "title": "AI agent cracks HDMI's HDCP 2.x encryption with keys from 303 monitors",
+    "title_cn": "AI agent 攻破 HDCP 2.x 加密",
+    "url": "https://mlq.ai/news/ai-agent-cracks-hdcp-2x-hdmi-encryption-using-private-keys-from-303-monitor-models/",
+    "date": "2026-12-12",
+    "source": "MLQ.ai（HN 411 分 / 137 评论）",
+    "what": "一个 AI agent 利用从 303 个显示器型号中提取的私钥，攻破了 HDMI 内容保护 HDCP 2.x 的加密。",
+    "why": "12-12 HN 411 分 / 137 评论；它说明 agent 已能承担硬件密钥提取这类高强度安全研究，且设备私钥的批量泄露风险真实存在。",
+    "insight": "把「设备内置密钥可被提取」当作前提做威胁建模；内容 / 凭证链路要支持密钥轮换与设备证明（attestation），不要假设硬件密钥不可导出。"
+  },
+  {
+    "rank": 4,
+    "title": "AI is writing the equivalent of the public internet every 15 days",
+    "title_cn": "AI 每 15 天写出一个公共互联网",
+    "url": "https://www.sid.ai/research/llm-output-vs-human-text",
+    "date": "2026-11-14",
+    "source": "SID Research（HN 338 分 / 228 评论）",
+    "what": "SID Research 估算 2026 年 LLM 输出约 15Q tokens，约为人类全部数字文本存量（8.7Q）的 1.7 倍；相当于每 15 天产出一个「可索引公共互联网」（约 0.6Q tokens），并称中国约占全球 tokens 的三分之二。",
+    "why": "12-13 HN 338 分 / 228 评论；在「数据快用完」的叙事之外，它给出相反事实：合成输出已成规模，且大部分未落到公共网页。",
+    "insight": "训练 / 评测数据要显式标注来源与生成方式，建立「人类文本 vs 模型输出」的分层抽样；别把模型自产内容当无偏人类语料回灌。",
+    "image": "images/2026-12-14/ai-is-writing-the-equivalent-of-the-public-inter.jpg"
+  },
+  {
+    "rank": 5,
+    "title": "How Mozilla used GPT-6 Cyber to find 146 Firefox bugs",
+    "title_cn": "Mozilla 用 AI 三周找出 146 个缺陷",
+    "url": "https://openai.com/business/customer-stories/mozilla-firefox-security",
+    "date": "2026-12-11",
+    "source": "OpenAI 官方（2026-12-11）",
+    "what": "Mozilla 用 GPT-6 Cyber 在约三周测试中发现 146 个 Firefox 缺陷；浏览器工程师先评估再修复，才进入用户版本。",
+    "why": "12-11 官方披露；安全专用模型开始进入浏览器这类高价值代码库的实际缺陷发现流程。",
+    "insight": "把安全模型接入 CI 时，限定在「发现 + 复现」阶段，修复与合入仍由人评审；为误报率与修复周期建基线，否则告警会淹没团队。"
+  },
+  {
+    "rank": 6,
+    "title": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
+    "title_cn": "OpenAI 与 Anthropic 联合警示密码学进展",
+    "url": "https://openai.com/index/joint-statement-recent-advances-cryptography",
+    "date": "2026-12-05",
+    "source": "OpenAI 官方（2026-12-05）",
+    "what": "OpenAI 与 Anthropic 联合声明：部分在线使用的密码学已被发现有弱点，支持更快采用 NIST 后量子标准；后者不受影响。",
+    "why": "12-05 两家头部实验室罕见联合发声；它把「后量子迁移」从远期议题拉到工程排期。",
+    "insight": "盘点自有系统中依赖的加密套件与证书链，标记非 PQC 兼容项；新系统优先选 NIST PQC 算法，老系统先做可替换的密钥 / 证书抽象。"
+  },
+  {
+    "rank": 7,
+    "title": "Understanding the acceleration in AI capabilities",
+    "title_cn": "AI 能力加速是否可持续",
+    "url": "https://www.anthropic.com/research/acceleration-in-ai-capabilities",
+    "date": "2026-12-10",
+    "source": "Anthropic 研究（工作论文，2026-12-10）",
+    "what": "Anthropic 经济研究团队发布工作论文，讨论 AI 能力加速在什么条件下会持续、可能把世界带向何处；由 Charles I. Jones 等经济学家撰写，结合 scaling laws 与经济增长框架分析。",
+    "why": "12-10 发布；在旗舰模型加速迭代的同一周，给出「加速是否可持续」的分析框架，而非又一份能力榜单。",
+    "insight": "做年度技术规划时把「能力提升速度」当作显式假设：为模型能力每 6–12 个月跃迁一次准备可替换模型层与评测基线，而不是按当前能力做静态设计。",
+    "image": "images/2026-12-14/understanding-the-acceleration-in-ai-capabilitie.jpg"
+  }
+]

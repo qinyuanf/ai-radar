@@ -1,0 +1,57 @@
+[
+  {
+    "rank": 1,
+    "repo": "gogoymh/ontology-anything",
+    "url": "https://github.com/gogoymh/ontology-anything",
+    "stars": 540,
+    "trend": "+0 stars/0天（对比 2026-12-14，2026-12-06 建仓）",
+    "what": "把文本、PDF、Office、图片、音视频转成 schema 约束、带来源溯源的本体（ontology），提供无状态 Rust CLI 与 HTTP / gRPC 引擎，面向 agent 与 RAG。",
+    "why": "2026-12-06 建仓，8 天 540★、12-13 仍有提交；知识入库从「切 chunk」转向「结构化 + 可溯源」。",
+    "insight": "知识库同时存实体 / 关系 schema 与 provenance；检索结果要能回到原文片段与更新时间，才能支撑审计与增量更新。",
+    "image": "images/2026-12-14/gogoymh-ontology-anything.jpg"
+  },
+  {
+    "rank": 2,
+    "repo": "ThinkOffApp/tensorfold-iphone",
+    "url": "https://github.com/ThinkOffApp/tensorfold-iphone",
+    "stars": 386,
+    "trend": "+0 stars/0天（对比 2026-12-14，2026-12-08 建仓）",
+    "what": "在 8GB iPhone 上离线跑 Qwen4-35B-A3B（MoE）的预览 App，Swift / Metal 实现；引擎 Apache 2.0、App AGPL-3.0。",
+    "why": "2026-12-08 建仓，6 天 386★、12-11 仍有提交；35B 级 MoE 落到手机端，端侧推理的可行边界在快速外扩。",
+    "insight": "端侧 agent 用「MoE + 量化 + 内存映射」压占用；把隐私数据与轻意图留在端，重任务按能力路由到云。",
+    "image": "images/2026-12-14/thinkoffapp-tensorfold-iphone.jpg"
+  },
+  {
+    "rank": 3,
+    "repo": "MassLab-SII/WorldAAKit",
+    "url": "https://github.com/MassLab-SII/WorldAAKit",
+    "stars": 208,
+    "trend": "+0 stars/0天（对比 2026-12-14，2026-12-08 建仓）",
+    "what": "面向世界模型的统一评测工具包，覆盖视觉理解、视频生成、交互式世界响应与机器人控制四类任务。",
+    "why": "2026-12-08 建仓，6 天 208★、12-11 有提交；世界模型缺统一评测协议，先工具包化是在补基础设施。",
+    "insight": "比较多模态 / 世界模型前先固定评测协议、数据切分与指标，再谈模型优劣；否则跨团队结果不可比。",
+    "image": "images/2026-12-14/masslab-sii-worldaakit.jpg"
+  },
+  {
+    "rank": 4,
+    "repo": "mirabase/mirabase",
+    "url": "https://github.com/mirabase/mirabase",
+    "stars": 183,
+    "trend": "+0 stars/0天（对比 2026-12-14，2026-12-07 建仓）",
+    "what": "面向人和 agent 的共享文件与记忆层：文件进、记忆出，为每个 agent 提供精确上下文；自托管，基于 Postgres，提供 MCP。",
+    "why": "2026-12-07 建仓，7 天 183★、12-13 仍有提交；agent 记忆正从框架内附功能变成独立基础设施。",
+    "insight": "把记忆做成带版本与权限的独立服务，agent 只取检索后的最小上下文；记忆写入绑定任务结果，便于回溯与清理。",
+    "image": "images/2026-12-14/mirabase-mirabase.jpg"
+  },
+  {
+    "rank": 5,
+    "repo": "Generated-Computers/GCPU",
+    "url": "https://github.com/Generated-Computers/GCPU",
+    "stars": 180,
+    "trend": "+0 stars/0天（对比 2026-12-14，2026-12-09 建仓）",
+    "what": "项目宣称把 AI agent 的「操作系统」完整跑在 GPU 内，涵盖推理引擎、沙箱与调度（早期阶段）。",
+    "why": "2026-12-09 建仓，5 天 180★、12-11 有提交；把 agent 运行时下沉到 GPU 是激进方向，值得跟踪其真实瓶颈假设。",
+    "insight": "先量化 agent 的耗时在模型推理还是工具 I/O；若工具调用占大头，GPU 内 OS 收益有限，优化应先去网络与序列化。",
+    "image": "images/2026-12-14/generated-computers-gcpu.jpg"
+  }
+]
