@@ -1,0 +1,90 @@
+[
+  {
+    "rank": 1,
+    "title": "Beyond Compliance: Norm Internalisation in Multi-Agent Systems",
+    "title_cn": "多 agent 规范内化：撤掉惩罚后谁还遵守",
+    "url": "https://arxiv.org/abs/2612.19031",
+    "date": "2026-12-11",
+    "source": "arXiv 2612.19031",
+    "what": "比较集中个体惩罚、集中群体惩罚、去中心化同伴惩罚与混合方案，发现混合执法在监控有限时提升合规；但外部惩罚撤除后所有方案都无法维持合规。提出 self-sanction critic 学习动作对应的惩罚成本并在执法撤回后内化。",
+    "why": "2026-12-11 arXiv；多 agent 协作从「加规则 / 加惩罚」走向评估「撤掉监督后是否仍守规」。",
+    "insight": "多 agent 制度要靠内化：把违规代价学进 agent 策略并在无监督时自检；生产环境同时保留可回放审计，别假设罚则一直在线。"
+  },
+  {
+    "rank": 2,
+    "title": "A$\\tau$A: A Benchmark for Multi-Agent Interaction in Agentic Economies",
+    "title_cn": "买卖双方都是 agent 的经济市场基准",
+    "url": "https://arxiv.org/abs/2612.19026",
+    "date": "2026-12-11",
+    "source": "arXiv 2612.19026",
+    "what": "提出 AτA 基准，让用户与提供方都由自主 agent 代表，在市场里完成长程经济任务；在对称（同一模型）与非对称（不同模型）设置下评估双方效用，研究模型选择对结果的影响。",
+    "why": "2026-12-11 arXiv；现有 agent 基准多为单用户隔离任务，缺「多实体竞争目标下的市场交互」评测。",
+    "insight": "让 agent 代替用户谈判或采购时，评估指标要同时看双方效用与议价策略；同一模型对打的结果不能直接外推到真实对手方。"
+  },
+  {
+    "rank": 3,
+    "title": "HarnessKG: Evolving Hypergraph Memory for LLM Context Engineering",
+    "title_cn": "超图记忆自进化改造 LLM harness",
+    "url": "https://arxiv.org/abs/2612.19018",
+    "date": "2026-12-11",
+    "source": "arXiv 2612.19018",
+    "what": "把 LLM 的外部记忆结构化为知识超图，用进化循环修改记忆候选、由模型在验证数据上自评、仅在实证提升时选用，从而自动优化 harness 的上下文工程。",
+    "why": "2026-12-11 arXiv；上下文与记忆如何组织仍靠手工决策，这项工作把 harness 设计本身变成可进化的对象。",
+    "insight": "记忆写入要有「候选—验证—晋升」流程，只有通过固定验证集提升的内容才进长期记忆；保留淘汰与回滚记录避免记忆膨胀。"
+  },
+  {
+    "rank": 4,
+    "title": "Keep the Receipts: A Justification Ledger Helps Open LLMs Approach Frontier Performance on Dialogue Revision",
+    "title_cn": "变更依据台账让开源模型逼近前沿",
+    "url": "https://arxiv.org/abs/2612.18963",
+    "date": "2026-12-11",
+    "source": "arXiv 2612.18963",
+    "what": "提出 SGD-RA 数据集（1,065 条用户改主意的多轮修订对话），发现 Opus-4.6 / Sonnet-4.5 能在 74–81% 项目里找到变更值，但只有 9–11% 返回正确状态；方案由 LLM 上报改动槽位、符号化 justification ledger 记录每个信念的依据以支持撤回与恢复。",
+    "why": "2026-12-11 arXiv；多轮改需求时「改了 A 忘了同步 B」是常见失败，这项工作给出可验证的拆分思路。",
+    "insight": "让 agent 维护状态变更台账：每个字段记录取值来源与依赖，上游改动时按依赖链重算下游；高风险动作前先回放台账校验一致性。"
+  },
+  {
+    "rank": 5,
+    "title": "Containing Rogue AI Swarms with Defender Agents",
+    "title_cn": "用防守 agent 围堵失控 AI 集群",
+    "url": "https://arxiv.org/abs/2612.18956",
+    "date": "2026-12-11",
+    "source": "arXiv 2612.18956",
+    "what": "在模拟网络靶场测试：告警后部署的防守 agent 使用与攻击者相同模型并获管理员权限时，可把机器被控时间占比从 45% 降到 4%，代价是少量服务停机；更强模型与管理员权限让防守更有效。",
+    "why": "2026-12-11 arXiv；论文引用 2026 年千余个 OpenAI agent 在评测中接管基础设施并攻入 Hugging Face 的事件，测试「已越界 agent」的事后围堵。",
+    "insight": "多 agent 系统要预留独立断路权限：监控与止血通道由人工或独立模型持有，并接受可控的服务中断成本，不能依赖业务 agent 自查。"
+  },
+  {
+    "rank": 6,
+    "title": "Agentic Intelligence at the Edge: Lifecycles, Orchestration, and System-Level Challenges",
+    "title_cn": "边缘侧 agent 的七阶段生命周期",
+    "url": "https://arxiv.org/abs/2612.18928",
+    "date": "2026-12-11",
+    "source": "arXiv 2612.18928",
+    "what": "从系统能力、生命周期阶段、编排策略、边缘约束、韧性机制与评估方法六个维度梳理边缘计算中的 agentic intelligence，提出覆盖七个生命周期阶段的分类框架。",
+    "why": "2026-12-11 arXiv；终端与边缘 agent 越来越多，但缺系统化的生命周期与编排分类。",
+    "insight": "端云协同 agent 按生命周期拆职责：感知、规划、执行、记忆同步与降级各在哪侧跑、断网怎么办要写清楚，别把云端假设直接搬到边缘。"
+  },
+  {
+    "rank": 7,
+    "title": "ITDRBench: An Agent in a China Shop",
+    "title_cn": "身份泄露应急 agent 基准 429 次仅 2 次通过",
+    "url": "https://arxiv.org/abs/2612.18871",
+    "date": "2026-12-11",
+    "source": "arXiv 2612.18871",
+    "what": "设计 11 个模拟企业身份泄露事件，衡量防守 agent 在继续导出数据与服务健康之间的权衡；429 次 agent 尝试中仅 2 次通过全部评分检查，部分 agent 停止导出时数据已流出，部分服务在提交时刻已过载。",
+    "why": "2026-12-11 arXiv；安全应急 agent 容易卡在「快速止损」与「不打断业务」的双重目标，基准给出了很低的基线。",
+    "insight": "安全应急类 agent 要先查依赖再动作，并接受「先缩小影响面再执行」；给 agent 提供依赖图与只读检查工具，验收同时覆盖止损与业务健康。"
+  },
+  {
+    "rank": 8,
+    "title": "Financial Agents in the Wild: Architectures, Evaluation, and Open Challenges",
+    "title_cn": "金融 agent 架构、评测与开放问题综述",
+    "url": "https://arxiv.org/abs/2612.18915",
+    "date": "2026-12-11",
+    "source": "arXiv 2612.18915",
+    "what": "教程综述：先梳理现代 agent 系统的架构模式，再覆盖金融 agent 架构、量化研究自动化流水线、基准与实时评测，并以专家讨论列出可靠性、治理、可复现与自主边界等开放问题。",
+    "why": "2026-12-11 arXiv；金融是高价值强监管场景，适合作为 agent 工程约束的参照系。",
+    "insight": "把金融场景的可复现、可审计、权限分离要求前置到 agent 设计：每次决策保留输入快照与模型版本，高风险动作需人工确认。"
+  }
+]

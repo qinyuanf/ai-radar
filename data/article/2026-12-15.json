@@ -1,0 +1,82 @@
+[
+  {
+    "rank": 1,
+    "title": "DeepSeek-V4.1-Flash-1214 更新",
+    "title_cn": "DeepSeek V4.1 Flash 1214 版更新",
+    "url": "https://api-docs.deepseek.com/zh-cn/updates/",
+    "date": "2026-12-14",
+    "source": "DeepSeek 官方更新日志（HN 1874 分 / 810 评论）",
+    "what": "DeepSeek V4.1 Flash 迭代至 V4.1-Flash-1214，官方称通过英伟达 GPU 和昇腾 950DT 联合训练，网页端、APP 与 API 模型同步切换，调用方式与价格不变（仍用 deepseek-flash）。基准给出 Terminal Bench 4.1 61.1、SWE-sweep 13.1、OSWorld V2.1 83.3、THU-ResearchMath 65.7。",
+    "why": "12-14 发布后登上 HN 1874 分 / 810 评论；Flash 级模型以「耗时—性能帕累托改进」为主打，coding agent 分数用 Claude Code 框架测得。",
+    "insight": "新模型上线先按自有任务集重测工具调用成功率与 token 成本；API 名称与价格不变时可以做灰度分流 A/B，用数据决定路由切换而不是版本号一升了之。",
+    "image": "images/2026-12-15/deepseek-v4-1-flash-1214.jpg"
+  },
+  {
+    "rank": 2,
+    "title": "Meet Skydive",
+    "title_cn": "Skydive：ChatGPT 实时操作你的 Mac",
+    "url": "https://openai.com/index/meet-skydive/",
+    "date": "2026-12-14",
+    "source": "OpenAI 官方（HN 1029 分 / 963 评论）",
+    "what": "OpenAI 发布 Skydive：一个让 ChatGPT 实时看到并操作你 Mac 的新界面，用说话或打字下指令，它边执行边允许用户中途引导；官网同时介绍其安全栈与限制。",
+    "why": "12-14 发布当天 HN 1029 分 / 963 评论；computer-use 从浏览器走向本机桌面实时协作，安全边界与可打断性成为最大争议点。",
+    "insight": "桌面操作类 agent 必须把权限分层与随时打断做进交互：可撤销动作自动执行、不可逆动作二次确认、全程留审计轨迹；先按任务风险分级授权再扩大自动化范围。"
+  },
+  {
+    "rank": 3,
+    "title": "Gemini Agent",
+    "title_cn": "Gemini 智能体：主动式个人助理上线",
+    "url": "https://gemini.google/overview/agent/",
+    "date": "2026-12-14",
+    "source": "Google 官方页面（HN 405 分 / 208 评论）",
+    "what": "Google 新版 Gemini agent 定位为个人、主动、强大的聊天助理：可生成晨报、委派任务并串联工作流；自 12 月 9 日起在 Web 与移动端分阶段全球上线，原生桌面应用在规划中。",
+    "why": "12-14 HN 405 分 / 208 评论；主流厂商同时押注「主动型 agent」，从被动问答转向日程、邮件与日常任务的常驻执行。",
+    "insight": "主动型 agent 的核心约束是「何时主动」：把触发源、频率上限、静默时段与撤销入口做成可配置策略，并记录每次主动动作的依据，避免变成打扰。"
+  },
+  {
+    "rank": 4,
+    "title": "A background task's output file is rewritten in full every second while the command runs: 287 GB written in ~3.5 h for a 25 MB log",
+    "title_cn": "Antigravity CLI 日志 3.5 小时写 287GB",
+    "url": "https://github.com/google-antigravity/antigravity-cli/issues/1641",
+    "date": "2026-12-14",
+    "source": "GitHub Issue（HN 488 分 / 205 评论）",
+    "what": "Google Antigravity CLI 1.5.11 的缺陷报告：一个后台测试任务每秒重绘状态块，CLI 每秒把整个输出文件全量重写，导致约 25MB 的日志在 3.5 小时内写盘 287GB。",
+    "why": "12-14 HN 488 分 / 205 评论；coding agent 的后台任务与流式日志实现缺陷，可直接放大为磁盘写爆这类生产事故。",
+    "insight": "agent 的日志 / 输出采集必须增量追加并设上限（截断 + 轮转）；后台任务为输出文件设大小与写入速率告警，实时刷新不能用全量覆写实现。",
+    "image": "images/2026-12-15/a-background-task-s-output-file-is-rewritten-in-.jpg"
+  },
+  {
+    "rank": 5,
+    "title": "Opus and Sonnet keep breaking written rules in skills",
+    "title_cn": "Opus 与 Sonnet 在 skills 里屡破明文规则",
+    "url": "https://ajaychavda.com/blog/turn-off-superpowers-frontier-models",
+    "date": "2026-12-13",
+    "source": "Ajay Chavda 博客（HN 296 分 / 226 评论）",
+    "what": "作者引用 Randal Olson 的基准结果：在 skills 里写明规则时，Opus 与 Sonnet 仍频繁违反约束；Superpowers 类技能包会拖慢前沿编码模型，反而对较弱模型有帮助。",
+    "why": "12-13 HN 296 分 / 226 评论；skills / 规则文件正成为 coding agent 标配，但对强模型未必加分，还可能引入规则冲突。",
+    "insight": "技能文档要按模型分层验证：上线前用目标模型测「规则遵循率」；硬约束应落到工具层校验或结构化输出限制，而不是只靠提示词里写「请遵守」。"
+  },
+  {
+    "rank": 6,
+    "title": "I turned my hometown into a 144 km² open world by talking to an old Echo Dot",
+    "title_cn": "旧 Echo Dot 接 Codex 造出 144km² 游戏",
+    "url": "https://quesma.com/blog/i-talked-my-hometown-into-a-3d-game-with-an-old-echo-dot/",
+    "date": "2026-12-10",
+    "source": "Quesma 博客（HN 415 分 / 161 评论）",
+    "what": "作者把旧 Echo Dot 接到 Codex 做语音驱动开发，用 Python、OpenStreetMap、Blender 与 Three.js，做出以家乡为原型的 144 平方公里浏览器开放世界游戏。",
+    "why": "12-10 发布、12-13 HN 415 分 / 161 评论；语音 + coding agent 把「说一句改一次」用到完整 3D 项目，体现个人开发者产能变化。",
+    "insight": "语音适合驱动 agent 做小步迭代与即时预览：把地图数据、素材生成、渲染拆成可验证步骤，每步产出可回滚提交，避免长会话后不可控。",
+    "image": "images/2026-12-15/i-turned-my-hometown-into-a-144-km-open-world-by.jpg"
+  },
+  {
+    "rank": 7,
+    "title": "Preserving human understanding in the age of superintelligence",
+    "title_cn": "超智能时代如何保留人类理解与主导",
+    "url": "https://openai.com/index/preserving-human-understanding",
+    "date": "2026-12-14",
+    "source": "OpenAI 官方（2026-12-14）",
+    "what": "OpenAI 对齐负责人 Kai Chen 等发文，阐述在超智能时代让 AI 研究保持人类主导的计划：投资保留与增强人类理解的研究方向、激励可解释与可验证行为，并明确不追求完全递归自我改进。",
+    "why": "12-14 官方发布；在大厂加速迭代 agent 与自动研究能力的同一周，官方给出了「不追求完全递归自我改进」的边界声明。",
+    "insight": "自动化研究的门禁要保留人在环：目标设定、评测标准与上线决策留在人手里，agent 只做可审计的实验执行与证据汇总。"
+  }
+]

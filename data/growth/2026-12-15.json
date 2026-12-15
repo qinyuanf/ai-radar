@@ -1,0 +1,57 @@
+[
+  {
+    "rank": 1,
+    "repo": "51bodila/all-uncensored-ai",
+    "url": "https://github.com/51bodila/all-uncensored-ai",
+    "stars": 6654,
+    "trend": "首日快照：2026-12-10 建仓，5 天 6654★",
+    "what": "一键在本机部署去内容限制模型的 Python 工具：自动检测硬件、挑出适配的排名模型并通过 Ollama 安装调优，面向电脑与手机，主打离线与隐私。",
+    "why": "2026-12-10 建仓，5 天 6,654★、12-14 仍有提交；本地模型部署被压缩成「检测硬件 → 选型 → 安装」一步。",
+    "insight": "端侧模型交付先做硬件画像（显存 / 内存）再选模型与量化档位，把「离线可用、数据不出端」当作默认合规能力并保留模型替换通道。",
+    "image": "images/2026-12-15/51bodila-all-uncensored-ai.jpg"
+  },
+  {
+    "rank": 2,
+    "repo": "51bodila/awesome-chatgpt-trading",
+    "url": "https://github.com/51bodila/awesome-chatgpt-trading",
+    "stars": 1067,
+    "trend": "首日快照：2026-12-11 建仓，4 天 1067★",
+    "what": "量化交易教程 + 多 agent 交易示例仓：用 Vibe-Trading、TradingAgents、OpenAI Agents SDK 与 GPT-6.3 Astra 搭「多空辩论」交易团队，含回测、模拟盘与 Alpaca 实盘示例。",
+    "why": "2026-12-11 建仓，4 天 1,067★、12-14 有提交；多 agent 辩论直接接进交易回测与模拟盘，风险边界值得关注。",
+    "insight": "金融类多 agent 先跑回测与纸上交易，不直接给实盘下单权；每个 agent 输出附证据与置信度，记录完整决策链便于复盘归因。",
+    "image": "images/2026-12-15/51bodila-awesome-chatgpt-trading.jpg"
+  },
+  {
+    "rank": 3,
+    "repo": "clipy-recorder/video-to-markdown",
+    "url": "https://github.com/clipy-recorder/video-to-markdown",
+    "stars": 418,
+    "trend": "首日快照：2026-12-06 建仓，9 天 418★",
+    "what": "把 YouTube、Loom 或本地 MP4 转成带时间戳转写、关键片段与截图的 Markdown，供 AI agent 与 RAG 使用，开源、无需账号。",
+    "why": "2026-12-06 建仓，9 天 418★；视频资料「可检索化」是 agent 知识入库的刚需，工具聚焦转写、关键时刻与截图。",
+    "insight": "多模态入库保留时间戳与关键帧路径，回答时能回链到视频片段；转写文本与截帧图分开存，便于按问题检索与引用。",
+    "image": "images/2026-12-15/clipy-recorder-video-to-markdown.jpg"
+  },
+  {
+    "rank": 4,
+    "repo": "clipy-recorder/claude-watch-video",
+    "url": "https://github.com/clipy-recorder/claude-watch-video",
+    "stars": 404,
+    "trend": "首日快照：2026-12-06 建仓，9 天 404★",
+    "what": "给 Claude Code（也支持 Codex、Cursor）用的 /watch 插件：贴 YouTube、Loom 或 MP4 链接，让编码 agent 观看视频并按时间戳回答问题。",
+    "why": "2026-12-06 建仓，9 天 404★；把视频理解做成 slash 命令嵌入编码 agent 工作流。",
+    "insight": "agent 处理长视频不要整段塞上下文：先建时间戳索引与关键帧摘要，按问题检索对应片段再给带时间戳的证据。",
+    "image": "images/2026-12-15/clipy-recorder-claude-watch-video.jpg"
+  },
+  {
+    "rank": 5,
+    "repo": "priyankavergadia/fde-cookbook",
+    "url": "https://github.com/priyankavergadia/fde-cookbook",
+    "stars": 200,
+    "trend": "首日快照：2026-12-11 建仓，4 天 200★",
+    "what": "面向 Forward Deployed Engineer（驻场交付工程师）的 30 道 AI 系统设计菜谱与可运行代码，12 月每天一道，并附客户沟通等「代码之外」的技能清单。",
+    "why": "2026-12-11 建仓，4 天 200★、12-14 有提交；AI 交付岗位能力模型开始被开源结构化，覆盖 agents、evals 与系统设计。",
+    "insight": "数字员工 / AI 交付团队按「设计菜谱 + 可运行 demo + eval 清单」沉淀模板，每个案例都写清验收指标与客户沟通要点。",
+    "image": "images/2026-12-15/priyankavergadia-fde-cookbook.jpg"
+  }
+]

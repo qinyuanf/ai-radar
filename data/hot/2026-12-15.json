@@ -1,0 +1,57 @@
+[
+  {
+    "rank": 1,
+    "repo": "shadcn-ui/ui",
+    "url": "https://github.com/shadcn-ui/ui",
+    "stars": 130607,
+    "trend": "首日快照：总 130607★，2026-12-10 有提交",
+    "what": "可组合、可访问性设计到位的 React 组件集合：不走 npm 黑盒包，而是通过 registry 把组件源码复制进你的项目再按需修改，用来搭自有组件库。",
+    "why": "13.1 万★、12-10 仍有提交；topics 已挂 generative-ui / ai，组件源码化让它成为生成式 UI 与 agent 写页面的现成素材。",
+    "insight": "做 agent 生成 UI 时优先用源码可复制、带 usage 文档的组件 registry；让模型按约定拼装并在 CI 检查可访问性与交互状态，别把生成结果锁在黑盒组件里。",
+    "image": "images/2026-12-15/shadcn-ui-ui.jpg"
+  },
+  {
+    "rank": 2,
+    "repo": "heygen-com/hyperframes",
+    "url": "https://github.com/heygen-com/hyperframes",
+    "stars": 104319,
+    "trend": "首日快照：总 104319★，2026-12-15 有提交",
+    "what": "HeyGen 开源的 AI 视频编辑器：用 HTML / CSS / GSAP 描述画面、渲染成 MP4，可用 Claude Code、Codex 等编码 agent 或免费 Studio 编辑与重做视频，并提供 MCP / agent-skills 接入。",
+    "why": "10.4 万★、12-15 仍有提交；视频制作被拆成「HTML 时间轴 + 确定性渲染」，coding agent 可以直接生成、改稿与批量复用。",
+    "insight": "让 agent 产出可验证的中间格式（时间轴 / HTML），再交给确定性渲染器出片；素材、字幕与转场结构化保存，便于逐帧检查与回滚。",
+    "image": "images/2026-12-15/heygen-com-hyperframes.jpg"
+  },
+  {
+    "rank": 3,
+    "repo": "hiyouga/LlamaFactory",
+    "url": "https://github.com/hiyouga/LlamaFactory",
+    "stars": 76567,
+    "trend": "首日快照：总 76567★，2026-12-11 有提交",
+    "what": "统一高效的模型微调框架：支持 100+ LLM 与多模态模型的 LoRA / 全参微调、量化训练，提供 CLI 与 Web UI，覆盖 Llama、Qwen、DeepSeek 等主流开源模型。",
+    "why": "7.6 万★、12-11 仍有提交；开源模型迭代不停，微调工具链仍是企业私有化落地的固定环节。",
+    "insight": "私有化微调先固定数据清洗与独立评测集，再做 LoRA 小步试跑；记录数据集版本与超参，验收看留出集指标而不是训练损失。",
+    "image": "images/2026-12-15/hiyouga-llamafactory.jpg"
+  },
+  {
+    "rank": 4,
+    "repo": "huginn/huginn",
+    "url": "https://github.com/huginn/huginn",
+    "stars": 50774,
+    "trend": "首日快照：总 50774★，2026-12-14 有提交",
+    "what": "老牌开源自动化 agent 平台（Ruby）：用事件流把抓取、监控、条件判断与通知串成可监控的自托管 agent。",
+    "why": "5.0 万★、12-14 仍有提交；「触发—条件—动作」的自动化范式在 LLM 时代仍承担可靠的定时与监控任务。",
+    "insight": "把确定性的定时、抓取与监控交给工作流引擎，只把需要理解与生成的部分调 LLM；不要让大模型负责每一步循环，否则成本与稳定性都不可控。",
+    "image": "images/2026-12-15/huginn-huginn.jpg"
+  },
+  {
+    "rank": 5,
+    "repo": "LibreChat-AI/LibreChat",
+    "url": "https://github.com/LibreChat-AI/LibreChat",
+    "stars": 48220,
+    "trend": "首日快照：总 48220★，2026-12-15 有提交",
+    "what": "开源可自托管的 AI 对话平台：统一接入 OpenAI、Claude、Gemini、DeepSeek 等模型，支持多用户权限、助手、MCP 工具与聊天记录管理。",
+    "why": "4.8 万★、12-15 仍有提交；企业需要把多模型、工具与权限收进自有入口，而不是散落在个人账号与脚本里。",
+    "insight": "团队 AI 入口优先选自托管聚合层：统一密钥与配额管理、模型可替换、对话与工具调用日志落自有存储，便于审计与回放。",
+    "image": "images/2026-12-15/librechat-ai-librechat.jpg"
+  }
+]
