@@ -1,0 +1,83 @@
+[
+  {
+    "rank": 1,
+    "title": "GPT-6.3 Astra is a beast at video creation and 3D modeling",
+    "title_cn": "GPT-6.3 Astra 视频与3D建模",
+    "url": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/",
+    "date": "2026-12-13",
+    "source": "Simon Willison 博客（HN 899 分 / 429 评论）",
+    "what": "实测 GPT-6.3 Astra 的 2D/3D 动画与建模能力：它主要靠写代码并调用图像生成工具做参考图来拼出动画，而不是视频生成模型；OpenAI 今年已退役 Sora。",
+    "why": "12-13 发布后 HN 899 分 / 429 评论；Astra 用「代码 + 静态图像模型」补上视频与 3D 能力，路线与纯视频模型不同。",
+    "insight": "视频/3D 类需求让 agent 走「生成代码 + 确定性渲染 + 参考图」链路更可控：中间产物可版本化、逐帧检查与局部重跑，比黑盒视频模型更易验收。",
+    "image": "images/2026-12-16/gpt-6-3-astra-is-a-beast-at-video-creation-and-3.jpg"
+  },
+  {
+    "rank": 2,
+    "title": "Principles of Loop Engineering",
+    "title_cn": "循环工程九项原则",
+    "url": "https://jonathannen.com/principles-of-loop-engineering/",
+    "date": "2026-12-15",
+    "source": "Jonathan Nannen 博客（HN 526 分 / 341 评论）",
+    "what": "作者总结搭建与测试 agent 循环的九条原则：先定义可测目标、容忍回归、背压（在途 PR 达上限即暂停）、避免循环互踩（每个输出单一 owner）、闭环收集上线反馈、每循环只背一个可测目标、harness 随代码入库、循环要能删代码、设停触发与手动 kill switch。",
+    "why": "12-15 HN 526 分 / 341 评论；loop engineering 正从提示词技巧演变为类似 CI 流水线的工程学科。",
+    "insight": "自动循环要有硬约束：每循环单一可测目标、队列背压、互相不重叠的写所有权与可回滚能力；harness 与评测用例随代码入库，让修正能复利。",
+    "image": "images/2026-12-16/principles-of-loop-engineering.jpg"
+  },
+  {
+    "rank": 3,
+    "title": "Tell Congress: No ID Checks for Open Models",
+    "title_cn": "反对开放模型下载实名查验",
+    "url": "https://osaidefense.org/campaigns/stop-the-trace-act/",
+    "date": "2026-12-12",
+    "source": "OSAI Defense 公开倡议（HN 543 分 / 117 评论）",
+    "what": "反对美国 H.R. 11301《TRACE Act》的公开倡议：该法案要求托管受管制 AI 模型的站点在下载前收集姓名、国家、单位与已验证邮箱/手机号，上传者需提供政府证件，且覆盖由受关注实体模型微调、合并或量化而来的衍生模型。",
+    "why": "12-09 提案、12-14 HN 543 分 / 117 评论；若通过，开源模型下载与二次分发都要实名，直接影响开源模型生态与企业自托管选型。",
+    "insight": "跟踪开源模型供应链的政策与合规风险：给内部模型资产建立来源与衍生关系台账，选型预留替代供应商与本地私有模型的切换路径。",
+    "image": "images/2026-12-16/tell-congress-no-id-checks-for-open-models.jpg"
+  },
+  {
+    "rank": 4,
+    "title": "Go Contributions in the LLM Era",
+    "title_cn": "LLM 时代的 Go 代码贡献政策",
+    "url": "https://go.dev/blog/llm-era",
+    "date": "2026-12-14",
+    "source": "Go 官方博客（HN 324 分 / 109 评论）",
+    "what": "Go 团队发布 LLM 时代贡献政策：近三个月总 CL 数同比翻倍以上，随意贡献增至三倍而落地率降到约 30%；团队强调人工评审不可替代，贡献者需自行承担评审成本并对代码理解负责。",
+    "why": "12-14 发布后 HN 324 分 / 109 评论；主流开源项目公开回应「LLM 生成 PR 淹没维护者」的问题。",
+    "insight": "团队内部对 AI 生成代码同样要设门禁：提交者负责解释与测试，CI 校验覆盖率与变更说明；把评审预算当稀缺资源，自动拒绝低质生成 diff。"
+  },
+  {
+    "rank": 5,
+    "title": "Gemini Decision 2: A frontier decision model",
+    "title_cn": "Gemini Decision 2 决策模型",
+    "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
+    "date": "2026-12-15",
+    "source": "Google DeepMind 官方博客（HN 166 分 / 59 评论）",
+    "what": "DeepMind 发布决策模型 Gemini Decision 2：不改写文本，而是对文本、图片、音频、视频、PDF 等输入按固定问题直接返回各项概率分数，每次请求可打数百个是非/多选/量表题；Artificial Analysis Decision Index 得分 79，端到端延迟 120–170ms，价格仍为输入 $0.10/1M token、输出 0。",
+    "why": "12-15 发布，上线一个月 Decisions API 已累计 300 亿次决策；把「判断」从生成式输出中拆成独立、廉价、低延迟的一步。",
+    "insight": "适合把分类、合规检查、质检打分等判断从生成模型里拆出来交给决策模型：固定 rubric + 概率阈值 + 人工复核带，成本按输入 token 计且无输出 token 费用。"
+  },
+  {
+    "rank": 6,
+    "title": "LLM Memory Calculator",
+    "title_cn": "LLM 显存与生成速度计算器",
+    "url": "https://sebastianraschka.com/llm-architecture-gallery/memory-calculator/",
+    "date": "2026-12-14",
+    "source": "Sebastian Raschka 博客（HN 155 分 / 30 评论）",
+    "what": "Raschka 发布的交互式计算器：按所选模型与推理设置估算权重和 KV cache 显存、计算每秒生成 token 数，并列出给定 GPU 显存预算下得分最高的模型。",
+    "why": "12-14 HN 155 分 / 30 评论；本地与私有化部署常要回答「这张卡能跑多大模型、多快」，目前仍多靠手算公式。",
+    "insight": "私有化选型先用显存/带宽公式筛候选（权重 + KV cache + 上下文长度），再实测吞吐；把上下文长度与并发数写进预算表，别只看参数量。",
+    "image": "images/2026-12-16/llm-memory-calculator.jpg"
+  },
+  {
+    "rank": 7,
+    "title": "The Anthropic and OpenAI SDKs blew up my Go binary size by 75 MB",
+    "title_cn": "Go 模型 SDK 撑爆二进制 75MB",
+    "url": "https://jo3-l.dev/posts/chonky-sdk/",
+    "date": "2026-12-15",
+    "source": "Joe's Blog（HN 165 分 / 100 评论）",
+    "what": "作者用 Go 写一个只调用基础 LLM API 的小工具，编译产物却超 100MB，其中 75MB 来自 Anthropic 与 OpenAI 的官方 Go SDK；文章解释了为什么 Go 的死代码消除在这个场景下没剪掉它们。",
+    "why": "12-15 HN 165 分 / 100 评论；为 agent 写轻量 CLI 时，官方 SDK 体积可能远超业务代码本身。",
+    "insight": "给 agent 工具链选依赖先看编译体积与构建资源占用：简单 HTTP 调用可手写请求或用轻量客户端；CI 里加二进制体积基线，防止 SDK 升级悄悄膨胀。"
+  }
+]

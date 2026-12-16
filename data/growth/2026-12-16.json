@@ -1,0 +1,57 @@
+[
+  {
+    "rank": 1,
+    "repo": "walidboulanouar/freefall",
+    "url": "https://github.com/walidboulanouar/freefall",
+    "stars": 7065,
+    "trend": "首日快照：2026-12-15 建仓，1 天 7065★",
+    "what": "面向 macOS 的开源语音 + 屏幕操作 agent：说话或打字下指令，能看屏幕、点鼠标，可接任意模型（Claude、Gemini、OpenAI 等），定位 OpenAI Skydive 的开源替代。",
+    "why": "2026-12-15 建仓，1 天 7,065★、12-16 仍有提交；Skydive 发布次日就出现开源复刻，computer-use 迅速平民化。",
+    "insight": "桌面操作 agent 的难点在权限与可恢复性而非模型：把动作拆成可撤销的原子步，UI 状态变化后再确认，关键操作二次确认并留审计；选型先评权限模型再评能力。",
+    "image": "images/2026-12-16/walidboulanouar-freefall.jpg"
+  },
+  {
+    "rank": 2,
+    "repo": "MANMAY01-bug/local-llm-chat-ui",
+    "url": "https://github.com/MANMAY01-bug/local-llm-chat-ui",
+    "stars": 225,
+    "trend": "首日快照：2026-12-11 建仓，5 天 225★",
+    "what": "便携式 Windows 本地聊天工具：免安装单 exe，选中 .gguf 模型文件即在 localhost 起浏览器聊天界面，无需云端、API key 或安装依赖。",
+    "why": "2026-12-11 建仓，5 天 225★；本地推理门槛继续降到「一个文件双击运行」。",
+    "insight": "端侧交付优先做「零安装 + 本地端口」形态：模型与界面分离、数据不出本机；企业内落地要补模型来源校验与本地访问鉴权。",
+    "image": "images/2026-12-16/manmay01-bug-local-llm-chat-ui.jpg"
+  },
+  {
+    "rank": 3,
+    "repo": "hg552/magpie-armor",
+    "url": "https://github.com/hg552/magpie-armor",
+    "stars": 191,
+    "trend": "首日快照：2026-12-10 建仓，6 天 191★",
+    "what": "面向 magpie / OpenCode 编码 agent 的插件：提供提示词加固、拒答重试，并可选 best-of-N 多候选采样来提升输出质量。",
+    "why": "2026-12-10 建仓，6 天 191★、12-15 仍有提交；agent 插件开始专门处理提示词注入防护与采样策略。",
+    "insight": "提示词注入防护应做成可插拔的输入/输出层中间件，并对敏感工具调用二次检查；重试与多采样要设成本上限与停止条件，别把失败放大成 N 倍 token。",
+    "image": "images/2026-12-16/hg552-magpie-armor.jpg"
+  },
+  {
+    "rank": 4,
+    "repo": "ThinkOffApp/tensorfold-android",
+    "url": "https://github.com/ThinkOffApp/tensorfold-android",
+    "stars": 156,
+    "trend": "首日快照：2026-12-08 建仓，8 天 156★",
+    "what": "Android 端离线语音/文本聊天应用：用 TensorFold 在手机 GPU（Vulkan）上运行 Qwen4-35B-A3B 混合专家模型，应用 AGPL-3.0、引擎 Apache 2.0。",
+    "why": "2026-12-08 建仓，8 天 156★、12-15 仍有提交；35B 级 MoE 模型在手机 GPU 本地运行，端侧隐私场景再进一步。",
+    "insight": "端侧 MoE 落地先按显存/内存带宽定「激活参数量」而不是总参数量；离线对话做默认、云端兜底，按设备型号记录推理耗时做灰度。",
+    "image": "images/2026-12-16/thinkoffapp-tensorfold-android.jpg"
+  },
+  {
+    "rank": 5,
+    "repo": "Scorp1o117/plinth",
+    "url": "https://github.com/Scorp1o117/plinth",
+    "stars": 152,
+    "trend": "首日快照：2026-12-07 建仓，9 天 152★",
+    "what": "Windows 本地推理一键工具（Rust + Tauri）：选一个 Hugging Face 模型，自动挑选推理引擎（llama.cpp、Strata、PolyStrata、Basalt）并暴露 OpenAI 兼容 API。",
+    "why": "2026-12-07 建仓，9 天 152★、12-16 仍有提交；本地推理从「手调参数」走向「自动选引擎 + 兼容 API」。",
+    "insight": "本地推理网关统一暴露 OpenAI 兼容接口后，上层 agent 代码不必感知引擎差异；把量化档位与回退链固化成配置，并保留基准复测。",
+    "image": "images/2026-12-16/scorp1o117-plinth.jpg"
+  }
+]

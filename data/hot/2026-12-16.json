@@ -1,0 +1,57 @@
+[
+  {
+    "rank": 1,
+    "repo": "firecrawl/firecrawl",
+    "url": "https://github.com/firecrawl/firecrawl",
+    "stars": 220764,
+    "trend": "+6,969 stars/15天（对比 2026-12-01）",
+    "what": "开源的网页抓取与搜索基础设施：把网页、PDF 等转成 LLM 友好的 Markdown，提供爬取、搜索与结构化数据提取 API，供 agent 接入实时网络信息。",
+    "why": "22.1 万★、12-15 仍有提交；相比 12-01 的 21.4 万★半个月涨约 7 千★，agent 的「联网取数」层持续升温。",
+    "insight": "给 agent 接外部网页时用独立抓取层并统一输出 Markdown + 元数据；去重与缓存放在抓取侧，限制抓取深度与域名白名单，避免上下文被脏数据塞满。",
+    "image": "images/2026-12-16/firecrawl-firecrawl.jpg"
+  },
+  {
+    "rank": 2,
+    "repo": "langgenius/dify",
+    "url": "https://github.com/langgenius/dify",
+    "stars": 163127,
+    "trend": "+949 stars/15天（对比 2026-12-01）",
+    "what": "开源 LLM 应用与 agentic workflow 平台：在同一工作区可视化编排 RAG 流水线、agent 工作流，接入多模型与 MCP 工具，支持云端、VPC 与自托管部署。",
+    "why": "16.3 万★、12-16 仍有提交；低代码编排 + 多模型接入，仍是企业把 agent 原型推向生产的常用底座。",
+    "insight": "编排平台适合承载确定性流程与工具调用，核心业务规则仍应落在自有代码与接口：平台侧做原型与运营配置，关键链路保留版本化定义与回归用例。",
+    "image": "images/2026-12-16/langgenius-dify.jpg"
+  },
+  {
+    "rank": 3,
+    "repo": "ZhuLinsen/daily_stock_analysis",
+    "url": "https://github.com/ZhuLinsen/daily_stock_analysis",
+    "stars": 77380,
+    "trend": "+3,372 stars/22天（对比 2026-11-24）",
+    "what": "LLM 驱动的多市场股票分析系统：聚合多源行情与实时新闻，生成决策看板并自动推送，支持零成本定时运行。",
+    "why": "7.7 万★、12-13 有提交；相比 11-24 的 7.4 万★三周涨 3,372★，金融分析 agent 的开源模板需求旺盛。",
+    "insight": "定时取数 + 模型分析 + 推送的流水线要把采集与解读分开：采集侧做校验兜底，解读侧强制标注出处与时间；推送前设人工复核阈值，别让模型输出直接变成交易建议。",
+    "image": "images/2026-12-16/zhulinsen-daily-stock-analysis.jpg"
+  },
+  {
+    "rank": 4,
+    "repo": "ccch1mneyyy/dsh-Go",
+    "url": "https://github.com/ccch1mneyyy/dsh-Go",
+    "stars": 56899,
+    "trend": "+22,293 stars/16天（对比 2026-11-30）",
+    "what": "把 DeepSeek Harness 装进手机端的 Flutter 应用：在手机上本机运行编码 agent，也能远程遥控电脑上的会话。",
+    "why": "2026-10-25 建仓、5.7 万★；相比 11-30 的 3.5 万★半个多月涨 2.2 万★，coding agent 正从桌面延伸到移动端。",
+    "insight": "移动端做 agent 客户端要把「会话执行」与「遥控/展示」解耦：长任务留在算力侧并支持断线续跑，移动端只负责审批、查看与中断，令牌按会话最小化下发。",
+    "image": "images/2026-12-16/ccch1mneyyy-dsh-go.jpg"
+  },
+  {
+    "rank": 5,
+    "repo": "siyuan-note/siyuan",
+    "url": "https://github.com/siyuan-note/siyuan",
+    "stars": 47707,
+    "trend": "+251 stars/16天（对比 2026-11-30）",
+    "what": "开源、隐私优先的自托管知识工作空间：以本地 Markdown 存储笔记，支持块级引用、双向链接、思维导图，并内置 MCP 供人与 AI agent 协作。",
+    "why": "4.8 万★、12-15 有提交；笔记工具把 MCP 做成标配，本地优先的知识库正成为 agent 私有记忆的落点。",
+    "insight": "给数字员工接知识库优先选本地可导出格式（Markdown + 块 ID）并走 MCP 标准接口：写入前做权限与去重，回答能回链到原文块，避免知识锁进私有格式。",
+    "image": "images/2026-12-16/siyuan-note-siyuan.jpg"
+  }
+]

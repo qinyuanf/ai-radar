@@ -1,0 +1,90 @@
+[
+  {
+    "rank": 1,
+    "title": "KV-Cheese: Proactive Learned KV Eviction for Long-Horizon Agents",
+    "title_cn": "长程 agent 的主动 KV 驱逐",
+    "url": "https://arxiv.org/abs/2612.22802",
+    "date": "2026-12-14",
+    "source": "arXiv 2612.22802",
+    "what": "面向长程工具调用 agent 的 KV cache 管理：用轻量 Dual-Delta 控制器按 episode 历史主动驱逐 KV（约 60%），配合稀疏运行时保留逻辑前缀复用、免 re-prefill 继续解码；在 SWE-Bench Pro V2 上匹配全量 KV 通过率，多轮服务峰值吞吐比无驱逐基线高约 40%。",
+    "why": "2026-12-14 arXiv；agent 轨迹变长后探索与工具观察占掉三分之二以上上下文，显存与前缀缓存抖动成为本地多会话瓶颈。",
+    "insight": "长程 agent 的上下文治理要把「保留哪些 KV」做成可学习、可回播的策略：驱逐后仍能复用前缀、不触发整段重算，并监控额外轮次与工具调用是否膨胀。"
+  },
+  {
+    "rank": 2,
+    "title": "The Metacognitive Anatomy of Multi-Turn Failures in LLMs",
+    "title_cn": "多轮对话失败的元认知解剖",
+    "url": "https://arxiv.org/abs/2612.22939",
+    "date": "2026-12-14",
+    "source": "arXiv 2612.22939",
+    "what": "系统研究多轮对话中 LLM 的元认知判断与失败模式：elicits 8 类元认知判断，发现模型口头表达很弱但判断结果可从隐藏状态线性解码，多轮失败模式同样可解码，且口头信号在失败前会先退化；瓶颈在表达而非缺少监控信息。",
+    "why": "2026-12-14 arXiv；丢上下文、自相矛盾、不会随机应变是多轮部署的常见失败，行为评测看不出内部原因。",
+    "insight": "多轮 agent 别只靠模型自述置信度：用内部状态探针做早期失败预警，并把「口头信号退化」当作触发复核或重置上下文的信号。"
+  },
+  {
+    "rank": 3,
+    "title": "BigRabbit: Concurrent Local MoE Serving with Dynamic Right-Sized Batching",
+    "title_cn": "BigRabbit：本地 MoE 并发批处理",
+    "url": "https://arxiv.org/abs/2612.22935",
+    "date": "2026-12-14",
+    "source": "arXiv 2612.22935",
+    "what": "本地 MoE 推理引擎：用性能模型预测 expert cache 缺失并求最优批大小，在线学习跟踪该最优点，再用 CUDA 虚拟内存池在请求状态与 expert cache 间无拷贝换页；在 3 款消费级 GPU 上解码吞吐最高为开源基线 Strata 的 1.75 倍。",
+    "why": "2026-12-14 arXiv；消费级 GPU 上跑并发 agent 与多用户 MoE 时，串行执行损失最高 6.35 倍吞吐，照搬数据中心连续批处理也会亏 1.86 倍。",
+    "insight": "本地多 agent 共用一张卡时别用固定批大小：按上下文长度动态调批，显存不够的请求挂起而非重算，并监控 expert 命中去调 cache 比例。"
+  },
+  {
+    "rank": 4,
+    "title": "From Zero to Evolved: Autonomous Model Development for Self-Improvement with Zevo",
+    "title_cn": "Zevo：多 agent 自主迭代改进模型",
+    "url": "https://arxiv.org/abs/2612.22933",
+    "date": "2026-12-14",
+    "source": "arXiv 2612.22933",
+    "what": "提出 Zevo：给定目标后由多 agent 协调模型改进全生命周期，按验证反馈调整实验策略；开放 ZevoBench 与四级训练自主度，在 32B 模型通用指令微调及数学、医学、法律领域共 14 次运行、139 轮训练，验证集选出的产物在独立测试集平均超过起始模型 11.79 个百分点、超过人工训练参考 4.57 个百分点。",
+    "why": "2026-12-14 arXiv；把「模型改进」从人工调参变成可持续的长程自主实验循环，并给出可复现的基准与完整轨迹。",
+    "insight": "自主实验循环要分离验证集与留出测试集，按验证表现选型而非最后一个 checkpoint；记录每轮配置与反馈，让策略调整可追溯、可复现。"
+  },
+  {
+    "rank": 5,
+    "title": "Weight-Space Programming Needs a Standard Library",
+    "title_cn": "权重空间编程需要标准库",
+    "url": "https://arxiv.org/abs/2612.22773",
+    "date": "2026-12-14",
+    "source": "arXiv 2612.22773",
+    "what": "针对编码 agent 做无前向传播的权重空间编辑时缺少工具的问题，开源 wsp_toolkit：提供对比剖析、静态权重取证、定向 steering、硬件编译与补丁预检五类 MCP/CLI/SDK 原语；在 20 个 WeightBench 任务 222 次验证运行中，把 Sonnet 的 Reasoning-Loop Repair 从 0.110 提到 0.542，Haiku 的 Dead-Neuron Pruning 从 3 次超时变为 3 次全解。",
+    "why": "2026-12-14 arXiv；权重空间编程的瓶颈不只是模型能力，还在于 agent 缺少可调用的标准原语。",
+    "insight": "给 agent 加领域能力时先补「原语工具库 + 预检验证」，而不是只调提示词：每个原语可单独测试、可组合，并在调用前做前置校验拦截无效修改。"
+  },
+  {
+    "rank": 6,
+    "title": "ConstructionBench: How Does Collaborative Visual Construction Scale?",
+    "title_cn": "agent 团队协作如何随规模扩展",
+    "url": "https://arxiv.org/abs/2612.22831",
+    "date": "2026-12-14",
+    "source": "arXiv 2612.22831",
+    "what": "提出 ConstructionBench：让 AI agent 团队在共享环境里协作拼拼图与搭 3D 积木，动作可互相帮助或干扰；前沿模型上团队越大建得越快但收益递减（1→2 个 agent 中位加速 1.7 倍，16→32 仅 1.2 倍），团队过大反而变差，需要共同搬物的任务更受益于加人。",
+    "why": "2026-12-14 arXiv；多 agent 分工的常见直觉是「加人提速」，基准给出了规模化的收益拐点。",
+    "insight": "多 agent 编排不要盲目加 agent：按任务耦合度与协调成本设团队上限，给共享资源明确操作权与进度同步，并实测不同团队规模的吞吐再做决定。"
+  },
+  {
+    "rank": 7,
+    "title": "PreferTripPlan: Benchmarking Preference-Aware Planning with LLMs",
+    "title_cn": "偏好感知的多日行程规划基准",
+    "url": "https://arxiv.org/abs/2612.22794",
+    "date": "2026-12-14",
+    "source": "arXiv 2612.22794",
+    "what": "提出 PreferTripPlan：在多日多城出行场景中联合评估偏好的组合、优先级、权衡、情境范围与时间顺序等结构，并配对长期用户画像以测试偏好偏离；5 个 LLM 中直接规划最高只有 20.9% 的偏好合规率，加上带验证器反馈的检索—修复 agent 循环后同模型升到 31.1%，模型还存在画像偏见与刷简单项。",
+    "why": "2026-12-14 arXiv；行程规划是偏好推理的典型长程任务，现有基准只用画像或属性约束整体打分，缺少结构化诊断。",
+    "insight": "偏好类规划任务要用「验证器反馈 + 迭代修复」而非一次生成：按每个偏好分量拆解验收，显式检查档案偏见与刷容易满足项的投机行为。"
+  },
+  {
+    "rank": 8,
+    "title": "DeepPCB: Can AI Models Function as Practical PCB Co-Designers?",
+    "title_cn": "DeepPCB：AI 能否胜任 PCB 设计",
+    "url": "https://arxiv.org/abs/2612.22897",
+    "date": "2026-12-14",
+    "source": "arXiv 2612.22897",
+    "what": "提出 DeepPCB：14 个来自 11 个开源硬件项目的 PCB 布局任务，电气工程师定义了 107 条元件摆放与布线判据；6 个模型各跑 8 次共 672 个布局中 97% 通过连通性与 KiCad DRC，但只有 31% 满足全部工程判据（最佳模型 44%），典型问题是去耦电容离引脚太远、内存走线不等长、散热过孔错位。",
+    "why": "2026-12-14 arXiv；自动设计类任务里「能通过自动检查」与「真正符合工程约束」之间仍有巨大差距。",
+    "insight": "不要把 DRC/单测通过当作任务完成：验收标准要包含领域专家定义的细则判据，给 agent 提供逐条检查器与失败解释，否则会系统性漏掉真实约束。"
+  }
+]
