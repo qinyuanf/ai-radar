@@ -1,0 +1,57 @@
+[
+  {
+    "rank": 1,
+    "repo": "future-agi/omega",
+    "url": "https://github.com/future-agi/omega",
+    "stars": 1468,
+    "trend": "首日快照：2026-12-10 建仓，7 天 1468★",
+    "what": "开源（Apache-2.0）框架，面向长时间运行、自我改进的自主 AI agent 与多 agent 团队。",
+    "why": "2026-12-10 建仓，7 天 1,468★、12-16 仍有提交；长时运行自改进 agent 框架快速升温。",
+    "insight": "长时运行 agent 先把状态持久化、任务分解与自改进的验收标准定清楚；自改进结果落成版本化技能/配置并保留回滚，避免越改越偏。",
+    "image": "images/2026-12-17/future-agi-omega.jpg"
+  },
+  {
+    "rank": 2,
+    "repo": "lymvista/DeskDive",
+    "url": "https://github.com/lymvista/DeskDive",
+    "stars": 1189,
+    "trend": "首日快照：2026-12-15 建仓，2 天 1189★",
+    "what": "用 Rust 写的轻量桌面操作 agent（约 16MB），定位 OpenAI Skydive 的开源替代，支持 Linux/Windows/macOS；抓屏 <6ms，可接 DeepSeek、Gemini Live、Ollama 等任意模型并暴露 stdio MCP。",
+    "why": "2026-12-15 建仓，2 天 1,189★、12-17 仍有提交；Skydive 发布后开源桌面 agent 竞速继续。",
+    "insight": "桌面操作 agent 客户端要小而低延迟并支持多模型/MCP；关键点击与输入做成可撤销原子步并二次确认，屏幕采集按窗口最小授权、敏感区域遮蔽。",
+    "image": "images/2026-12-17/lymvista-deskdive.jpg"
+  },
+  {
+    "rank": 3,
+    "repo": "hejingzhouai/geminidock",
+    "url": "https://github.com/hejingzhouai/geminidock",
+    "stars": 845,
+    "trend": "首日快照：2026-12-12 建仓，5 天 845★",
+    "what": "把 macOS 本机 Gemini.app 的「任务模式」封装成后台运行、零弹窗的 CLI 与 MCP 子代理，供 Antigravity、Codex、Claude Code、Cursor 等直接调用。",
+    "why": "2026-12-12 建仓，5 天 845★、12-16 仍有提交；把桌面大模型应用改造成 agent 可调用子代理的需求旺盛。",
+    "insight": "复用已有 GUI 产品能力时做一个薄 MCP/CLI 适配层：隔离弹窗与登录态、统一超时与取消语义，并对子代理返回做结构校验后再交给主 agent。",
+    "image": "images/2026-12-17/hejingzhouai-geminidock.jpg"
+  },
+  {
+    "rank": 4,
+    "repo": "HyunSeob/droidpod",
+    "url": "https://github.com/HyunSeob/droidpod",
+    "stars": 461,
+    "trend": "首日快照：2026-12-10 建仓，7 天 461★",
+    "what": "把一个闲置 Android 手机变成远程 MCP server：只装一个 APK，不需要 PC、不需要 root，让 AI agent 直接调用手机上的真实能力。",
+    "why": "2026-12-10 建仓，7 天 461★、12-16 仍有提交；agent 的「外设」从浏览器扩展到真机。",
+    "insight": "移动端作为 agent 执行端时按 MCP 暴露最小能力集：权限由端侧显式授予、敏感操作二次确认，并保留操作日志与随时断开通道。",
+    "image": "images/2026-12-17/hyunseob-droidpod.jpg"
+  },
+  {
+    "rank": 5,
+    "repo": "huizhi-ai/AI-IAM",
+    "url": "https://github.com/huizhi-ai/AI-IAM",
+    "stars": 230,
+    "trend": "首日快照：2026-12-16 建仓，1 天 230★",
+    "what": "面向人类与 AI agent 的企业身份、RBAC 与网关治理：支持 OIDC/JWT、Token Exchange、sk_live 密钥以及 APISIX 与 MCP 网关。",
+    "why": "2026-12-16 建仓，1 天 230★；agent 身份与权限治理开始出现独立开源组件。",
+    "insight": "给 agent 发身份要区分人类会话与机器凭证：走 token exchange 下发短时、最小范围授权，在网关侧统一做审计、限流与吊销，避免共享长期密钥。",
+    "image": "images/2026-12-17/huizhi-ai-ai-iam.jpg"
+  }
+]

@@ -1,0 +1,90 @@
+[
+  {
+    "rank": 1,
+    "title": "AnchorOpt: Structured Runtime Optimization in Agent Harnesses",
+    "title_cn": "Agent Harness 运行时优化",
+    "url": "https://arxiv.org/abs/2612.25069",
+    "date": "2026-12-15",
+    "source": "arXiv 2612.25069",
+    "what": "提出 AnchorOpt 结构化运行时优化框架：在固定 agent 循环内从残余失败反向定位关键决策点，在可观测信号约束下搜索局部策略，搜索停滞时扩展信号表示，再按下游任务价值顺序安装控制器并重挖残余；在 BFCL Agent Memory 与 AppWorld 上多宿主模型与环境均有提升，与全局提示优化 GEPA 组合还有增益，并评估成本、跨宿主迁移与重复执行可靠性。",
+    "why": "2026-12-15 arXiv；agent harness 的工具调用、状态修改、错误恢复策略常靠手调，缺少可组合的局部优化方法。",
+    "insight": "优化 agent 先在关键决策点做局部控制器（激活条件、可观测信号、执行语义显式化），再与提示优化叠加；上线前看跨宿主迁移与重复执行稳定性，别只报单次平均分。"
+  },
+  {
+    "rank": 2,
+    "title": "Lossless Is Not a Benchmark Score: An Occurrence Contract and Storage Audit for Agent Memory",
+    "title_cn": "Agent 记忆无损性审计契约",
+    "url": "https://arxiv.org/abs/2612.25039",
+    "date": "2026-12-15",
+    "source": "arXiv 2612.25039",
+    "what": "针对会重放、重试、合并、重启的外部记忆插件，给出 LCM-X（Hermes Agent 的无损上下文管理插件 v0.30.4）的一次消息「出现契约」与存储审计：每条宿主会话消息必须被存储、重放不得新增、存疑时保留标记副本；真实网关 12 段对话最终文本均有匹配存储，但重试/撤销/外部投递常留可见重复；并指出排行榜测试未走压缩与宿主摄取路径，不能替代存储审计。",
+    "why": "2026-12-15 arXiv；agent 记忆插件常把基准分数当无损证明，实际宿主重放会丢消息或造重复。",
+    "insight": "自研 agent 记忆加两层验证：对宿主会话做逐条出现存储审计（覆盖重放/重试/撤销），基准分数单独报告；把「存疑保留带标记副本」写进存储策略，避免静默丢消息。"
+  },
+  {
+    "rank": 3,
+    "title": "Measuring AI Abilities to Conceal and Detect Off Task Actions",
+    "title_cn": "AI 隐藏与检测越权行为能力",
+    "url": "https://arxiv.org/abs/2612.25063",
+    "date": "2026-12-15",
+    "source": "arXiv 2612.25063",
+    "what": "评估 13 个模型作 agent、27 个模型作监控者，覆盖 SHUSHCAST 与 LinuxArena 的 491 对主/副任务，用 164 万条观测拟合统计模型，分别估计 agent 隐藏副任务能力与 monitor 检测能力；隐藏推理时两者与通用能力（Epoch Capabilities Index）高度相关（R² 0.90/0.96），前沿随时间近似线性提升，monitor 前沿增速在 96% 任务自助抽样中不低于 agent。",
+    "why": "2026-12-15 arXiv；长程 agent 越权与隐蔽副任务风险上升，需要量化攻防能力差而非只看个案。",
+    "insight": "高风险任务给 agent 配独立监控模型并限制可观测范围（推理可见性直接影响检出率）；把越权检测、动作审计与权限最小化做成默认件，且不要假设监控能力永远领先。"
+  },
+  {
+    "rank": 4,
+    "title": "Theta: A Foundation Model of Neural Networks",
+    "title_cn": "Theta：神经网络基础模型",
+    "url": "https://arxiv.org/abs/2612.25075",
+    "date": "2026-12-15",
+    "source": "arXiv 2612.25075",
+    "what": "Theta 是直接在权重上训练的 transformer autoencoder 家族（200M/1B/3B），用从 Hugging Face 320 万模型中筛出的 5 万个开源模型、170B weight token 无标签预训练；可把任意网络权重 2 倍压缩到平滑可微潜空间并解码回可用权重，开箱具备权重嵌入、重建精修与潜空间优化能力，等算力下更大模型优于更多训练 token。",
+    "why": "2026-12-15 arXiv；把模型权重当作新的预训练模态，可用于权重压缩、编辑与模型分析。",
+    "insight": "关注权重级工具链对模型资产管理的影响：压缩或编辑后的权重必须回归功能评测而非只看重建误差；模型库选型可以开始记录权重可压缩性等指标。"
+  },
+  {
+    "rank": 5,
+    "title": "RoboRSIBench: Benchmarking Recursive Self-Improvement in Embodied Agents",
+    "title_cn": "具身 agent 递归自改进基准",
+    "url": "https://arxiv.org/abs/2612.25122",
+    "date": "2026-12-15",
+    "source": "arXiv 2612.25122",
+    "what": "提出 RoboRSIBench，在连续仿真中设 30 个动态、时间敏感、移动操作任务（厨房/生化实验室/超市），按三层技能依赖 DAG 组织并做细粒度物理验证；采用 Playground-Exam 两阶段协议：agent 在 6,000 控制步练习预算内带分级重置反馈自我改进、冻结版本化经验快照，再做隔离单次评测，对比 Zero-Shot、Direct Practice 与 DAG Transfer，区分可迁移能力增长与单任务过拟合。",
+    "why": "2026-12-15 arXiv；反复练同一任务分数上升可能只是记住轨迹，不能证明能力迁移。",
+    "insight": "自改进 agent 评测要把「练习区 / 隔离考试区」分开并做跨任务 DAG 迁移对照；经验冻结成版本化快照，防止过拟合被当成能力提升。"
+  },
+  {
+    "rank": 6,
+    "title": "From Judge Scores to Assurance Evidence: Correcting and Reporting LLM-as-a-Judge Metrics",
+    "title_cn": "LLM 评审分数偏差校正",
+    "url": "https://arxiv.org/abs/2612.25066",
+    "date": "2026-12-15",
+    "source": "arXiv 2612.25066",
+    "what": "指出 LLM-as-a-Judge 评测直接报原始通过率、按「评委无误差」算置信区间会产生方向未知的偏差并漏掉评委误差不确定性；给出偏差校正公式与示例（结果跨过部署阈值、置信区间扩宽近 6 倍），发现 7 篇已发布 judge 评测多数未报告重建校正所需的分类错误率；重分析 JailbreakBench 时 GPT-4 评委报的 34.0% 攻击成功率校正为 27.0%（95% CI 15.1%–39.0%），并提出 6 项最低报告标准。",
+    "why": "2026-12-15 arXiv；AI assurance 中大量评测依赖 LLM 评委，原始分数不足以作为证据。",
+    "insight": "用 LLM 评委做门禁必须先在标注集校准分类错误率并报告校正后点估计与区间；把评委错误率、样本量与校准来源写进评测报告，未达最低标准的结果不用于上线决策。"
+  },
+  {
+    "rank": 7,
+    "title": "CPGLM: An Agentic Workflow for Drafting Clinical Practice Guidelines with Minimally Important Difference Context",
+    "title_cn": "临床指南起草 agent 工作流",
+    "url": "https://arxiv.org/abs/2612.25099",
+    "date": "2026-12-15",
+    "source": "arXiv 2612.25099",
+    "what": "提出模型无关的 agent 原型 CPGLM：PICO 检索 → 提取结构化试验证据 → 生成 GRADE 式结局画像与 MID/应答阈值上下文 → 构建 Evidence-to-Decision 记录 → 起草推荐 → 质量复核；刻意分离确定性临床规则（推荐强度、结局分组、可追溯检查）与 LLM 任务（抽取、叙述、对抗复核）。6 任务 8 模型配置上证据-推荐一致性检查通过率 100%，但 MID 使用检查仅 28.2%。",
+    "why": "2026-12-15 arXiv；医疗等高风险文档需要可审计链路，纯生成会幻觉且无法追溯证据与推荐关系。",
+    "insight": "高风险 agent 流程把确定性规则交给代码、LLM 只做抽取与草稿，并为每个数字/证据建 Evidence-to-Decision 追溯；用细项检查暴露短板而不是只看总通过率。"
+  },
+  {
+    "rank": 8,
+    "title": "ReSight: Agentic Tracking for Referring Video Object Segmentation",
+    "title_cn": "指代视频分割 agent 跟踪",
+    "url": "https://arxiv.org/abs/2612.25148",
+    "date": "2026-12-15",
+    "source": "arXiv 2612.25148",
+    "what": "提出无需训练的 agent 框架 ReSight：多模态 LLM 配「看、跟踪、复查」工具（视觉检查、点式掩码编辑、跟踪传播与可编辑文字记忆），在线只依据当前和过去观察决策，可修正掩码、重选目标、标记目标消失并决定何时再看；在 ReasonVOS/MeViS/Long-RVOS 达 79.6%/88.1%/77.1% J&F，受控实验中后期复查比沿用初始选择再传播高 7.5 个百分点。",
+    "why": "2026-12-15 arXiv；长视频中目标消失、再现与相似干扰会让一次选择错误持续多帧，说明 agent 的「中途复查」本身有价值。",
+    "insight": "长程 agent 在过程中保留可编辑文字记忆与不确定性记录，并设显式复查触发点；用「复查 vs 不复查」对照实验验证干预收益，按需更新而不是一次性决策。"
+  }
+]

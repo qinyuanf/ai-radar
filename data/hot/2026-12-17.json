@@ -1,0 +1,57 @@
+[
+  {
+    "rank": 1,
+    "repo": "affaan-m/ECC",
+    "url": "https://github.com/affaan-m/ECC",
+    "stars": 323962,
+    "trend": "+4,399 stars/8天（对比 2026-12-09）",
+    "what": "面向编码 agent 的 harness 性能优化体系：整合技能（skills）、本能（instincts）、记忆、安全与「研究优先」开发流程，适配 Claude Code、Codex、Opencode、Cursor 等宿主。",
+    "why": "32.4 万★、12-16 仍有提交；相比 12-09 的 31.96 万★ 8 天涨 4,399★，agent harness 的优化层持续成为热点。",
+    "insight": "harness 能力（技能、记忆、安全钩子）应外置成可版本化的配置与规则，不与单一模型或客户端绑定；先落地最小权限、审计与回滚，再叠加性能优化。",
+    "image": "images/2026-12-17/affaan-m-ecc.jpg"
+  },
+  {
+    "rank": 2,
+    "repo": "NousResearch/hermes-agent",
+    "url": "https://github.com/NousResearch/hermes-agent",
+    "stars": 273557,
+    "trend": "+4,182 stars/8天（对比 2026-12-09）",
+    "what": "NousResearch 开源的自我进化型 agent 项目（The agent that grows with you）：围绕可扩展 agent 宿主与记忆、技能、工具生态持续迭代。",
+    "why": "27.4 万★、12-17 仍有提交；相比 12-09 的 26.94 万★ 8 天涨 4,182★，可演进 agent 宿主仍是开源关注重点。",
+    "insight": "把记忆、技能、工具做成宿主外围可插拔组件比写死在主循环里更易演进；外围插件要配消息无损与回放审计，避免宿主重试/重启时丢消息或造重复。",
+    "image": "images/2026-12-17/nousresearch-hermes-agent.jpg"
+  },
+  {
+    "rank": 3,
+    "repo": "thedotmack/claude-mem",
+    "url": "https://github.com/thedotmack/claude-mem",
+    "stars": 123157,
+    "trend": "+889 stars/8天（对比 2026-12-09）",
+    "what": "跨会话持久上下文插件：捕获 agent 在会话中的操作，用 AI 压缩后把相关上下文注入后续会话；兼容 Claude Code、Codex、Gemini、Hermes、Copilot、OpenCode 等。",
+    "why": "12.3 万★、12-17 仍有提交；相比 12-09 的 12.23 万★ 8 天涨 889★，跨会话记忆正成为编码 agent 的标配能力。",
+    "insight": "会话记忆采用「原始记录落盘 + 按需摘要回注」：保留可追溯原文，注入前按当前任务检索并设 token 上限，避免把整段历史直接拼进上下文。",
+    "image": "images/2026-12-17/thedotmack-claude-mem.jpg"
+  },
+  {
+    "rank": 4,
+    "repo": "JuliusBrussee/caveman",
+    "url": "https://github.com/JuliusBrussee/caveman",
+    "stars": 127097,
+    "trend": "+1,451 stars/8天（对比 2026-12-09）",
+    "what": "给编码 agent 的省 token 技能 + 本地代理：压缩回答与工具输出体积，同时保证原文可还原（shorter answers, smaller tool output, every original recoverable）。",
+    "why": "12.7 万★、12-16 仍有提交；相比 12-09 的 12.56 万★ 8 天涨 1,451★，token 成本与工具输出膨胀仍是编码 agent 的痛点。",
+    "insight": "工具输出进上下文前做确定性截断或摘要，并保留原文落盘路径以便按需取回；用「压缩率 × 关键信息保留率」评测压缩策略，别让有损压缩吞掉报错原文。",
+    "image": "images/2026-12-17/juliusbrussee-caveman.jpg"
+  },
+  {
+    "rank": 5,
+    "repo": "infiniflow/ragflow",
+    "url": "https://github.com/infiniflow/ragflow",
+    "stars": 95610,
+    "trend": "+586 stars/15天（对比 2026-12-02）",
+    "what": "agent 原生的 RAG 引擎与上下文基础设施：解析文档、切分检索并支撑 agent 取数，已从 RAG 引擎演进为面向 agent 的上下文数据库。",
+    "why": "9.6 万★、12-16 仍有提交；相比 12-02 的 9.5 万★ 15 天涨 586★，agent 的检索与上下文层仍是基础设施投入重点。",
+    "insight": "RAG 链路把解析、切分、召回评估分阶段可观测，回答必须回链到出处片段与版本；脏解析结果先清洗再入库，避免把错误文本喂给模型放大。",
+    "image": "images/2026-12-17/infiniflow-ragflow.jpg"
+  }
+]

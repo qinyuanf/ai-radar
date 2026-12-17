@@ -1,0 +1,82 @@
+[
+  {
+    "rank": 1,
+    "title": "I don't want your goddamn Claude output",
+    "title_cn": "别再给我贴 Claude 输出",
+    "url": "https://news.ycombinator.com/item?id=50927814",
+    "date": "2026-12-16",
+    "source": "Hacker News 讨论帖（770 分 / 345 评论）",
+    "what": "一则高热度讨论痛批把大段 Claude 生成文本直接倾倒给同事的做法：要求别人替自己核对数页 AI 输出、让 AI 给同事「分配任务」的沟通方式令人不堪重负。",
+    "why": "12-16 发帖获 770 分 / 345 评论；同期 Go 项目与开源社区也在公开回应 LLM 生成 PR 淹没评审者的问题。",
+    "insight": "交付 AI 产出前先自己读懂并压缩成「结论 + 证据 + 待决问题」；把原样贴大段模型输出挡在评审入口外，要求提交者附可复核链接与自测结果。"
+  },
+  {
+    "rank": 2,
+    "title": "Advancing frontier cyber defense with Gemini Titanium",
+    "title_cn": "Gemini Titanium 网络防御",
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+    "date": "2026-12-16",
+    "source": "Google 官方博客（HN 636 分 / 301 评论）",
+    "what": "Google 发布前沿网络安全模型 Gemini Titanium，仅通过需额外审查的 Fairwind Beacon 层级开放给合作方，覆盖漏洞发现、利用验证、渗透测试、补丁、逆向、安全运营与 AI 红队 7 类能力；SEC-bench Pro 92.2% pass@1、ExploitBench PLUS 63.5%、SRE-Bench 99.2%，Chrome 团队用它发现 140 个此前未知漏洞，定价 $6/$30 每百万 token。",
+    "why": "12-16 发布后 HN 636 分 / 301 评论；面对 agent 自动化攻击，Google 把攻防双向能力做成受审查的专用模型。",
+    "insight": "攻防都进入 agent 时代：把漏洞发现/验证/补丁接入 CI 并保留人工确认；用间接提示注入基准检验自家 agent 的工具边界，别把外部内容当可信指令。",
+    "image": "images/2026-12-17/advancing-frontier-cyber-defense-with-gemini-tit.jpg"
+  },
+  {
+    "rank": 3,
+    "title": "10 years after \"stop training radiologists\", AI fails 81-93% of full CT reports",
+    "title_cn": "AI 完整 CT 报告错误率81-93%",
+    "url": "https://radaibench.org/articles/why-impressive-radiology-ai-scores-fall-apart-on-real-ct-reports/",
+    "date": "2026-12-15",
+    "source": "RadAIBench 独立评测（HN 559 分 / 336 评论）",
+    "what": "放射科医生对 8 个模型、356 份 X 光/CT/MRI 做盲测：70 例完整 CT 报告中，最强 GPT-6.3 Astra 仍有 81.4% 存在至少一项重大临床错误，Claude Fable 5.2 88.6%、Gemini 4 Neon 92.9%、专科 3D 模型 NV-Reason-CT 95.7%；提高 reasoning effort 几乎无改善，真实医生口述转写的临床错误率比合成音频高 10–20 倍。",
+    "why": "12-15 更新、12-16 HN 559 分 / 336 评论；窄清单 AUC 0.86 与全报告 81% 重大错误形成鲜明反差。",
+    "insight": "评估 agent 别用窄指标替代端到端交付：验收标准要来自真实任务的专家判据与漏报/幻觉率，自动检查或单项 AUC 通过不等于可独立上岗。",
+    "image": "images/2026-12-17/10-years-after-stop-training-radiologists-ai-fai.jpg"
+  },
+  {
+    "rank": 4,
+    "title": "AI Attack Tools are Making Margin Calls on Tech Debt",
+    "title_cn": "AI 攻击工具向技术债催收",
+    "url": "https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/",
+    "date": "2026-12-15",
+    "source": "KrebsOnSecurity（HN 500 分 / 288 评论）",
+    "what": "报道 AI 自动化攻击平台（ARTEX 及其衍生框架）用 agent 并行探测、串联低危配置错误、泄露密钥与未补丁系统：Hunt 30 天内追踪近 1.2 万个活跃 ARTEX 主机、约 5–10% 目标被攻破；Infrawatch 记录攻击者利用微软刚修复 24 小时的 CVE 在 13 小时内向 81 台美国政府服务器植入 web shell。",
+    "why": "12-15 发布、12-16 HN 500 分 / 288 评论；FBI 已发出警告，攻击从找 0day 转向机器速度收割技术债。",
+    "insight": "防御 agent 先收紧暴露面与密钥生命周期，再谈规则；检测看行为突发而非 IOC（单小时 270 条命令、10 分钟 82 条），给自家 agent 也设命令速率、权限边界与行为审计。"
+  },
+  {
+    "rank": 5,
+    "title": "AI Undermines Decades of Research on Effective Problem Solving",
+    "title_cn": "AI 削弱数十年问题解决研究",
+    "url": "https://www.fast.ai/posts/2026-12-09-problem-finding/",
+    "date": "2026-12-09",
+    "source": "fast.ai（HN 367 分 / 161 评论）",
+    "what": "Rachel Thomas 基于 NeurIPS 2026 教育 track 演讲梳理 50 余年研究：解决问题最难的是「找到并重构问题」，而当前 LLM 被训练成接收明确定义的问题直接输出答案；文章引用 1960 年代艺术生实验、分子生物学与工业设计「问题空间/方案空间共同演化」研究，并区分自动化代理与协作代理。",
+    "why": "12-16 HN 367 分 / 161 评论；模型能力提升后，「在错误问题上高效优化」的风险更受关注。",
+    "insight": "给 agent 留出显式的问题澄清与重构阶段，先产出目标、约束与验收标准再动手；「目标确定的自动化流程」与「目标演进的协作流程」分开设计、分开评测。",
+    "image": "images/2026-12-17/ai-undermines-decades-of-research-on-effective-p.jpg"
+  },
+  {
+    "rank": 6,
+    "title": "AI use is accelerating. So is the gap between companies.",
+    "title_cn": "企业 AI 使用加速，差距拉大",
+    "url": "https://openai.com/index/enterprise-ai-in-2027",
+    "date": "2026-12-15",
+    "source": "OpenAI 官方博客",
+    "what": "OpenAI 基于企业用量数据发布 2027 展望：2026 年典型企业 AI 用量翻倍以上，但前沿企业（前 10%）与典型企业的人均输出 token 差距从 5 月的 4.9 倍扩大到 11 月的 8.1 倍；agentic 产品占企业输出 token 比例一年内从 3% 升至 76%，各行业均已过半（金融 62% 至制造 82%）；Asana 用 4 个并行 Codex agent 把预估 5 年的测试系统迁移压缩到约 2 周。",
+    "why": "12-15 发布；企业差距不在是否用 AI，而在是否把多 agent 编排进核心流程。",
+    "insight": "数字员工落地衡量「委托给 agent 的任务复杂度与并行度」而非登录人数：先选一个目标明确、可验证的长周期任务做端到端，再扩展到跨部门流程。"
+  },
+  {
+    "rank": 7,
+    "title": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
+    "title_cn": "Gemini Live 双模型实时对话",
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+    "date": "2026-12-16",
+    "source": "Google 官方博客（HN 226 分 / 91 评论）",
+    "what": "Google 发布 Gemini Live 1 与 Gemini Live Duplex 1：后者为首个可同时看、听、说的全双工模型，支持实时打断、倾听回应与边说边看视频，主打英文；Live 1 面向全球生产语音 agent，支持 70+ 语言与 2000+ 音色；两者在 Artificial Analysis Speech-to-Speech 指数分列第 1 与第 3，Full-Duplex-Bench v1.5 均分 88.4%，缓存输入 token 提供 95% 折扣。",
+    "why": "12-16 发布、HN 226 分 / 91 评论；语音 agent 从轮流问答走向全双工，并配套 LiveAV-Bench 与隐式上下文缓存。",
+    "insight": "实时语音 agent 单独评估打断、倾听线索与边说边看场景；长会话用上下文缓存并把工具调用异步化，客服等场景先验证半双工再评估全双工必要性。"
+  }
+]
