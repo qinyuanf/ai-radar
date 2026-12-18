@@ -1,0 +1,82 @@
+[
+  {
+    "rank": 1,
+    "title": "Mistral 5 Nano and Flash",
+    "title_cn": "Mistral 5 双模型预览版发布",
+    "url": "https://mistral.ai/news/mistral-5/",
+    "date": "2026-12-17",
+    "source": "Mistral 官方发布（HN 942 分 / 255 评论）",
+    "what": "Mistral 发布 Mistral 5 系列首批两个开放权重预览模型：Flash（422.1B 总参 / 24.1B 激活）与 Nano（95.2B / 6.7B 激活），支持文本与图像输入、1M 上下文和三档推理强度，模型卡标注 Nano 单张 H100/H200 可部署。",
+    "why": "12-17 发布在 HN 获 942 分 / 255 评论；模型卡标称 Flash 在 Artificial Analysis 智能指数得 40.4，接近 DeepSeek V4.1 Flash 的 40.6，开放权重再添一档。",
+    "insight": "本地/私有化选型要把上下文、激活参数与硬件门槛一起算总成本；Nano 单卡可跑适合作为内部 agent 的离线或降级模型，正式接入前补独立评测并与现用模型做 A/B，不只看厂商自评。"
+  },
+  {
+    "rank": 2,
+    "title": "Goodbye Electron: Native desktop and web on Rune",
+    "title_cn": "告别 Electron：Rune 原生桌面",
+    "url": "https://opencode.ai/changelog/v2.6.0",
+    "date": "2026-12-17",
+    "source": "OpenCode 官方更新日志（HN 803 分 / 467 评论）",
+    "what": "OpenCode v2.6.0 把桌面端与内嵌 Web UI 从 Electron/SolidJS 迁到 Rust 的 Rune 运行时，宣称最高 100 倍提速、安装包缩小约 40%；同时新增 GUI 插件新运行时 Psychoscript、自动化工作台、子代理默认嵌套两层、MCP 服务器暴露技能等。",
+    "why": "12-17 发布在 HN 获 803 分 / 467 评论；AI 编码客户端竞争已延伸到桌面壳性能与插件生态。",
+    "insight": "桌面 agent 客户端可用系统 WebView/轻量运行时替代内嵌 Chromium 来砍安装包与常驻内存；但运行时替换会带来插件破坏性变更（Electron→Psychoscript），扩展接口要预留适配层与迁移期。",
+    "image": "images/2026-12-18/goodbye-electron-native-desktop-and-web-on-rune.jpg"
+  },
+  {
+    "rank": 3,
+    "title": "Tell HN: Opus5.5 safeguards trigger when asking about Huawei GPU, local models",
+    "title_cn": "询问华为 GPU 被 Opus 安全拦截",
+    "url": "https://news.ycombinator.com/item?id=50933107",
+    "date": "2026-12-17",
+    "source": "Hacker News 讨论帖（711 分 / 323 评论）",
+    "what": "用户反馈向 Opus 5.5 咨询华为 Atlas300i/350 GPU 驱动、硬件与本地推理速度时，被「Frontier AI」类安全防护拦下或转交；评论区多人复现，并发现只改措辞即可通过，结果不一致。",
+    "why": "12-17 发帖获 711 分 / 323 评论；安全分类器对正常硬件与本地部署研究的误伤成为讨论焦点。",
+    "insight": "安全分类器不能靠单句提示词判定高风险：给硬件与本地部署等正常技术研究建白名单或二次确认通道，并记录拦截原因码便于复盘；前端不要只展示笼统拒答文案。"
+  },
+  {
+    "rank": 4,
+    "title": "Google suspended our whole GCP project on a suspected Gemini terms violation",
+    "title_cn": "GCP 项目被疑违规整站暂停",
+    "url": "https://canarics.com/blog/google-suspended-our-gcp-project",
+    "date": "2026-12-17",
+    "source": "Canarics 博客（HN 394 分 / 184 评论）",
+    "what": "拉脱维亚两人的语音 agent 公司 12-14 凌晨收到 Google 邮件，称 GCP 项目涉嫌违反 Gemini 服务条款第 17 条使用限制，整个项目被暂停，Cloud Run、Firestore、Firebase Auth/Storage、Secret Manager 等全部不可用，客户电话 6 小时无人接；作者靠 Azure、git 里的 agent 配置与 Firestore 模拟器当天恢复，发帖后当晚 Google 人工联系解封。",
+    "why": "12-17 发帖获 394 分 / 184 评论；单一云账号连坐式封禁对全栈 agent 业务是致命单点。",
+    "insight": "把云厂商账号级连坐风险纳入架构：跨云或本地保留可导出的数据副本，agent 的 prompt/工具配置进 git，认证体系避免只绑一家托管服务，并准备可独立运行的最小降级链路与恢复演练。",
+    "image": "images/2026-12-18/google-suspended-our-whole-gcp-project-on-a-susp.jpg"
+  },
+  {
+    "rank": 5,
+    "title": "Claude Conjectures",
+    "title_cn": "Claude 提出开放科研猜想目录",
+    "url": "https://www.anthropic.com/conjectures",
+    "date": "2026-12-17",
+    "source": "Anthropic 官方发布（HN 482 分 / 282 评论）",
+    "what": "Anthropic 公布「Claude Conjectures」开放目录，汇集科学家与数千 Claude agent 团队在公开基因组与蛋白数据上挖出的数百条候选发现（如八碱基读码的遗传密码、鲨鱼嗅觉受体新家族），并投入最高 1 亿美元 grants，同步开源 VIA-align 算法与 mgdb 连接器。",
+    "why": "12-17 发布在 HN 获 482 分 / 282 评论；多 agent 科研发现流水线与人类科学家复核机制受到关注。",
+    "insight": "agent 做研究或评审要设计『多 agent 分工 → 互相批判 → 人类专家复核』的漏斗，并保留每条结论的证据链；评估发现能力要看外部专家能否接手验证，而非统计生成数量。",
+    "image": "images/2026-12-18/claude-conjectures.jpg"
+  },
+  {
+    "rank": 6,
+    "title": "Allstate has been attacked almost continuously by AI tools",
+    "title_cn": "Allstate 遭 AI 工具持续攻击",
+    "url": "https://www.allstate.com/serviceupdate",
+    "date": "2026-12-16",
+    "source": "Allstate 官方服务公告（HN 549 分 / 403 评论）",
+    "what": "保险公司 Allstate 在服务更新页面披露，过去数周几乎持续遭到 AI 工具驱动的新型网络攻击，导致部分服务间歇不可用；公司称已免除滞纳金、恢复过期保单，并表示将倡导对 AI 的适当监管。",
+    "why": "12-16 发帖获 549 分 / 403 评论；大型企业公开把服务中断归因于 AI 自动化攻击工具。",
+    "insight": "面向公网的服务与安全运营要把持续自动化攻击当作常态负载：提升异常流量识别与快速限流能力，安全告警接入自动化响应；对外归因需附可核验证据，避免只给结论式声明。"
+  },
+  {
+    "rank": 7,
+    "title": "Google to pay $1B, let schools opt out of AI mode in FTC settlement",
+    "title_cn": "Google 和解支付 10 亿美元",
+    "url": "https://www.reuters.com/business/google-pay-1-billion-let-schools-opt-out-ai-mode-ftc-settlement-2026-12-16/",
+    "date": "2026-12-16",
+    "source": "Reuters 报道（HN 617 分 / 260 评论）",
+    "what": "路透报道，Google 在一起 FTC 和解中同意支付 10 亿美元，并允许学校选择退出其 AI 模式（AI mode）。",
+    "why": "12-16 发帖获 617 分 / 260 评论；监管与和解压力正落在校园等敏感场景的 AI 功能上。",
+    "insight": "面向校园/未成年人等敏感场景上线 AI 功能前就应备好独立关闭开关、数据边界与可审计配置；合规开关要可按机构粒度生效，不要等监管和解再补。"
+  }
+]

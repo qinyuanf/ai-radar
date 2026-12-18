@@ -1,0 +1,57 @@
+[
+  {
+    "rank": 1,
+    "repo": "saadkamal/opensky",
+    "url": "https://github.com/saadkamal/opensky",
+    "stars": 4845,
+    "trend": "首日快照：2026-12-14 建仓，4 天 4845★",
+    "what": "面向 macOS/Windows/Linux 的开源 OpenAI Skydive 替代：用语音或文字控制桌面，可接 ChatGPT/Gemini Live，也可用 Ollama + Whisper 全离线运行。",
+    "why": "2026-12-14 建仓，4 天 4,845★、12-18 仍有提交；同主题 HN 帖获 591 分 / 154 评论，computer-use 桌面代理热度外溢到开源。",
+    "insight": "桌面操作 agent 要同时准备在线与离线两条推理路径；权限默认最小化，支付、删除、发送消息等敏感操作强制人工确认，并保留操作回放便于追责。",
+    "image": "images/2026-12-18/saadkamal-opensky.jpg"
+  },
+  {
+    "rank": 2,
+    "repo": "Misakago/langcore-live2d-studio",
+    "url": "https://github.com/Misakago/langcore-live2d-studio",
+    "stars": 3611,
+    "trend": "首日快照：2026-12-09 建仓，9 天 3611★",
+    "what": "开源 WebGL2 动画与本地动捕工作台（语核酱公益站），围绕 Live2D 角色与面捕打造浏览器端制作工具，并带 agent-skills 标签。",
+    "why": "2026-12-09 建仓，9 天 3,611★、12-17 仍有提交；轻量浏览器端数字人/虚拟形象制作持续升温。",
+    "insight": "数字人前端优先走浏览器 WebGL2 与本地动捕可减少服务端依赖；若接 agent，把驱动信号（音素、表情、动作）定义成稳定协议，渲染层与推理层解耦。",
+    "image": "images/2026-12-18/misakago-langcore-live2d-studio.jpg"
+  },
+  {
+    "rank": 3,
+    "repo": "nexu-io/opentv",
+    "url": "https://github.com/nexu-io/opentv",
+    "stars": 1055,
+    "trend": "首日快照：2026-12-14 建仓，4 天 1055★",
+    "what": "开源的 AI 短视频/动态漫模板库与工作流：200+ 模板、一键 remix，面向 Claude Code、Codex、DeepSeek 等 20+ 编码 agent，支持本地或低成本模型。",
+    "why": "2026-12-14 建仓，4 天 1,055★、12-17 仍有提交；把创作模板包装成 agent skills 的形态正在快速复制。",
+    "insight": "内容生成类 agent 的可复用单位是『模板 + 工作流 + 参数约束』而非单个 prompt；上线前明确素材版权与生成标识，把成本档位（本地/廉价模型）做成显式配置。",
+    "image": "images/2026-12-18/nexu-io-opentv.jpg"
+  },
+  {
+    "rank": 4,
+    "repo": "Jonnyhlkw/muse-xkit",
+    "url": "https://github.com/Jonnyhlkw/muse-xkit",
+    "stars": 490,
+    "trend": "首日快照：2026-12-10 建仓，8 天 490★",
+    "what": "给 AI agent 免登录使用的 X（Twitter）工具包：读帖子与评论、5 种语言检索、追踪趋势热榜，仅用 Python 标准库、无需 API key 和 Cookie。",
+    "why": "2026-12-10 建仓，8 天 490★、12-17 仍有提交；agent 实时社媒取材需求带动无 key 工具层。",
+    "insight": "无鉴权抓取工具对 agent 很省事，但稳定性与合规风险高：工具层做好限流、缓存、来源标注与失败降级，不把抓取结果直接当事实，关键结论交叉核验。",
+    "image": "images/2026-12-18/jonnyhlkw-muse-xkit.jpg"
+  },
+  {
+    "rank": 5,
+    "repo": "daugf2527/maiyulao-cad",
+    "url": "https://github.com/daugf2527/maiyulao-cad",
+    "stars": 411,
+    "trend": "首日快照：2026-12-09 建仓，9 天 411★",
+    "what": "纯 Rust 的 MCP server 与 CLI：读写、检查、测量 DWG/DXF 图纸，支持 AI 绘图、改图、算量与审图、BOM 和矢量 PDF，无需 AutoCAD 或 ODA。",
+    "why": "2026-12-09 建仓，9 天 411★、12-18 仍有提交；把专业工业软件能力封装成 MCP 工具搬进编码 agent 的垂直方向。",
+    "insight": "垂直行业 agent 落地关键是消除重型软件依赖：把领域文件格式解析与计算做成独立 MCP 服务，返回结构化结果与可复核步骤，模型只负责编排与判定。",
+    "image": "images/2026-12-18/daugf2527-maiyulao-cad.jpg"
+  }
+]

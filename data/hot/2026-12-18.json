@@ -1,0 +1,57 @@
+[
+  {
+    "rank": 1,
+    "repo": "farion1231/cc-switch",
+    "url": "https://github.com/farion1231/cc-switch",
+    "stars": 162135,
+    "trend": "+4,705 stars/21天（对比 2026-11-27）",
+    "what": "跨平台桌面「All in One」AI 编程 CLI 切换与管理助手，支持 Claude Code、Codex、OpenCode、DeepSeek Harness 等宿主，集中管理配置与切换。",
+    "why": "16.2 万★、12-17 仍有提交；相比 11-27 的 157,430★ 21 天涨 4,705★，多 coding agent 并存下的切换与配置管理需求持续放大。",
+    "insight": "同时用多个编码 agent 时，把供应商、模型与代理配置抽成统一切换层值得复用；但多家密钥收口到桌面端会放大泄露面，需要本地加密、最小权限与可审计配置。",
+    "image": "images/2026-12-18/farion1231-cc-switch.jpg"
+  },
+  {
+    "rank": 2,
+    "repo": "paperclipai/paperclip",
+    "url": "https://github.com/paperclipai/paperclip",
+    "stars": 122713,
+    "trend": "+5,318 stars/21天（对比 2026-11-27）",
+    "what": "开源的工作场景 agent 管理应用：集中创建、编排与监督团队里的 AI agent，覆盖 agent 编排、技能与团队协作。",
+    "why": "12.3 万★、12-18 仍有提交；相比 11-27 的 117,395★ 21 天涨 5,318★，『管理在岗 agent』正从脚本演化为独立产品形态。",
+    "insight": "数字员工工程要区分执行层与管理层：把 agent 注册、任务分派、状态审计、权限与成本放进独立管控面，执行 harness 可替换；先定义可观测状态与人工接管入口。",
+    "image": "images/2026-12-18/paperclipai-paperclip.jpg"
+  },
+  {
+    "rank": 3,
+    "repo": "D4Vinci/Scrapling",
+    "url": "https://github.com/D4Vinci/Scrapling",
+    "stars": 109768,
+    "trend": "+2,283 stars/16天（对比 2026-12-02）",
+    "what": "Python 网页采集框架，从单次请求到大规模爬取一体化，提供面向 AI 场景的抓取与内容抽取能力。",
+    "why": "11 万★、12-17 仍有提交；相比 12-02 的 107,485★ 16 天涨 2,283★，agent 联网取材仍是刚需。",
+    "insight": "给 agent 配抓取工具时，优先封装带重试、限速、解析与结构化失败返回的稳定工具层，而不是让模型直接拼请求；对反爬站点预留登录态接入与来源校验。",
+    "image": "images/2026-12-18/d4vinci-scrapling.jpg"
+  },
+  {
+    "rank": 4,
+    "repo": "OpenHands/OpenHands",
+    "url": "https://github.com/OpenHands/OpenHands",
+    "stars": 95784,
+    "trend": "+1,085 stars/16天（对比 2026-12-02）",
+    "what": "开源 AI 驱动开发平台（OpenHands），为编码 agent 提供自主完成开发任务的运行环境与交互入口。",
+    "why": "9.6 万★、12-18 仍有提交；相比 12-02 的 94,699★ 16 天涨 1,085★，AI 编码 agent 仍是开源高关注赛道。",
+    "insight": "编码 agent 的主要工程风险是改动范围失控：接入时强制隔离工作区、先读后改、每步跑测试，并把提交与推送权限交给流水线而非 agent 自主执行。",
+    "image": "images/2026-12-18/openhands-openhands.jpg"
+  },
+  {
+    "rank": 5,
+    "repo": "bytedance/deer-flow",
+    "url": "https://github.com/bytedance/deer-flow",
+    "stars": 86582,
+    "trend": "+541 stars/16天（对比 2026-12-02）",
+    "what": "开源长时程 SuperAgent harness：用沙箱、记忆、工具、技能、子代理与消息网关支撑从几分钟到数小时的研究、编码与创作任务。",
+    "why": "8.7 万★、12-18 仍有提交；相比 12-02 的 86,041★ 16 天涨 541★，长时程多子代理编排架构持续迭代。",
+    "insight": "长时程任务不要只堆长上下文：把子代理、沙箱、显式记忆与消息网关拆成独立组件，进度与产物持久化到可审计存储，失败时从检查点恢复而非整轮重跑。",
+    "image": "images/2026-12-18/bytedance-deer-flow.jpg"
+  }
+]
