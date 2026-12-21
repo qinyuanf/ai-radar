@@ -1,0 +1,57 @@
+[
+  {
+    "rank": 1,
+    "repo": "Sudhendra/pretrain-index",
+    "url": "https://github.com/Sudhendra/pretrain-index",
+    "stars": 901,
+    "trend": "首日快照：2026-12-19 建仓，2 天 901★",
+    "what": "Markdown 优先的大模型预训练知识库与轻量图谱：354 篇一手技术规格、1,450 条类型化关系边（协同/演化/依赖/冲突）、24 个前沿实验室算力档案，提供 REST/Scalar API 与远程 MCP，面向 agent 检索。",
+    "why": "2026-12-19 建仓，2 天 901★、248 fork、12-20 仍有提交；把预训练领域知识做成 agent 可读的 MCP 服务，是垂直知识库形态的新样本。",
+    "insight": "做领域知识库可借鉴「Markdown 事实源 + 类型化关系边 + 远程 MCP + AGENTS.md 用法说明」四件套：每条知识带一手来源与可用性校验，冲突关系显式建边，让 agent 先读 playbook 再检索，减少幻觉与过期结论。",
+    "image": "images/2026-12-21/sudhendra-pretrain-index.jpg"
+  },
+  {
+    "rank": 2,
+    "repo": "vunokfertoas/ai-stocks",
+    "url": "https://github.com/vunokfertoas/ai-stocks",
+    "stars": 394,
+    "trend": "首日快照：2026-12-18 建仓，3 天 394★",
+    "what": "开源 Python CLI：用内置快照 CSV 对 NVIDIA、AMD、Broadcom、Microsoft、Meta 等 AI 相关美股按成长、动量、估值做可解释因子打分并排序。",
+    "why": "2026-12-18 建仓，3 天 394★；把 AI 股票评分做成离线可跑、因子可解释的小工具，承接 12 月 AI 交易 agent 的讨论热度。",
+    "insight": "投研类 agent 的结论必须能拆到因子级并标注数据快照时间；这类内置静态 CSV 的工具只适合演示，接实时行情前先明确时效、回测口径与免责声明，别让模型把评分直接当投资建议。",
+    "image": "images/2026-12-21/vunokfertoas-ai-stocks.jpg"
+  },
+  {
+    "rank": 3,
+    "repo": "gmidave/ai-motion-studio",
+    "url": "https://github.com/gmidave/ai-motion-studio",
+    "stars": 242,
+    "trend": "首日快照：2026-12-17 建仓，4 天 242★",
+    "what": "面向 coding agent 的动态图形/3D/音频创作工具箱：不打包 38 个大仓库，改用 AGENTS.md/CLAUDE.md 路由规则、6 个 skills、模块化安装器与 Remotion/Three.js/Manim 模板，把 Codex、Claude Code、Cursor 变成动效工作室。",
+    "why": "2026-12-17 建仓，4 天 242★、30 fork；把多套创作工具编排成 agent skills + 路由规则，是「agent 技能包」范式的典型实践。",
+    "insight": "多工具 agent 技能包的关键不是塞进所有依赖，而是「按镜头选引擎的路由规则 + 按需安装的 profile + 可运行模板」；技能里写清各工具能力边界、许可（GPL/非商用要隔离）与产物校验方式。",
+    "image": "images/2026-12-21/gmidave-ai-motion-studio.jpg"
+  },
+  {
+    "rank": 4,
+    "repo": "ftooling/fcode",
+    "url": "https://github.com/ftooling/fcode",
+    "stars": 195,
+    "trend": "首日快照：2026-12-17 建仓，4 天 195★",
+    "what": "原生 Rust coding agent harness：CLI、Ratatui TUI、Tauri v2 桌面端、MCP、ACP 与 /swarm 多代理共用一套事件溯源引擎，由单个 daemon 持有只追加 SQLite 日志。",
+    "why": "2026-12-17 建仓，4 天 195★、12-21 仍有提交；用单守护进程 + 事件日志统一多端状态，回应 coding agent 多端历史不同步的问题。",
+    "insight": "多端 agent 客户端可复用「单 daemon + append-only 事件日志 + 多前端订阅」结构：决策与工具调用进同一事件流，天然支持回放、审计与断点恢复；事件格式先定成稳定协议，各端只做渲染。",
+    "image": "images/2026-12-21/ftooling-fcode.jpg"
+  },
+  {
+    "rank": 5,
+    "repo": "Joker-x-dev/DeftHand",
+    "url": "https://github.com/Joker-x-dev/DeftHand",
+    "stars": 177,
+    "trend": "首日快照：2026-12-12 建仓，9 天 177★",
+    "what": "开源 Android 手机 agent（Kotlin/Compose）：描述目标后自动拆步骤、调用工具并读屏确认结果，支持把重复操作沉淀成规则与宏，可接入本地 LLM。",
+    "why": "2026-12-12 建仓，9 天 177★、12-19 仍有提交；移动端操作 agent 开始同时走「LLM 自主规划」与「规则/宏」两条路径。",
+    "insight": "手机 agent 的高频场景优先沉淀为确定性宏，只在异常分支交给模型；端侧执行要最小化无障碍权限、对支付/删除等动作二次确认，并设置可观测的重试上限，而不是一直重试到超时。",
+    "image": "images/2026-12-21/joker-x-dev-defthand.jpg"
+  }
+]

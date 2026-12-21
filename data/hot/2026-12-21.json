@@ -1,0 +1,57 @@
+[
+  {
+    "rank": 1,
+    "repo": "ollama/ollama",
+    "url": "https://github.com/ollama/ollama",
+    "stars": 190876,
+    "trend": "+1,851 stars/17天（对比 2026-12-04）",
+    "what": "本地大模型运行与管理工具（Go），一条命令拉取并在本机运行 Inkling、Kimi、GLM、MiniMax、DeepSeek、gpt-oss、Qwen 等开放权重模型。",
+    "why": "19.1 万★、12-21 仍有提交；相比 12-04 的 189,025★ 17 天涨 1,851★，本地跑开源权重模型仍是 agent 与私有化部署的默认底座。",
+    "insight": "私有化/离线 agent 把模型运行层与业务解耦（OpenAI 兼容接口），并给模型升级留回滚；ollama 适合开发与降级通道，生产要补并发、显存观测与访问审计，默认端口无鉴权不要直接暴露。",
+    "image": "images/2026-12-21/ollama-ollama.jpg"
+  },
+  {
+    "rank": 2,
+    "repo": "Significant-Gravitas/AutoGPT",
+    "url": "https://github.com/Significant-Gravitas/AutoGPT",
+    "stars": 188650,
+    "trend": "+377 stars/17天（对比 2026-12-04）",
+    "what": "AutoGPT 平台：给研究、内容、销售与运营配一组 AI 专家 agent，可用托管平台或结合自有基础设施与模型自托管，定位 agentic 工作流自动化（n8n 替代）。",
+    "why": "18.9 万★、12-20 仍有提交；相比 12-04 的 188,273★ 17 天涨 377★，老牌 agent 平台热度趋稳，重心已转向托管化与工作流编排。",
+    "insight": "把这类大而全平台当能力基线来对照（自托管/自有模型接入、工作流可视化、团队权限），但自研时核心链路优先用可替换的窄组件，避免被单一平台的升级与安全问题绑架。",
+    "image": "images/2026-12-21/significant-gravitas-autogpt.jpg"
+  },
+  {
+    "rank": 3,
+    "repo": "huggingface/transformers",
+    "url": "https://github.com/huggingface/transformers",
+    "stars": 170061,
+    "trend": "+472 stars/17天（对比 2026-12-04）",
+    "what": "Hugging Face 的模型定义框架，覆盖文本、视觉、音频与多模态模型的推理和训练，统一加载、微调最新开源模型。",
+    "why": "17.0 万★、12-21 仍有提交；相比 12-04 的 169,589★ 17 天涨 472★，仍是开源模型接入的事实标准与模型上新最快的一层。",
+    "insight": "接入新开源模型先用 transformers 验证能力再决定是否上专用推理引擎；生产要把模型固定到具体 revision 并校验权重哈希，避免默认分支变动导致线上行为漂移。",
+    "image": "images/2026-12-21/huggingface-transformers.jpg"
+  },
+  {
+    "rank": 4,
+    "repo": "debpalash/VoiceStudio",
+    "url": "https://github.com/debpalash/VoiceStudio",
+    "stars": 131552,
+    "trend": "首日快照：总 131552★，12-20 有提交",
+    "what": "全本地开源的 ElevenLabs 替代：支持语音克隆、音色设计、视频配音、听写、转写与有声书制作，覆盖 646 种语言，可用 CUDA/MLX 本地运行。",
+    "why": "13.2 万★、12-20 仍有提交（2026-04-09 建仓）；把语音合成与克隆留在本机，契合隐私敏感场景与本地 agent 的语音输出需求。",
+    "insight": "语音交互 agent 把 TTS/ASR 当作可本地化的独立服务：敏感录音优先本地推理并做显式授权与音频水印，克隆能力要有同意书与内容标识，别默认对所有人开放。",
+    "image": "images/2026-12-21/debpalash-voicestudio.jpg"
+  },
+  {
+    "rank": 5,
+    "repo": "can1357/oh-my-pi",
+    "url": "https://github.com/can1357/oh-my-pi",
+    "stars": 41573,
+    "trend": "+1,347 stars/20天（对比 2026-12-01）",
+    "what": "内置 IDE 集成的终端 coding agent（oh-my-pi，Stencil Labs 出品），支持多模型供应商与 MCP，TypeScript/Rust/Bun 技术栈。",
+    "why": "4.16 万★、12-21 仍有提交；相比 12-01 的 40,226★ 20 天涨 1,347★，coding agent 竞争从「能写代码」转向 IDE 上下文、多模型与 MCP 生态。",
+    "insight": "自建 coding agent 时把 IDE 上下文、多模型路由、MCP 工具、审批沙箱拆成可替换模块；先把失败恢复与上下文压缩策略打磨好（见今日论文的自诱发活锁），再叠多代理编排。",
+    "image": "images/2026-12-21/can1357-oh-my-pi.jpg"
+  }
+]

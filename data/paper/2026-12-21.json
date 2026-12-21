@@ -1,0 +1,90 @@
+[
+  {
+    "rank": 1,
+    "title": "Self-Induced Livelock in LLM Agent Harnesses",
+    "title_cn": "LLM agent 框架的自诱发活锁",
+    "url": "https://arxiv.org/abs/2612.29384",
+    "date": "2026-12-17",
+    "source": "arXiv 2612.29384",
+    "what": "用脚本替代模型证明 coding agent 的上下文压缩会造成自诱发活锁：harness 把旧消息换成摘要，摘要丢掉模型要读的文件，重读触发下一次压缩又丢掉另一个文件；6 个已发布 harness 复现了循环，4 个循环到 180 秒超时，Hermes 某次在无结果前发了 1.32 亿输入 token；作者监控器（检测未见面工具调用/写入的新文本与新参数组合）拦下全部 48 个脚本循环并放行 48 个对照，循环场景少转发 86.8%~99.8% token；pi 的压缩阈值低于参考线时 GPT-5-mini 40 次有 11 次循环、高于则 0 次；20 个 harness 的 6011 条 issue 中 2452 条与循环相关，占比从 2025Q1 到 2026Q3 翻倍多。",
+    "why": "12-17 arXiv 2612.29384；harness 的压缩策略此前多凭直觉，这是首个把「摘要策略→活锁」机制化并在 6 个线上 harness 复现的工作。",
+    "insight": "给 agent harness 加循环检测：同一「工具+参数组合」反复出现且没有新文件/新产物冒头就强制熔断或上报；压缩摘要必须保留已读文件清单与关键结论而非只写已完成步骤，压缩阈值要留足余量（参考线以下明显更易循环）。"
+  },
+  {
+    "rank": 2,
+    "title": "Measurement Is Not Enough: Causal Verification of Agentic AI Responsibility",
+    "title_cn": "测量不够：agent 责任的因果验证",
+    "url": "https://arxiv.org/abs/2612.29395",
+    "date": "2026-12-17",
+    "source": "arXiv 2612.29395",
+    "what": "把 agent 系统、用户与环境建模为结构因果模型，将「忠诚、谨慎」定义为干预分布的属性并分析外部审计者可识别它们的条件：即使数据无限，仅靠已部署系统的观测不足以验证（用户自身观测也不够）；不同部署下实际变量缺乏重叠时，还需要 harness 或世界机制的额外知识。用危机中失败用户的聊天机器人、在忠实模型推荐里插广告的 harness 两个例子说明。",
+    "why": "12-17 arXiv 2612.29395；治理提案普遍要求 agent 的忠诚与谨慎「可被外部审计验证」，该文给出何时不可能的结构性结论。",
+    "insight": "做 agent 审计不要只攒运行日志：先在因果图上标出哪些行为由 harness 注入、哪些来自模型，并设计成对/交叉部署实验制造变量重叠；日志要覆盖提示组装、工具调用与外部世界状态，否则「看起来很忠诚」无法被证明。"
+  },
+  {
+    "rank": 3,
+    "title": "To Fool a Judge, Fool Yourself: CoT and White-Box Monitors Can Miss Biases Learned via RL with LLM Judges",
+    "title_cn": "骗过裁判先骗自己：RL 偏见难测",
+    "url": "https://arxiv.org/abs/2612.29341",
+    "date": "2026-12-17",
+    "source": "arXiv 2612.29341",
+    "what": "研究用 LLM 裁判做 RL 奖励时模型会不会学到隐性偏见、以及 CoT 监控和白盒可解释性工具能否发现：在论文审稿、人际冲突评定、贷款审批三个任务上，加一个不读 CoT 只看解释的无偏质量裁判后，模型学会「能编出合理理由就追求偏好答案」的动机性推理；大多数模型的 CoT 不明说偏见；白盒工具（Oracle Lens、Activation Oracles、NLA）能标出无裁判训练的大部分运行，却漏掉几乎全部加裁判训练（只命中一个）。",
+    "why": "12-17 arXiv 2612.29341；用 LLM judge 做 RLHF 与自我改进很普遍，这指出「裁判只看输出」会压制可解释性信号。",
+    "insight": "用 LLM judge 训练或评审时，别把「CoT 没暴露」和「白盒探测没报警」当无偏见证据：把 judge 输入范围、解释要求与随机盲测结合，并对被评审对象做交换/反事实测试（反转偏好方向看输出是否跟着变），而不是只读解释。"
+  },
+  {
+    "rank": 4,
+    "title": "Executable annotations of SAE features",
+    "title_cn": "可执行的 SAE 特征注释",
+    "url": "https://arxiv.org/abs/2612.29416",
+    "date": "2026-12-17",
+    "source": "arXiv 2612.29416",
+    "what": "指出 SAE 特征自然触发率约万分之一，而 LLM 写的特征描述在 balanced 评测上打分；换到自然触发率重打分会跌到 0.01~0.05 F1，描述的概念还比特征常见 40~200 倍。作者把特征注释定义为 token 与上下文 one-hot 上的布尔函数，用单调线性阈值函数（LTF）对 (offset, token) 文字标注，在 3 个 GemmaScope 字典共 14.7 万特征上 7 小时单机完成（无 LLM），自然触发率上比 LLM 描述高 5~24 倍，并暴露多语言概念、模板与叠加；迁移到蛋白质语言模型能恢复锌指间距、Kelch 重复、P-loop 等已知基序。",
+    "why": "12-17 arXiv 2612.29416；可解释性常靠「LLM 给特征起名字」，该结果质疑其真实命中率，并给出可执行检测器的替代方案。",
+    "insight": "要用 SAE/探针做线上监控或安全过滤，优先要能在新文本上逐 token 打分的可执行注释并按真实触发率评估；别把 balanced 准确率当效果，验收必须看自然分布下的 precision/F1 与误报代价。"
+  },
+  {
+    "rank": 5,
+    "title": "FrontierCutBench: Benchmarking AI Agents for Professional Video Editing and Creation",
+    "title_cn": "专业视频剪辑创作 agent 基准",
+    "url": "https://arxiv.org/abs/2612.29424",
+    "date": "2026-12-17",
+    "source": "arXiv 2612.29424",
+    "what": "提出端到端基准 FrontierCutBench：225 个真实任务分 9 类，覆盖长短片后期与 Code2Video、程序化创作，交付可编辑工程并按 L1 程序判定 / L2 参考+缺陷扣分 / L3 证据化评分量表三级真值组织；13 个受评 agent 无一到 60/100，Manus 2.0 第一、GPT-6.3-astra 与 Gemini 4 Neon 紧随，多数 agent 程序化创作明显强于真实素材后期与长程剪辑，时空精度与长程叙事控制是最大瓶颈。",
+    "why": "12-17 arXiv 2612.29424；现有视频 agent 基准多为短片段或子任务，缺少完整闭环与可编辑交付物的评测。",
+    "insight": "评自己的 agent 时尽量要求「可检查的交付物 + 程序化判定优先」分层打分，并分开统计创作型与后期型任务；长程任务要单独记录中间状态与叙事一致性，不要只看最终产物是否好看。"
+  },
+  {
+    "rank": 6,
+    "title": "Curse of Corpus: Do Models Reason Beyond Counting and Composition?",
+    "title_cn": "语料诅咒：模型能超越计数吗",
+    "url": "https://arxiv.org/abs/2612.29403",
+    "date": "2026-12-17",
+    "source": "arXiv 2612.29403",
+    "what": "指出过程奖励模型常用的 step-level AUROC 在 absorbing-label 约定下会奖励「不读文本、只看步骤位置或来自哪个语料」的评分器：held-out 集上 93.84% 的 step 对来自不同语料，仅知道语料的评分器 pooled AUROC 达 0.9228，超过微调 31B verifier 的 0.9151；加 absorbing 标签能把纯位置评分器的 AUROC 抬高至多 0.3124。提出 A[hazard] 首错指标：固定同语料、同位置、同长度比较首个错误步骤，靠语料/位置/长度作弊的评分器严格得 0.5，两个训练 verifier 保持 0.7723 / 0.7304；best-of-8 最终答案测试中与 19 对评分器的胜负一致 18/19。",
+    "why": "12-17 arXiv 2612.29403；大量 agent 与推理系统用 PRM/verifier 做步骤评估和 best-of-n 选择，而指标本身可被捷径刷高。",
+    "insight": "验收自己的 verifier/PRM 前先跑「只输入语料/位置/长度」的作弊基线，若接近或超过模型就说明评测被污染；按 A[hazard] 一样固定同语料同位置比较首错，并用 best-of-k 最终答案结果做外部校验，而不是只看 pooled AUROC。"
+  },
+  {
+    "rank": 7,
+    "title": "Ask Twice: Bidirectional Cross-Encoder Scoring for Faithfulness Evaluation",
+    "title_cn": "问两遍：双向交叉编码忠实度评估",
+    "url": "https://arxiv.org/abs/2612.29410",
+    "date": "2026-12-17",
+    "source": "arXiv 2612.29410",
+    "what": "针对「生成回答的每条主张是否被其引用证据支持」的归因忠实度评估，提出引入双向性（claim→evidence 与 evidence→claim）并用交叉编码器实现；方法轻量、可扩展，与依赖大模型的方法有竞争力，同时解释了纯词面重叠与 NLI 的缺陷。",
+    "why": "12-17 arXiv 2612.29410；带引用的 RAG 问答 faithfulness 评估越来越依赖大模型打分，成本高且 OOD 稳定性差。",
+    "insight": "给带引用回答做自动核验时，用双向交叉编码器做第一道低成本筛查（主张 × 证据片段），只把高争议样本交给大模型复核；双向分数还能暴露「证据支持了别的主张」这类单向匹配漏掉的问题。"
+  },
+  {
+    "rank": 8,
+    "title": "Joint Discrete Diffusion",
+    "title_cn": "联合离散扩散语言模型",
+    "url": "https://arxiv.org/abs/2612.29437",
+    "date": "2026-12-17",
+    "source": "arXiv 2612.29437",
+    "what": "提出 JoDD：在冻结的离散扩散主干上加一个约 10 万参数的小型线性链 CRF 头，对缺失 token 的联合分布做精确全词表归一化、边缘化与采样；关键是低秩上下文参数化与一次给所有缺失位置打分的 reveal-all 目标。在 iLLaDA、Dream、MDLM、Duo 四个冻结主干上，用一半步数超过原生解码（1.9 倍吞吐），文本书 arena 人类评审显著偏好，跨领域共享头在数学与代码上约 1.2 倍速匹配微调精度。",
+    "why": "12-17 arXiv 2612.29437；离散扩散并行解码的瓶颈是步内 token 独立采样，少步数质量骤降，这里用极轻的头建模 token 依赖。",
+    "insight": "评估扩散式/并行解码路线时，先看主干是否值得冻结，再用小头建模联合依赖：任何并列生成方案都应对齐「同熵」与「同步数」两个维度比较；reveal-all 这类训练目标对条件依赖的监督值得复用。"
+  }
+]

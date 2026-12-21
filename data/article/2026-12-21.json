@@ -1,0 +1,81 @@
+[
+  {
+    "rank": 1,
+    "title": "Expanding our safeguards on AI research",
+    "title_cn": "扩展对 AI 研究的防护措施",
+    "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+    "date": "2026-12-18",
+    "source": "Anthropic 官方公告（HN 810 分 / 819 评论）",
+    "what": "Anthropic 负责任扩展官 Sam McCandlish 宣布：从下一代 Opus 模型起屏蔽 LLM 预训练相关研究（预训练数据、分词器、架构、优化器、缩放），并自 Fable 5.2 起通过训练层面改动限制模型在 LLM 研发上的能力提升，把发布模型控制在 Opus 5.5 水平附近；代码与非 LLM 机器学习不拦，但承认会有误拦且被拦工作可回退到旧模型继续。",
+    "why": "12-18 发布、12-19 在 HN 获 810 分 / 819 评论；前沿实验室首次公开「限制自家模型做 AI 研发」的发布策略，引发科研自由与算力乘数扩散的激烈争论。",
+    "insight": "这类策略会误伤正常的架构/预训练/算子研究请求：选型时预留可见的拒绝提示与 fallback 到旧模型的通道；同时把「算力乘数类知识」按不可召回的高风险资产分级管控，内部研究模型与对外发布模型的能力边界分开管理。",
+    "image": "images/2026-12-21/expanding-our-safeguards-on-ai-research.jpg"
+  },
+  {
+    "rank": 2,
+    "title": "Tell HN: Opus 5.5 refuses to work on any “biology-adjacent” code",
+    "title_cn": "Opus 5.5 拒改任何生物相关代码",
+    "url": "https://news.ycombinator.com/item?id=50968353",
+    "date": "2026-12-19",
+    "source": "Hacker News 讨论帖（1829 分 / 543 评论）",
+    "what": "一位生物医学博士后发帖称，课题组用 Claude for Science 折扣订阅约两个月后，Opus 5.5 开始拒绝触碰任何与血液细胞深度学习分析相关的代码，只提示 safeguards 标记了会话；讨论里多人表示遇到类似拦截，也有用户称 Gemini 仍可正常处理。",
+    "why": "12-19 发帖获 1829 分 / 543 评论；与 Anthropic 同周的 AI 研究防护公告叠加，安全分类器误伤正常科研的代价成为焦点。",
+    "insight": "安全拦截不能只给一句「safeguards 标记」：应给出命中类目与可申诉入口，或自动走可见的降级/人工确认；面向科研与专业场景的产品要把「误报率、被拦后的恢复路径」当成与召回率同等重要的指标。"
+  },
+  {
+    "rank": 3,
+    "title": "MIT + NO CLAUDE License (MITNC-1.0)",
+    "title_cn": "MIT 附加禁止 Claude 的许可证",
+    "url": "https://github.com/the-shop/mitnc",
+    "date": "2026-12-19",
+    "source": "GitHub the-shop/mitnc（HN 2081 分 / 504 评论；12-19 建仓，12697★）",
+    "what": "the-shop 发布 MITNC-1.0 许可证：对所有人提供 MIT 式宽松条款，但明确排除 Anthropic 公司；仓库建仓当天即获 1.27 万★，HN 讨论 2081 分 / 504 评论。",
+    "why": "12-19 当日建仓就冲上 1.27 万★；它是开发者对 Anthropic「研究防护 / 模型拒答」争议的抗议式表达，也折射开源许可证开始被当作厂商博弈工具。",
+    "insight": "这类排除条款在合规扫描里会以非标许可证出现、实际效力也存疑；对工程团队更稳妥的是保持标准许可证 + 单独的供应商使用政策声明，避免给 SBOM 与法律审计引入无法批量判定的条款。"
+  },
+  {
+    "rank": 4,
+    "title": "Don’t Pay Claude API Rates",
+    "title_cn": "别按 Claude API 价格付费",
+    "url": "https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html",
+    "date": "2026-12-19",
+    "source": "Lukasschwab 博客（HN 958 分 / 432 评论）",
+    "what": "作者用 Artificial Analysis 智能指数与任务级成本做线性散点，指出 Anthropic 模型中只有 Claude Fable 5.2 位于成本-智能前沿，其余 Claude 模型在成本与智能上都被更便宜的模型压过；主要原因是 Claude 单任务消耗的 token 远多于对手，并列出各档 Claude 模型的更便宜替代。",
+    "why": "12-19 发帖获 958 分 / 432 评论；按「每任务成本」而非每 token 价格选模型，直接触及 agent 规模化落地的账本。",
+    "insight": "模型选型看「单任务成本 × 成功率」而非每百万 token 报价：维护自己的固定评测集与真实 token 消耗统计，按任务难度分层路由到不同价位模型，并定期复测替代关系，不把某家价格或自评当长期假设。"
+  },
+  {
+    "rank": 5,
+    "title": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
+    "title_cn": "留在环路中：测量 AI 研究的人工监督",
+    "url": "https://openai.com/index/human-oversight-of-ai-research",
+    "date": "2026-12-18",
+    "source": "OpenAI 官方发布",
+    "what": "OpenAI 发布对「agent 参与 AI 研究」场景下人类监督的测量研究：追踪 Codex 在设计实验等环节做出的决策，以及研究人员能识别出这些决策的频率。",
+    "why": "12-18 官方发布，正值「AI 自动化研发」能力快速提升的行业讨论；衡量监督是否真的有效而非只看能力指标，是 agent 进研发流程的前置条件。",
+    "insight": "agent 参与的研发流程要先定义可观测的监督指标：记录哪些决策由模型做出、给决策 diff 与来源标注、保留人工抽检入口；不要把「人在流程里」当成「人真的在监督」，用识别率与干预率持续度量。"
+  },
+  {
+    "rank": 6,
+    "title": "Introducing GPT-Live-1.2 with full-duplex video",
+    "title_cn": "GPT-Live-1.2 全双工视频上线",
+    "url": "https://openai.com/index/introducing-gpt-live-1-2",
+    "date": "2026-12-18",
+    "source": "OpenAI 官方发布",
+    "what": "OpenAI 推出 GPT-Live-1.2，把全双工视频能力带入 ChatGPT 与 OpenAI API：模型能在用户共享画面、实时聆听和回应的同时「看到」用户展示的内容。",
+    "why": "12-18 官方发布；全双工视频把实时对话从纯语音扩展到屏幕/画面共享，低延迟多模态交互正在成为 agent 的新入口。",
+    "insight": "接实时全双工模型时，把「听、看、说」三路时间线分开处理，为视频帧与语音打断定义优先级和背压；敏感画面（证件、聊天窗）在本地脱敏后再送模型，并保留会话录制便于事后审计。"
+  },
+  {
+    "rank": 7,
+    "title": "How I Got a Live Feed of Everyone’s Gemini Chat Titles",
+    "title_cn": "我能实时看到所有人的 Gemini 聊天标题",
+    "url": "https://paul.koeck.dev/writeups/gemini-chat-titles",
+    "date": "2026-12-20",
+    "source": "Paul Koeck 安全研究（HN 455 分 / 142 评论）",
+    "what": "安全研究员发现 Gemini 任务通知的 Punctual 订阅把 owner 设为 is_public、用户 ID 只在路径里做匹配：无需登录即可订阅到跨账号的会话标题与 ID 变更流（不含提示词与回复正文）；9 月 7 日报告、11 月 19 日修复，获 Google 赏金 31,337 美元。",
+    "why": "12-20 在 HN 获 455 分 / 142 评论；事件流/订阅接口的授权边界比传统读取接口更容易漏检，且「匿名侧看不到」不能证明修复成功。",
+    "insight": "推送/订阅类接口必须按 owner 做访问控制，不能把身份当过滤条件却不做鉴权；回归测试要同时看「数据所有者是否收到预期事件」，否则匿名侧没收到可能只是事件没发；敏感元数据（标题等）同样属于泄露面。",
+    "image": "images/2026-12-21/how-i-got-a-live-feed-of-everyone-s-gemini-chat-.jpg"
+  }
+]
