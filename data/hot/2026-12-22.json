@@ -1,0 +1,57 @@
+[
+  {
+    "rank": 1,
+    "repo": "n8n-io/n8n",
+    "url": "https://github.com/n8n-io/n8n",
+    "stars": 214889,
+    "trend": "+1,555 stars/15天（对比 2026-12-07）",
+    "what": "公平代码（fair-code）工作流自动化平台，内建原生 AI 能力：可视化编排加自定义代码，可自托管或云托管，支持 400+ 集成与 MCP 客户端/服务端。",
+    "why": "21.5 万★、12-22 仍有提交；相比 12-07 的 213,334★ 15 天涨 1,555★，工作流编排层仍是 AI agent 接入企业系统最活跃的入口之一。",
+    "insight": "把 n8n 这类编排层当「工具与集成门面」而不是状态中心：敏感动作仍要在自有服务做鉴权与幂等；若自研数字员工，优先借鉴其 MCP/连接器思路，把每个集成封装成幂等、可重放的窄工具。",
+    "image": "images/2026-12-22/n8n-io-n8n.jpg"
+  },
+  {
+    "rank": 2,
+    "repo": "Graphify-Labs/graphify",
+    "url": "https://github.com/Graphify-Labs/graphify",
+    "stars": 163624,
+    "trend": "+4,954 stars/13天（对比 2026-12-09）",
+    "what": "把任意代码库连同文档、SQL schema、配置和 PDF 转成可查询知识图谱的 /graphify 技能，面向 Claude Code、Cursor、Codex、Gemini CLI；本地确定性 AST 解析，每条边都有解释，不用向量库。",
+    "why": "16.4 万★、12-20 仍有提交；相比 12-09 的 158,670★ 13 天涨 4,954★，是本周期增长最猛的话题之一，用确定性代码图谱替代 RAG 切片查代码。",
+    "insight": "代码类知识优先用 AST/依赖图做「确定性检索」，向量只做语义补充：每条关系保留来源文件与行号便于复核；本地解析加可解释边能避免向量召回不可审计的问题，适合评审与追责场景。",
+    "image": "images/2026-12-22/graphify-labs-graphify.jpg"
+  },
+  {
+    "rank": 3,
+    "repo": "github/spec-kit",
+    "url": "https://github.com/github/spec-kit",
+    "stars": 156485,
+    "trend": "+2,311 stars/15天（对比 2026-12-07）",
+    "what": "GitHub 官方的规范驱动开发（SDD）工具包：把需求/PRD 拆成结构化 spec，再驱动 AI 编码助手按阶段实现，配套模板与命令，可接入 Copilot 等 agent。",
+    "why": "15.6 万★、12-21 仍有提交；相比 12-07 的 154,174★ 15 天涨 2,311★，「先写规格再让 agent 动手」正在成为主流工程实践。",
+    "insight": "把 spec 作为可版本化、可评审的产物放在代码库里，用它约束 agent 的范围与验收；比直接丢 prompt 更能降低返工，也便于在多人/多 agent 协作时对齐边界与完成标准。",
+    "image": "images/2026-12-22/github-spec-kit.jpg"
+  },
+  {
+    "rank": 4,
+    "repo": "langchain-ai/langchain",
+    "url": "https://github.com/langchain-ai/langchain",
+    "stars": 151043,
+    "trend": "+588 stars/15天（对比 2026-12-07）",
+    "what": "LangChain 的 agent 工程平台：覆盖 agent 编排、工具调用、多模型接入与多 agent 能力，提供 Python 与 TypeScript 生态。",
+    "why": "15.1 万★、12-21 仍有提交；相比 12-07 的 150,455★ 15 天涨 588★，老牌框架热度趋稳，定位已从 LLM 链式调用转为 agent 工程平台。",
+    "insight": "选框架先看抽象是否可替换：把模型客户端、检索、工具注册表分层封装，核心链路用自有接口；避免把业务状态绑进框架内部对象，方便后续换模型或换编排引擎。",
+    "image": "images/2026-12-22/langchain-ai-langchain.jpg"
+  },
+  {
+    "rank": 5,
+    "repo": "codewhale-hq/Codewhale",
+    "url": "https://github.com/codewhale-hq/Codewhale",
+    "stars": 41302,
+    "trend": "+92 stars/26天（对比 2026-11-26）",
+    "what": "开源 Rust coding agent，覆盖终端、Web 与桌面端：支持任意模型、多 agent 编队、MCP 与插件、OS 级沙箱和会话收据（session receipts）。",
+    "why": "4.13 万★、12-21 仍有提交；相比 11-26 的 41,210★ 26 天涨 92★，coding agent 的竞争点落到沙箱隔离、可审计会话与多 agent 编队。",
+    "insight": "做 coding agent 或数字员工时，优先补「OS 沙箱 + 会话收据（每一步命令/文件改动可复核）」：权限按最小集授予、可回放审计；多 agent 编队先定角色边界与合并仲裁，避免并发改同一工作区。",
+    "image": "images/2026-12-22/codewhale-hq-codewhale.jpg"
+  }
+]

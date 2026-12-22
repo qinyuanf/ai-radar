@@ -1,0 +1,57 @@
+[
+  {
+    "rank": 1,
+    "repo": "getcheap-dev/get-cheap-ai",
+    "url": "https://github.com/getcheap-dev/get-cheap-ai",
+    "stars": 878,
+    "trend": "2026-12-14 建仓，8 天内 878★，12-21 有提交",
+    "what": "AI API 中转站实测测评榜单：按模型（Claude Opus 5.5、GPT-6.3 Astra 等 19 个型号）汇总 29 家中转站的可用率、稳定性、探针一致率与首字延迟，并提供按 token 用量估算 API 费用的页面，实测数据来自 Folkbench。",
+    "why": "2026-12-14 建仓，8 天内 878★、44 fork、12-21 仍有提交；模型调用成本与线路质量成了日常选型问题，这类「按型号实测+比价」榜单迅速起量。",
+    "insight": "内部接第三方模型/中转时别只看标价：把可用率、延迟、探针一致率当准入指标并定期复测；中转站本身有数据与合规风险，生产链路优先官方 API，中转只做降级或非敏感任务。",
+    "image": "images/2026-12-22/getcheap-dev-get-cheap-ai.jpg"
+  },
+  {
+    "rank": 2,
+    "repo": "xuliang2024/lowb",
+    "url": "https://github.com/xuliang2024/lowb",
+    "stars": 877,
+    "trend": "2026-12-16 建仓，6 天内 877★，12-21 有提交",
+    "what": "AI 订阅与 API 比价监控站「lowb.cc」的开源仓库：聚合 1,440+ 自助小店、39,500+ 在售商品与 170+ API 中转站，覆盖 ChatGPT、Claude、Gemini、Grok、Cursor 等价格与库存，提供 90 天调价追踪、30 天心跳监控和给 agent 用的零依赖采购 CLI。",
+    "why": "2026-12-16 建仓，6 天内 877★、103 fork、12-21 仍有提交；把订阅/额度价格做成可追溯历史数据和监控，迎合了模型订阅成本上涨的焦虑。",
+    "insight": "采购额度或模型入口时把价格与可用率历史纳入预算和降级策略，不要每次临时比价；同时警惕这类聚合源的合规与账号安全风险，别让数字员工自动化下单到非官方渠道。",
+    "image": "images/2026-12-22/xuliang2024-lowb.jpg"
+  },
+  {
+    "rank": 3,
+    "repo": "kenveroworks/benson",
+    "url": "https://github.com/kenveroworks/benson",
+    "stars": 184,
+    "trend": "2026-12-16 建仓，6 天内 184★，12-21 有提交",
+    "what": "开源桌面级电脑操作 agent（macOS/Windows/Linux，Swift 与 .NET 原生）：看屏幕后点击、输入完成任务，100% 本地语音、边说边执行流式动作，BYOK 自带模型 Key、无订阅、零遥测。",
+    "why": "2026-12-16 建仓，6 天内 184★、27 fork、12-21 仍有提交；computer-use agent 开始走「本地语音 + BYOK + 流式执行」的轻量路线，直接对标闭源桌面助手。",
+    "insight": "桌面操作 agent 的工程重点在「本地低延迟语音→动作确认→可中断」：删除、支付等高风险动作要二次确认并能回放日志；BYOK 模式下隔离 API Key、不写日志，每步动作留撤销或回滚边界。",
+    "image": "images/2026-12-22/kenveroworks-benson.jpg"
+  },
+  {
+    "rank": 4,
+    "repo": "kyegomez/Open-Neon",
+    "url": "https://github.com/kyegomez/Open-Neon",
+    "stars": 132,
+    "trend": "2026-12-15 建仓，7 天内 132★，12-17 有提交",
+    "what": "单文件 PyTorch 实现的开放研究架构 Open-Neon：参考 Gemini 4 Neon 思路，组合稀疏 MoE 主干、Gemma 4 混合注意力、Attention Residuals、可选无编码器多模态与多 token 预测草稿头，提供 26B-A4B 规模配置与投机解码示例。",
+    "why": "2026-12-15 建仓，7 天内 132★、19 fork、16 次提交；前沿闭源架构发布后很快出现社区复现，是把论文思路快速变成可跑代码的样本。",
+    "insight": "参考或复现开源架构时，把 MoE 路由、混合注意力、MTP 等模块拆成可单开关的组件并用小配置做消融，比整模型硬切安全；这类研究实现未经大规模训练验证，只适合实验和教学，不要直接上生产。",
+    "image": "images/2026-12-22/kyegomez-open-neon.jpg"
+  },
+  {
+    "rank": 5,
+    "repo": "chuongmep/bim-skills",
+    "url": "https://github.com/chuongmep/bim-skills",
+    "stars": 96,
+    "trend": "2026-12-16 建仓，6 天内 96★，12-19 有提交",
+    "what": "面向 BIM/AEC 的 140+ AI agent 技能集合，按 Agent Skills 开放格式编写：能让 Claude Code、Cursor 等 agent 查询与修复 IFC、写 IDS、做 QA/QC 与碰撞检测、交付 BCF/COBie、按 ISO 19650 规划，覆盖建模到运维。",
+    "why": "2026-12-16 建仓，6 天内 96★、36 fork、12-19 仍有提交；把整个 BIM 团队的领域知识拆成可安装技能包，是「行业知识→agent 技能」的又一落地样本。",
+    "insight": "沉淀领域技能时照这个结构：每个技能只覆盖一个可验证任务（查 IFC、写 IDS、出碰撞报告），统一技能格式并配 CI，把专业规则、输入格式和输出验收写进 SKILL.md；这样技能可被任意支持 Agent Skills 的 agent 复用，也方便团队维护。",
+    "image": "images/2026-12-22/chuongmep-bim-skills.jpg"
+  }
+]
