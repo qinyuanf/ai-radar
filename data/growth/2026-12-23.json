@@ -1,0 +1,57 @@
+[
+  {
+    "rank": 1,
+    "repo": "yushu-ing/MacOverseas",
+    "url": "https://github.com/yushu-ing/MacOverseas",
+    "stars": 1367,
+    "trend": "2026-12-16 建仓，7 天内 1,367★，12-22 有提交",
+    "what": "原生 macOS 跨区 Apple 生态解锁工具（Mac解锁助手）：无需关闭 SIP 即可解锁 Siri 接 Claude、DeepSeek、GPT、Gemini，以及 Apple Intelligence、Apple News、国际地图与私密代理，支持 Apple Silicon 与 Intel。",
+    "why": "2026-12-16 建仓，7 天内 1,367★、105 fork；把系统区域限制与「Siri 接任意大模型」做成原生 App，踩中国行 Mac 用户对 Apple 智能落地的需求。",
+    "insight": "做本地语音助手可参考「语音入口 + 多模型路由 + 能力体检」的产品形态；但逆向系统开关类工具依赖系统版本且合规风险高，只适合个人自用，不要放进企业标准环境或主链路依赖。",
+    "image": "images/2026-12-23/yushu-ing-macoverseas.jpg"
+  },
+  {
+    "rank": 2,
+    "repo": "vharness/veriDSH",
+    "url": "https://github.com/vharness/veriDSH",
+    "stars": 234,
+    "trend": "2026-12-17 建仓，6 天内 234★，12-21 有提交",
+    "what": "带形式化验证微内核的 DeepSeek agent harness（论文 arXiv 2612.20556）：针对工具调用中途 Ctrl-C 后旧权限回调迟到、状态不一致等并发与权限竞态，提供可验证的权限与状态机。",
+    "why": "2026-12-17 建仓，6 天内 234★；把形式化验证引入 agent harness 的权限与中断语义，在「agent 乱改文件、权限越界」频出的当下很对症。",
+    "insight": "给 agent 工具层定义明确的权限状态机与取消语义：中断后迟到的回调必须被版本或令牌校验丢弃，写操作要有事务边界或回滚；可参考「微内核 + 可验证不变量」思路，先对高风险工具做形式化约束。",
+    "image": "images/2026-12-23/vharness-veridsh.jpg"
+  },
+  {
+    "rank": 3,
+    "repo": "yyexee/stocks-agent",
+    "url": "https://github.com/yyexee/stocks-agent",
+    "stars": 199,
+    "trend": "2026-12-15 建仓，8 天内 199★，12-18 有提交",
+    "what": "面向美股 LLM 交易 agent 的基准与排行榜：按新闻实际发布时间逐分钟回放（而非按日历日对齐），在 2020 崩盘、2022 熊市和 2026 三个冻结市场中让 Llama、GPT、Claude、Gemini 盲测，并按模型训练截止日前后分别评分。",
+    "why": "2026-12-15 建仓，8 天内 199★；它指出多数回测把收盘后新闻按当日收盘交易的前视偏差，给出更严格的时间对齐评测协议。",
+    "insight": "做 agent 评测要严查时间泄露：每条数据按可得时刻回放、动作在下一可成交价执行，并按模型训练截止日分段统计；对交易或预测类 agent，先看「去前视偏差」的分数再谈排名。",
+    "image": "images/2026-12-23/yyexee-stocks-agent.jpg"
+  },
+  {
+    "rank": 4,
+    "repo": "kendrekaran/glide",
+    "url": "https://github.com/kendrekaran/glide",
+    "stars": 186,
+    "trend": "2026-12-15 建仓，8 天内 186★，12-16 有提交",
+    "what": "开源 macOS 菜单栏 computer-use 应用：用文字或语音下达指令，AI 实时点击、输入、滚动；支持 Claude Code CLI、DeepSeek、Kimi、OpenRouter、OpenAI、Gemini、Ollama 等，本地模型可完全离线，无服务端无账号。",
+    "why": "2026-12-15 建仓，8 天内 186★、26 fork；对标 OpenAI Skydive，把「随时可打断、人可接管鼠标、支持本地模型」的桌面操作 agent 做成轻量开源形态。",
+    "insight": "桌面操作 agent 的关键是把「可打断 + 人可接管 + 动作语言可审计」做成基础能力：每个动作限时、随时暂停、屏幕读数发哪家模型做成显式路由；企业场景还要限定可操作应用与敏感窗口，并记录动作轨迹。",
+    "image": "images/2026-12-23/kendrekaran-glide.jpg"
+  },
+  {
+    "rank": 5,
+    "repo": "thom-heinrich/piratecontextprotocol",
+    "url": "https://github.com/thom-heinrich/piratecontextprotocol",
+    "stars": 172,
+    "trend": "2026-12-20 建仓，3 天内 172★，12-22 有提交",
+    "what": "PCP（Pirate Context Protocol）开放协议：让 AI agent 通过普通 HTTPS 链接操作应用，打开后先看到可用数据与动作，权限由链接本身决定（只读或读写），agent 只需能打开链接的浏览器或网页工具，无需插件、SDK 或厂商审批。",
+    "why": "2026-12-20 建仓，3 天内 172★；用 GET 链接（作者自嘲「我们知道这很邪恶」）替代 MCP 插件安装，探索零接入成本的 agent 与应用连接方式。",
+    "insight": "用「能力 URL」暴露工具时要把权限编码进不可伪造的签名令牌，区分只读与写链接并支持随时吊销；GET 触发写操作会被浏览器预取或爬虫误触，企业落地必须改成 POST + 一次性 token 并加审计日志，别直接照搬概念。",
+    "image": "images/2026-12-23/thom-heinrich-piratecontextprotocol.jpg"
+  }
+]

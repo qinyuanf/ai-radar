@@ -1,0 +1,57 @@
+[
+  {
+    "rank": 1,
+    "repo": "Shubhamsaboo/awesome-llm-apps",
+    "url": "https://github.com/Shubhamsaboo/awesome-llm-apps",
+    "stars": 148935,
+    "trend": "+1,846 stars/16天（对比 2026-12-07）",
+    "what": "汇集 100+ 开源 AI agent、Agent Skills 与 RAG 应用模板的仓库，覆盖 Gemini、OpenAI GPT、Claude 与开源模型，示例可直接 clone 运行。",
+    "why": "14.89 万★、12-22 仍有提交；相比 12-07 的 147,089★ 16 天涨 1,846★，是查看 agent/RAG 应用范式最集中的模板库之一。",
+    "insight": "做新 agent 功能先在这类模板库按场景找现成骨架（检索、工具调用、多 agent、语音），把可复用部分抽成内部脚手架；模板只作参考，生产前要补鉴权、评估与可观测性。",
+    "image": "images/2026-12-23/shubhamsaboo-awesome-llm-apps.jpg"
+  },
+  {
+    "rank": 2,
+    "repo": "TauricResearch/TradingAgents",
+    "url": "https://github.com/TauricResearch/TradingAgents",
+    "stars": 127090,
+    "trend": "+1,359 stars/15天（对比 2026-12-08）",
+    "what": "面向金融研究的多 agent 交易框架（论文 arXiv 2412.20138）：把分析师、研究员、交易员与风控角色拆成协作 agent，用 LLM 做多空辩论与决策。",
+    "why": "12.7 万★、24,231 fork、12-22 仍有提交；相比 12-08 的 125,731★ 15 天涨 1,359★，多 agent 角色分工在垂直领域持续升温。",
+    "insight": "多 agent 落地先借鉴它的「角色化 + 辩论/评审」结构，但交易类输出必须接确定性风控与回测：把 LLM 结论当可审计提案，价格、仓位与止损规则用代码硬约束，避免幻觉直接触发交易。",
+    "image": "images/2026-12-23/tauricresearch-tradingagents.jpg"
+  },
+  {
+    "rank": 3,
+    "repo": "browser-use/browser-use",
+    "url": "https://github.com/browser-use/browser-use",
+    "stars": 124139,
+    "trend": "+1,152 stars/15天（对比 2026-12-08）",
+    "what": "给 AI agent 用的隐身浏览器基础设施：提供 Python 库、云端浏览器与 MCP 支持，宣称在 Stealth Bench V2 反机器人墙通过率 90.5%、7 个方案中排第一。",
+    "why": "12.4 万★、13,937 fork、12-21 仍有提交；相比 12-08 的 122,987★ 15 天涨 1,152★，浏览器操作仍是 agent 落地最刚需也最易被反爬拦的一环。",
+    "insight": "做浏览器自动化把「会话、指纹、代理、重试」收进独立基础设施层，业务 agent 只声明目标与断言；反爬策略会漂移，跑批任务必须带成功率监控与失败兜底（人工接管或降级 API），别把稳定性押在单一绕过方案上。",
+    "image": "images/2026-12-23/browser-use-browser-use.jpg"
+  },
+  {
+    "rank": 4,
+    "repo": "headroomlabs-ai/headroom",
+    "url": "https://github.com/headroomlabs-ai/headroom",
+    "stars": 82477,
+    "trend": "+1,080 stars/20天（对比 2026-12-03）",
+    "what": "在工具输出、日志、文件和 RAG 切片送入 LLM 前做上下文压缩：官方称 coding agent 省 20% token、JSON 省 60–95% token 且答案一致，提供库、代理和 MCP server 三种形态。",
+    "why": "8.25 万★、6,554 fork、12-22 仍有提交；相比 12-03 的 81,397★ 20 天涨 1,080★，上下文压缩正在成为 agent harness 的独立一层。",
+    "insight": "长日志和大 JSON 不要整段塞进上下文：先做结构化裁剪加压缩再给模型，并保留关键错误行逐字不丢（可加回归断言）；压缩层放在工具网关统一做，比每个 agent 各自拼 prompt 更可控。",
+    "image": "images/2026-12-23/headroomlabs-ai-headroom.jpg"
+  },
+  {
+    "rank": 5,
+    "repo": "alibaba/open-code-review",
+    "url": "https://github.com/alibaba/open-code-review",
+    "stars": 60014,
+    "trend": "+3,641 stars/27天（对比 2026-11-26）",
+    "what": "阿里巴巴开源的混合架构代码评审工具：确定性流水线加 LLM Agent 结合，输出行级评论，内置 NPE、线程安全、XSS、SQL 注入等多语言规则集，兼容 OpenAI 与 Anthropic 协议。",
+    "why": "6.0 万★、4,654 fork、12-22 仍有提交；相比 11-26 的 56,373★ 27 天涨 3,641★，且是阿里内部大规模使用后开源的方案。",
+    "insight": "代码评审别全交给 LLM：静态规则与确定性检查先筛（NPE、注入、并发），LLM 只做语义补充和解释，并要求行级证据；可参考其「规则 + agent」分层接入自己的 CR 流水线，把误报与漏报分开统计。",
+    "image": "images/2026-12-23/alibaba-open-code-review.jpg"
+  }
+]

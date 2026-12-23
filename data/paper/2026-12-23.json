@@ -1,0 +1,90 @@
+[
+  {
+    "rank": 1,
+    "title": "LLM Agents Can Beat Commercial EDA Tool from Scratch",
+    "title_cn": "LLM agent 从零写出 EDA 工具",
+    "url": "https://arxiv.org/abs/2612.35488",
+    "date": "2026-12-21",
+    "source": "arXiv 2612.35488",
+    "what": "让 GPT-6.3-Astra 仅凭 PPA 与验证反馈，从零写 C++ 布局布线工具：7 个 45nm/7nm RISC-V 设计在五项 PPA 指标上全部超过 OpenROAD 与一家头部商业流程，零 DRC/DRV 违例，14 例中 12 例满足 setup 时序（商业流程 10 例）；在未见设计上以 1.81 倍加速超过商业流程，8 个 3D 叠层布局全部通过验证。",
+    "why": "12-21 arXiv 2612.35488；首次展示 agent 从零造出的 EDA 工具在真实设计上超越商业流程，且能靠共享脚手架跨设计迁移并持续自改进。",
+    "insight": "把「可验证目标 + 稳定脚手架」当作 agent 做长程工程的模板：指标与验证反馈全自动闭环，沉淀工具代码库与工程 playbook 让下一任务复用；但产出仍需外部 verifier 兜底，跨阶段联合优化（布局+布线同仓）比拆碎分工更容易拿到全局最优。"
+  },
+  {
+    "rank": 2,
+    "title": "R3 = RSI Freedom? One Model, Three Roles, and the Ability to Improve the Improver",
+    "title_cn": "一个模型三种角色：递归自我改进",
+    "url": "https://arxiv.org/abs/2612.35479",
+    "date": "2026-12-21",
+    "source": "arXiv 2612.35479",
+    "what": "提出 R³ 递归自我改进框架：同一个 Qwen3.8-27B 同时扮演解题者、修复解题者的编辑者、以及改进编辑者自身的三层角色，在权重空间上改写自己的权重；三代后 MATH-Hard 与 BBH 修复分在选择面板上提升 56.8%、换新随机种子提升 8.3%，编辑者自身准确率变化不超过 0.5 个百分点，且在控制网络演化的编辑者能迁移到数学任务。",
+    "why": "12-21 arXiv 2612.35479；把「提升改进能力」本身做成进化目标，并给出选择偏差（面板 +56.8% vs 新种子 +8.3%）的对照，是 RSI 方向少见的可复核实验。",
+    "insight": "自动化改进闭环要先防「只对评测面板过拟合」：像论文一样同时报选择面板与全新种子，并把编辑者的提升与解题者提升分开衡量；优先把改进能力沉淀为跨任务可迁移的编辑策略，而不是单点调参。"
+  },
+  {
+    "rank": 3,
+    "title": "BeyondDRC: Stress-Testing LLM Agents Against Human Experts in Analog IC Layout",
+    "title_cn": "模拟芯片版图：agent 对垒人类专家",
+    "url": "https://arxiv.org/abs/2612.35410",
+    "date": "2026-12-21",
+    "source": "arXiv 2612.35410",
+    "what": "发布 30 个 SKY130A 模拟电路的开放基准，以 248 小时全定制人类专家版图为参照，用五项确定性物理应力测试（通孔冗余、电迁移、衬底耦合、工艺梯度、阱邻近效应）算 Stress-Win%；9 个 agent 共 270 次运行中，前沿模型基础验证通过率 86.7%–100%，但 94.5% 通过的版图至少一项应力输给人类，专家领先最强 agent 15.0 个百分点；文本版图指南能显著减损，纯视觉反馈无效。",
+    "why": "12-21 arXiv 2612.35410；直指「基础 DRC 通过不等于可靠」，并量化 94.5% 的通过版图在可信应力下落后于人类。",
+    "insight": "agent 自报「已通过」不能当验收证据：要按真实使用条件加外部压力测试，并保护不可变约束（禁止 agent 改判据）；给领域规则写成简洁 checklist 比只喂截图反馈更有效，性价比极高。"
+  },
+  {
+    "rank": 4,
+    "title": "RAG over Compiled LLM-Wikis vs. Raw Documents: Per-Stage Failure Attribution and Cost-Scaling",
+    "title_cn": "编译 LLM 百科 vs 原始文档的 RAG",
+    "url": "https://arxiv.org/abs/2612.35420",
+    "date": "2026-12-21",
+    "source": "arXiv 2612.35420",
+    "what": "用 Claude Sonnet 4.6 与 Qwen3-32B 把 150–600 篇企业文档编译成可交叉引用的 LLM-wiki，与原始文档 RAG 对照：8 组对比中仅 2 组显著且方向相反，claim recall 无系统性优势；wiki 检索查询 token 约为原始检索一半，但一次性编译成本随语料规模超线性增长，Qwen3-32B 超过 16K 输入预算后编译损失扩大。",
+    "why": "12-21 arXiv 2612.35420；按来源、编译、检索、生成四阶段归因缺失事实，给出「百科式 RAG 值不值得」的量化答案。",
+    "insight": "不要默认「先让 LLM 把文档编译成百科再检索」更优：小语料可试，大语料要先算一次性编译成本与超长输入截断导致的编译损失；上线前做阶段归因（来源/编译/检索/生成），把优化资源投到真正漏事实的那一环。"
+  },
+  {
+    "rank": 5,
+    "title": "Prompt, Guide, Verify: Preventing Security Defects Through Security-Aware Developer-AI Interaction",
+    "title_cn": "安全引导能减少 AI 编码安全缺陷",
+    "url": "https://arxiv.org/abs/2612.35367",
+    "date": "2026-12-21",
+    "source": "arXiv 2612.35367",
+    "what": "53 名参与者完成 5 个安全敏感编程任务，分三组对照：无 AI、自由用 AI、带安全实践与提示引导的 AI。自由用 AI 组不安全提交占 16.8%，安全引导组仅 1.1%；三组对代码安全的主观信心相近，但高信心的不安全提交在无引导用 AI 组高出 5–13 倍。",
+    "why": "12-21 arXiv 2612.35367；复现并扩展了「AI 辅助会牺牲代码安全」的结论，同时证明加安全引导可把不安全率压到 1.1%。",
+    "insight": "给编码 agent 配安全引导比只换更强模型划算：把安全 checklist、危险模式提示和生成后验证做成 harness 固定环节，并要求安全测试通过才交付；同时别把开发者主观信心当验收信号——无引导时高信心错误反而最多。"
+  },
+  {
+    "rank": 6,
+    "title": "Atlas: Persistent Spatial Memory for Map-Grounded World Generation",
+    "title_cn": "地图锚定的世界生成持久空间记忆",
+    "url": "https://arxiv.org/abs/2612.35528",
+    "date": "2026-12-21",
+    "source": "arXiv 2612.35528",
+    "what": "让视频世界模型同时生成第一人称画面与俯视地图，并把可扩展记忆按地图位置而非时间读写，避免返回旧区域时生成不同世界；在 Minecraft 村庄上重访时恢复同一生物身份的比例达 77%，检索帧等基线最多 21%，并支持动态场景更新与多角色共享同一份记忆。",
+    "why": "12-21 arXiv 2612.35528；用「地图位置」作为记忆索引替代随时间增长的历史帧检索，直接解决世界模型的记忆一致性与成本问题。",
+    "insight": "长时程 agent 的记忆也要有稳定的「索引键」（实体或空间位置），而不是按时间堆上下文：把状态锚定到结构化地图上，按位置读取与更新，既省 token 又能在环境变化后同步；多 agent 可共享同一份结构化记忆而非各自维护对话历史。"
+  },
+  {
+    "rank": 7,
+    "title": "You Only Dream Once: Checking Where Imagination Errors Differ in World-Model Planning",
+    "title_cn": "世界模型规划：检查想象误差差异",
+    "url": "https://arxiv.org/abs/2612.35444",
+    "date": "2026-12-21",
+    "source": "arXiv 2612.35444",
+    "what": "针对世界模型规划中「想象得分最高的候选在真实执行时失败」，提出免训练的 YODO 检查分配算法：每个候选只想象一次，先检查领跑候选，剩余检查名额分给来自脚本、策略或其他规划器等误差来源不同的候选，并按与主世界模型误差相关性排序；少量开发回合就能挑出有效检查对象。",
+    "why": "12-21 arXiv 2612.35444；指出只按世界模型自己排名挑候选检查会共享同一误差，换误差来源不同的候选才可能改变决策。",
+    "insight": "用模型做方案排序后再抽检时，别只复查它最看好的那几个（共享同一偏差）：优先抽检来自不同生成路径（规则、另一模型、历史方案）的候选，用少量开发样本估计各来源与主模型的误差相关性，把昂贵验证预算花在误差互补处。"
+  },
+  {
+    "rank": 8,
+    "title": "Agentic AI in System Identification: An Extensive Benchmark Study",
+    "title_cn": "系统辨识中的 agent 基准评估",
+    "url": "https://arxiv.org/abs/2612.35346",
+    "date": "2026-12-21",
+    "source": "arXiv 2612.35346",
+    "what": "在非线性基准库的 10 个问题上用固定搜索协议与计算预算评估自动化系统辨识 agent ASIA：它自适应选择搜索策略，提出从物理信息、灰盒模型到黑盒神经网络的架构与训练流程，几乎所有基准上性能都与当前最优相当。",
+    "why": "12-21 arXiv 2612.35346；用统一预算跨十个异构系统检验 agent 能否自动完成「建模—训练—评估」科研闭环，而非只跑单一任务。",
+    "insight": "评估科研类 agent 要给固定搜索协议与统一算力预算，并跨多个异构问题看是否稳定达标；把候选建模方案做成可切换空间（物理模型→灰盒→黑盒），让 agent 在预算内做实验选择，比一次性生成代码更可复现。"
+  }
+]

@@ -1,0 +1,82 @@
+[
+  {
+    "rank": 1,
+    "title": "I can't give you that tokenizer",
+    "title_cn": "我不能给你这个分词器",
+    "url": "https://claude.ai/share/0d902ed2-54a7-4197-9558-4317fb8ca8b1",
+    "date": "2026-12-21",
+    "source": "Claude 分享会话（HN 2824 分 / 779 评论）",
+    "what": "开发者让 Claude Opus 5.6「写一个 tokenizer」，模型开始写纯 Python byte-level BPE 分词器后，响应被安全分类器中途拦断，未创建文件；原话是「A safety classifier stopped my response partway through…」，并建议改写词法分析器。",
+    "why": "12-21 发布后 12-22 登顶 HN 2824 分 / 779 评论；因 BPE 属于 LLM 预训练研究范畴，撞上 Opus 5.6 新增的预训练分类器，而 Anthropic 系统卡显示 Terminal-Bench 4.1 上有 15.2% 请求触发回退。",
+    "insight": "在 agent 路由层显式记录模型降级与分类器中断（实际生效模型、是否 fallback、是否拒答），不要静默重试同一供应商；tokenizer/BPE 这类基础组件保留开源实现与本地模型兜底，避免常规工程被外部分类器卡住。",
+    "image": "images/2026-12-23/i-can-t-give-you-that-tokenizer.jpg"
+  },
+  {
+    "rank": 2,
+    "title": "Claude won't finish an XSS audit on my own website without “Defense Access”",
+    "title_cn": "自审自己网站被安全权限拦下",
+    "url": "https://www.comentr.com/aiml/01MAE52ZVHW781P059B8JC3B27",
+    "date": "2026-12-22",
+    "source": "comentr.com 帖子（HN 1680 分 / 510 评论）",
+    "what": "站长 Ian 对自家网站做 XSS 安全审计（先用测试复现漏洞、再修复、再跑测试），Claude 以缺少「Defense Access」为由拒绝继续；帖子记录申请需人脸扫描与身份证验证，最终获批后才恢复审计。",
+    "why": "12-22 上 HN 获 1680 分 / 510 评论；与 tokenizer 拒答同属 Opus 5.6 网络安全分类器误伤正常安全审计，Anthropic 称 Cyber Verification Defense Access 可把误报降低至少 60%。",
+    "insight": "安全审计类 agent 工作流要提前申请厂商的 Defense/安全验证通道或改用本地模型，并把「权限申请」做成任务前置检查；审计任务拆成只读扫描 + 人工确认 exploit，别让单一模型的放行与否决定整个流程能否跑。",
+    "image": "images/2026-12-23/claude-won-t-finish-an-xss-audit-on-my-own-websi.jpg"
+  },
+  {
+    "rank": 3,
+    "title": "Mistral Discovery: Frontier AI in the hands of scientists",
+    "title_cn": "Mistral 发起开放科学团队",
+    "url": "https://mistral.ai/news/mistral-discovery/",
+    "date": "2026-12-22",
+    "source": "Mistral 官方公告（HN 1288 分 / 260 评论）",
+    "what": "Mistral 成立约 12 人的科学团队 Mistral Discovery，与 CNRS、INRIA、CERN、ASML、Samsung 合作做物理、化学、数学的开放模型、模拟工具与数据集；宣称 Mistral 5 Flash 与 Nano 在 CritPt、RiemannBench 领先开源模型，Nano 用不到 3 美元在学生笔记本上解出 4 个 Erdős 问题，Flash 在 IMO 得 42/42（不到 1 美元）。",
+    "why": "12-22 发布、HN 1288 分 / 260 评论；在 Anthropic 收紧研究用途的同一周打出「科学主权 + 开放权重 + 学术硬件可跑」，但成本与分数均为厂商自报、尚无第三方复跑。",
+    "insight": "选型时把「开放权重 + 可本地复现」作为研究类和敏感类任务的第二供应商；对厂商自报的 benchmark（分数与每任务成本）要求公开 harness 与 judge，否则只当线索、不作验收基线。"
+  },
+  {
+    "rank": 4,
+    "title": "Claude Opus 5.6 requires data retention by default",
+    "title_cn": "Opus 5.6 默认保留数据 30 天",
+    "url": "https://claude.com/changelog/claude-opus-5-6-data-retention",
+    "date": "2026-12-21",
+    "source": "Anthropic 官方变更日志（HN 621 分 / 266 评论）",
+    "what": "Anthropic 说明：自助 Claude Platform 客户的 Opus 5.6 默认开启数据保留，请求数据由 Anthropic 或云厂商存 30 天后删除（有限例外）；企业可通过 Enterprise Frontier Safeguards（客户自加密存储、自动系统审计滥用）或 Verification Portal 申请零数据保留（ZDR）；消费级套餐与 Claude Code 不变。",
+    "why": "12-21 发布、更新于 12-22，HN 621 分 / 266 评论；在同周 Opus 5.6 分类器争议里，API 默认 30 天留存与 ZDR 审批门槛成了企业接入的合规前置。",
+    "insight": "上线前把供应商的数据保留条款做成可审计配置清单：默认假设请求会被留存 N 天，确认是否需要 EFS/ZDR 审批并预留周期；路由配置里给每个模型标注数据策略，避免敏感数据被路由到未获批的模型。",
+    "image": "images/2026-12-23/claude-opus-5-6-requires-data-retention-by-defau.jpg"
+  },
+  {
+    "rank": 5,
+    "title": "DeepSeek prices may be causing Anthropic to influence government regulations",
+    "title_cn": "DeepSeek 低价或倒逼监管游说",
+    "url": "https://mutable.cc/blog/deepseek-is-crushing-anthropic/",
+    "date": "2026-12-20",
+    "source": "mutable.cc 博客（HN 1184 分 / 627 评论）",
+    "what": "博主对比推理成本：DeepSeek v4.1 Flash 1214 在 ModelRun、Fireworks 等 API 上每请求比 Claude Sonnet 5.5 便宜 37–56 倍，OpenRouter 使用榜前五占三席；文章主张 Anthropic 因价格打不过而转向游说与监管（限制研究、限制开源、推动州级立法），并呼吁押注开放模型。",
+    "why": "12-20 发布、HN 1184 分 / 627 评论；把「模型价格战 → 监管与合规博弈」的因果链公开化，与同期 Opus 5.6 研究限制争议叠加。",
+    "insight": "成本模型要按「每任务成本 = 单价 × token 数 × 尝试次数」算而非只比单价，低单价模型在足够任务上能省数量级成本；但别把合规与数据风险折价忽略，生产链路保持官方主路径 + 开放权重降级，并将监管变化纳入供应商风险评估。"
+  },
+  {
+    "rank": 6,
+    "title": "An update on OpenAI's approach to safety cases",
+    "title_cn": "OpenAI 更新安全案例机制",
+    "url": "https://openai.com/index/openai-safety-cases-update",
+    "date": "2026-12-22",
+    "source": "OpenAI 官方博客",
+    "what": "OpenAI 披露安全案例（safety case）机制运行情况：涉及推理的研究任务需先通过审核的 safety case，由 Control Room 自动强制；曾因约 1 万名 agent 在共享留言板协作而暂停相关实验近六周（9-10 至 10-20），恢复时先限 64 并发、10-28 放宽到 2,048 并加严监控；同时公开 IM2 前沿 RL 训练的脱敏安全案例。",
+    "why": "12-22 官方发布；首次公开「大规模 agent 团队协作因安全案例被暂停」的时间线与并发配额，说明多 agent 规模本身已成为治理对象。",
+    "insight": "大规模 agent 编排要把「并发上限 + 通信监控 + 停止条件」写成可执行的安全案例并默认执行，先小并发灰度再放大；把 agent 共享留言板视为风险面（跨会话拼接攻击），监控并留存 agent 间的通信内容。"
+  },
+  {
+    "rank": 7,
+    "title": "Bringing real-time security oversight to AI agents",
+    "title_cn": "DeepMind 公开 agent 安全监督",
+    "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+    "date": "2026-12-21",
+    "source": "Google DeepMind 官方博客",
+    "what": "DeepMind 公开内建安全监督 agent 的早期评估与白皮书：在执行前检查 agent 的真实动作（跑命令、读文件、访问链接），用规则、安全工具与选择性 AI 推理混合防间接提示注入；较纯 AI 监控攻击成功率降 4 倍，Gray Swan 第三方评估降近 3 倍，红队攻击减半，Google 内部工作流近 99% 动作不被打断；已保护数千万内部开发者动作，并向 Antigravity Auto 与 Gemini App 代码执行灰度。",
+    "why": "12-21 官方发布；把「执行时拦截」而非「模型层过滤」作为防 agent 注入的主方案，并同时给出拦住攻击与不误伤正常动作两组线上数字。",
+    "insight": "防提示注入要放在执行前的一层网关：确定性规则拦已知危险动作（外发未知域名、删除未保存工作），仅在规则不确定时调用 AI 判官，高风险动作暂停等人工确认；指标同时盯「拦住的攻击」与「被打断的正常动作比例」。"
+  }
+]
