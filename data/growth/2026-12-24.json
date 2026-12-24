@@ -1,0 +1,57 @@
+[
+  {
+    "rank": 1,
+    "repo": "erfanzar/inferrax",
+    "url": "https://github.com/erfanzar/inferrax",
+    "stars": 369,
+    "trend": "2026-12-22 建仓，2 天内 369★，12-23 有提交",
+    "what": "从零用 Rust + Metal 4.1 写的 Apple Silicon 本地推理引擎与 OpenAI/Anthropic 兼容服务端：直接 mmap 读取 MLX SafeTensors，用选择性 MoE 常驻把 95B-A7B 模型放进约 23 GiB 统一内存，并支持投机解码。",
+    "why": "2026-12-22 建仓，2 天内 369★、14 fork，同日登上 HN Show HN（299 分 / 89 评论）；用「每 token 只激活 10/512 专家」避免整模型常驻，让 32–36 GiB Mac 也能跑 95B MoE。",
+    "insight": "端侧大模型落地先算「每 token 激活参数 × 缓存」而不是把全量权重塞进内存：按专家/层做有界驻留加只读 mmap 能显著降内存；把接口做成 OpenAI/Anthropic 兼容，已有 agent 工具改个 base URL 就能切换本地模型，便于灰度与成本对比。",
+    "image": "images/2026-12-24/erfanzar-inferrax.jpg"
+  },
+  {
+    "rank": 2,
+    "repo": "OskarGroth/ZeroKit",
+    "url": "https://github.com/OskarGroth/ZeroKit",
+    "stars": 237,
+    "trend": "2026-12-18 建仓，6 天内 237★，12-23 有提交",
+    "what": "探索「agent 时代直接写 Metal UI」的开源示例：在 1 个 NSView/UIView 里直接把整个界面渲染到 Metal，无保留视图树、按需投影无障碍信息、空闲 0Hz，附可运行的 macOS/iOS 应用。",
+    "why": "2026-12-18 建仓，6 天内 237★；作者用编码 agent 在几天内从零做出直连 GPU 的 UI 框架，验证「人力成本近零时，agent 能否直接绕过 SwiftUI/Electron 等抽象层」。",
+    "insight": "评估 agent 产出时把「生成成本趋近于零」当作变量，重算自研渲染/协议/工具链的投入产出；自研只放在热点路径（渲染、数据访问），外围仍用成熟生态，并要求 agent 产出可运行演示 App 与 60 FPS 证据作为验收物。",
+    "image": "images/2026-12-24/oskargroth-zerokit.jpg"
+  },
+  {
+    "rank": 3,
+    "repo": "RNA4219/NemoSand",
+    "url": "https://github.com/RNA4219/NemoSand",
+    "stars": 228,
+    "trend": "2026-12-20 建仓，4 天内 228★，12-24 有提交",
+    "what": "把供体模型的 196.6B 参数条件记忆（Engram）查找表零拷贝嫁接到异构冻结 LLM（DeepSeek-V4.1 的 Engram → NemoChonk-Nano-95B）：不改动 GGUF 字节、只增加 153 MiB 显存，并用 UTF-8 后缀桥接两套分词器。",
+    "why": "2026-12-20 建仓，4 天内 228★、7 fork；把「条件记忆/Engram 表作为可插拔模块」做成跨分词器、跨架构实验，指向用 O(1) 查找记忆提升事实容量而不是一味加专家。",
+    "insight": "给模型加知识别只想着 SFT 或换更大底座：把事实型知识下沉到常驻查找表（n-gram/实体记忆）与主干解耦，按需挂载、可独立更新；跨分词器时先做字节级哈希对齐并验证一致性（论文报 572/572 对齐），接入层保留回退到原上下文的路径。",
+    "image": "images/2026-12-24/rna4219-nemosand.jpg"
+  },
+  {
+    "rank": 4,
+    "repo": "flufy3d/MemKernel",
+    "url": "https://github.com/flufy3d/MemKernel",
+    "stars": 213,
+    "trend": "2026-12-17 建仓，7 天内 213★，12-23 有提交",
+    "what": "用 C++ 写的固定大小 agent 记忆模块：不依赖数据库或 PyTorch，在 100 道长记忆题上称可把 DeepSeek 的输入 token 减少 98.6% 且分数持平；提供插件形态与本地演示。",
+    "why": "2026-12-17 建仓，7 天内 213★、28 fork，已迭代到 v1.0 并配中英视频；它把「长期记忆」从向量库/RAG 改成分页式定长内存，直击长对话 token 成本。",
+    "insight": "agent 长时记忆先定「容量上限 + 淘汰/分页策略」而不是无限堆历史：可用固定大小槽位存结构化事实，按问题检索后再回填上下文；98.6% 为自报结果，接入前要用自己的长期问答集复测命中率与延迟，别直接替换现有 RAG。",
+    "image": "images/2026-12-24/flufy3d-memkernel.jpg"
+  },
+  {
+    "rank": 5,
+    "repo": "quanliew28/baremetal.llm",
+    "url": "https://github.com/quanliew28/baremetal.llm",
+    "stars": 198,
+    "trend": "2026-12-22 建仓，2 天内 198★，12-22 有提交",
+    "what": "删掉操作系统的裸机 LLM 实验：用 no_std Rust 内核把 POCO F3 直接启动进 Qwen3.5 推理，不依赖 Linux/Android；同一套代码也能跑在 QEMU、Android App 和电脑上。",
+    "why": "2026-12-22 建仓，2 天内 198★、20 fork；把推理栈压到内核层，探索端侧助手的最小运行时边界，同时保持可用 QEMU 复现。",
+    "insight": "端侧推理的极致优化路径是「砍掉无关抽象层」：把模型加载、调度与内存管理直接放在最小运行时上，能避开 OS/框架开销；alpha 阶段别进生产，先看它如何处理模型热更新、外设与功耗，可借思路做隔离沙箱或专项 benchmark 的对照组。",
+    "image": "images/2026-12-24/quanliew28-baremetal-llm.jpg"
+  }
+]

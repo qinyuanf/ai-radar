@@ -1,0 +1,57 @@
+[
+  {
+    "rank": 1,
+    "repo": "Snailclimb/JavaGuide",
+    "url": "https://github.com/Snailclimb/JavaGuide",
+    "stars": 159970,
+    "trend": "首日快照：总 159970★，12-23 有提交",
+    "what": "从 Java 面试指南扩展成后端 + AI 全栈学习仓库：覆盖 Java、Go、Python、数据库、分布式、高并发、系统设计与 AI 应用开发，并新增 LLM、Agent、RAG、MCP、Claude Code、Codex 等面试与实战内容。",
+    "why": "15.99 万★、4.6 万 fork、12-23 仍有提交，是中文后端面试资料里体量最大的仓库之一；新增 AI 应用开发专栏跟上了后端岗位向 AI 全栈迁移的需求。",
+    "insight": "团队沉淀知识库或面试题库时别按工具堆清单：按「基础 → 分布式 → AI 应用/Agent 工程」分层，并把 RAG/MCP/Claude Code 等新主题挂到原有目录下；外部资料只作索引，内部规范要自己维护版本与示例。",
+    "image": "images/2026-12-24/snailclimb-javaguide.jpg"
+  },
+  {
+    "rank": 2,
+    "repo": "hugohe3/ppt-master",
+    "url": "https://github.com/hugohe3/ppt-master",
+    "stars": 86532,
+    "trend": "+3,482 stars/16天（对比 2026-12-08）",
+    "what": "把文档或主题转成原生 PowerPoint 的开源工具：生成带原生形状、转场与动画的 .pptx，支持数据驱动图表/表格、演讲备注生成音频旁白，以及套用企业自有模板。",
+    "why": "8.65 万★、6,657 fork、12-23 仍有提交；相比 12-08 的 83,050★ 16 天涨 3,482★，v8.0 改成「一次生成」并重写本地 Python 幻灯片引擎，声称 token 更少、质量更稳定。",
+    "insight": "让 agent 产出 Office 文件要走「结构化中间表示 + 本地渲染引擎」，不要把整页改成图片或 HTML 截图；模板可替换、生成后可二次编辑是硬指标，评测时同时看内容正确性、版式稳定性和 token 成本。",
+    "image": "images/2026-12-24/hugohe3-ppt-master.jpg"
+  },
+  {
+    "rank": 3,
+    "repo": "HKUDS/Vibe-Trading",
+    "url": "https://github.com/HKUDS/Vibe-Trading",
+    "stars": 43157,
+    "trend": "首日快照：总 43157★，12-23 有提交",
+    "what": "港大团队开源的「个人交易 agent」工具集：把行情研究、策略回测、模拟账户与 API/MCP 能力打包，支持在对话里对比不同策略在共同日期的收益与差距。",
+    "why": "4.3 万★、6,797 fork、12-23 仍有提交；12-24 还在更新策略对比与期权实验室，把多 agent + 回测 + MCP 串成交易研究闭环，是金融类 agent 里少见的完整形态。",
+    "insight": "做垂直领域 agent 先把「数据—策略—回测—模拟盘」做成可复现流水线：每个结论要能落到共同交易日与基准对比；交易类 agent 必须隔离实盘权限，默认在模拟账户验证，并用确定性回测给 LLM 提议兜底。",
+    "image": "images/2026-12-24/hkuds-vibe-trading.jpg"
+  },
+  {
+    "rank": 4,
+    "repo": "CopilotKit/CopilotKit",
+    "url": "https://github.com/CopilotKit/CopilotKit",
+    "stars": 39392,
+    "trend": "+326 stars/23天（对比 2026-12-01）",
+    "what": "把 agent 接入真实产品前端的开源栈：支持 React、Angular、Vue、React Native、Slack、Teams，提供聊天面板、Generative UI、共享状态与人机协同；也是 AG-UI 协议的发起方。",
+    "why": "3.94 万★、4,927 fork、12-23 仍有提交；相比 12-01 的 39,066★ 23 天涨 326★，AG-UI 已被 Google、Microsoft、AWS、LangChain 等采用，前端侧 agent 集成标准逐渐成形。",
+    "insight": "给现有产品加 agent 交互优先走「协议 + 组件库」而不是自研整套聊天壳：把前后端事件约定成可流式解析的协议（如 AG-UI），UI 只渲染结构化事件并保留人工接管入口；生成式 UI 要做白名单组件映射，别让模型直接输出任意 JSX。",
+    "image": "images/2026-12-24/copilotkit-copilotkit.jpg"
+  },
+  {
+    "rank": 5,
+    "repo": "agentscope-ai/QwenPaw",
+    "url": "https://github.com/agentscope-ai/QwenPaw",
+    "stars": 38698,
+    "trend": "+382 stars/24天（对比 2026-11-30）",
+    "what": "面向个人部署的 AI 助手/agent harness：支持本地或云端安装，接入多种聊天入口，用可扩展技能与工具（MCP）运行；Apache-2.0 开源，Python 3.11+。",
+    "why": "3.87 万★、3,382 fork、12-23 仍有提交；相比 11-30 的 38,316★ 24 天涨 382★，README 把 agent-harness、loop-engineering、skills 作为主题，代表「可自部署个人 agent 平台」持续升温。",
+    "insight": "自部署 agent 平台可拆成「聊天适配层 + harness 循环 + 技能/工具注册表」三块解耦：入口协议与模型调用分开，技能做成可版本化插件并带权限声明；内部复用先抽这套骨架，再按业务接自有工具，别从零写循环与状态机。",
+    "image": "images/2026-12-24/agentscope-ai-qwenpaw.jpg"
+  }
+]

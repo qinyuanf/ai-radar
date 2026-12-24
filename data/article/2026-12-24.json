@@ -1,0 +1,82 @@
+[
+  {
+    "rank": 1,
+    "title": "Meet Kimi K3.2 Flash, Our First Flash Model for Everyday Work",
+    "title_cn": "Kimi 推出首款日常 Flash 模型",
+    "url": "https://www.kimi.ai/blog/kimi-k3-2-flash",
+    "date": "2026-12-22",
+    "source": "Kimi 官方技术博客（HN 928 分 / 183 评论）",
+    "what": "月之暗面发布首款主打速度与成本的 Flash 模型 Kimi K3.2 Flash：1M 上下文、原生图像与视频输入，覆盖编程、推理和 agentic 任务；API 定价输入 0.30 美元/百万 token、输出 1.20 美元/百万 token，缓存输入 0.006 美元/百万 token（较未缓存便宜 98%）。",
+    "why": "12-22 发布后登 HN 928 分 / 183 评论；官方建议用 K3.1 Pro 做编排、K3.2 Flash 做并行子 agent（代码库探索、测试、验证），并称已适配华为昇腾 950DT 等芯片。",
+    "insight": "多 agent 成本可以按「贵模型规划 + 便宜快模型并行执行」拆：把探索/测试/提取类子任务路由到低价高缓存命中模型，长上下文与低延迟的浏览器/批处理任务优先试 Flash 档；上线前用自己任务集复测过度解释、Max 档过度思考和越界访问问题。",
+    "image": "images/2026-12-24/meet-kimi-k3-2-flash-our-first-flash-model-for-e.jpg"
+  },
+  {
+    "rank": 2,
+    "title": "Anthropic announces Claude 5.6 kills guaranteed JSON outputs and bills you when it fails",
+    "title_cn": "Claude 5.6 不再保证结构化输出",
+    "url": "https://www.notebookcheck.net/Anthropic-announces-Claude-5-6-kills-guaranteed-JSON-outputs-and-bills-you-when-it-fails.1485918.0.html",
+    "date": "2026-12-22",
+    "source": "Notebookcheck（HN 567 分 / 185 评论）",
+    "what": "Anthropic 更新 Structured Outputs 文档：Claude 5.5 之后版本不再保证输出严格匹配 JSON schema，失败时 API 可能仍标成功并在响应里带 schema_enforcement_failed 标记，且照常计费；官方 SDK 不自动重试，建议把 max_tokens 预算翻倍，失败响应在 Batch 中也可能被标 succeeded。",
+    "why": "12-22 报道、12-23 更新，HN 567 分 / 185 评论；同期 5.6 还把严格工具上限从 20 提到 256，但对 schema 请求未显式路由则不会落到新模型。",
+    "insight": "所有依赖 JSON schema 的 agent 流程都要加防御：解析前校验字段/枚举，遇到 schema_enforcement_failed 或半截 JSON 必须重试或降级并记录计费，别信 SDK 默认成功态；给结构化输出预留约 2 倍 max_tokens，并显式固定模型版本，避免别名静默升级破坏契约。",
+    "image": "images/2026-12-24/anthropic-announces-claude-5-6-kills-guaranteed-.jpg"
+  },
+  {
+    "rank": 3,
+    "title": "Introducing Verified ZDR",
+    "title_cn": "OpenRouter 推出已验证零数据保留",
+    "url": "https://openrouter.ai/blog/announcements/verified-zdr/",
+    "date": "2026-12-21",
+    "source": "OpenRouter 官方博客（HN 520 分 / 225 评论）",
+    "what": "OpenRouter 推出 Verified ZDR 等级：在标准零数据保留之上，要求提供商每季度接受独立第三方审计（覆盖源码、日志、缓存、崩溃转储、遥测与训练数据），首批覆盖 127 个模型，Modal 为首家通过审计的提供商；客户可开启「仅 Verified ZDR」并让企业管理员强制全组织生效。",
+    "why": "12-21 发布后 HN 520 分 / 225 评论；标准 ZDR 仅靠提供商自证，Verified ZDR 由审计机构出报告与签名声明并配合持续 canary 检测，把「有没有保留数据」变成可核验的合规属性。",
+    "insight": "选型大模型时把数据保留做成可配置硬约束：路由里支持「仅已审计 ZDR」白名单，记录每个模型的数据策略、例外保留期与审计日期；审计覆盖代码与基础设施配置（日志、cache TTL、crash dump），比只看合同条款可靠；内部敏感任务优先路由到通过审计或自托管的端点。",
+    "image": "images/2026-12-24/introducing-verified-zdr.jpg"
+  },
+  {
+    "rank": 4,
+    "title": "How we got Gemini back to the frontier",
+    "title_cn": "我们如何让 Gemini 重回前沿",
+    "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/",
+    "date": "2026-12-22",
+    "source": "Google 官方博客（HN 480 分 / 250 评论）",
+    "what": "Google DeepMind Gemini 后训练 VP Melvin Johnson 复盘如何在 agentic coding 落后后重回前沿：重建 coding/agentic 数据、后训练配方与评测管线，在 Flash 3.5–3.8 小模型上快速迭代再迁移到新基座；10 万+ 工程师改为 agent 优先工作流，每日盲测的问题次日变成训练任务。",
+    "why": "12-22 发布、HN 480 分 / 250 评论；给出可量化行为指标：Neon 相比 Carbon 把 under-service 降 43%、overreach 降 13%，agentic 安全套件 misaligned action 0.09%；Helium 默认档与 Hydrogen 最高智能持平但少用 40%+ 输出 token，内部编码测试成本降 20–30%。",
+    "insight": "把 agent 行为当成可度量工程指标：同时盯「过早放弃（under-service）」与「越界多做（overreach）」，用真实内部任务和每日盲测做反馈闭环；成本优化看每 token 智能与子 agent 并行分工，而不是只比总分；安全上不惩罚思维链内容、不针对监控器优化，保留可观测的原始推理。"
+  },
+  {
+    "rank": 5,
+    "title": "GLM-5.4 Weights Released",
+    "title_cn": "GLM-5.4 权重开源发布",
+    "url": "https://huggingface.co/zai-org/GLM-5.4",
+    "date": "2026-12-23",
+    "source": "HuggingFace 模型页（HN 334 分 / 64 评论）",
+    "what": "智谱 GLM-5.4 在 API 上线近一个月后开放模型权重；GLM-5.4 是智谱首个基于 Loop Transformer 架构的旗舰模型，750B 基座、1M 上下文、128K 输出上限，支持文本/图像/视频/文件输入，官方称智能水平可与 2T–3T 参数模型相当。",
+    "why": "12-23 权重上线后在 HN 获 334 分 / 64 评论；讨论提到其首次尝试 looped transformer，推理框架（SGLang、vLLM 等）需及时支持，本地高量化仍需 8×B300 级硬件，Q4 可在高配 Mac Studio 跑。",
+    "insight": "开源大模型选型要同时看「架构新颖度 + 推理栈支持 + 量化显存门槛」：Loop Transformer 这类新结构要等 vLLM/SGLang/llama.cpp 适配稳定后再上生产；自部署先按 Q4 量化估算显存与吞吐（4×RTX 6000 或高配 Mac），并用自家任务集对比 API 版本，别只看厂商榜单。"
+  },
+  {
+    "rank": 6,
+    "title": "Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak",
+    "title_cn": "GPT-6.2 Cyber 发布网络安全模型",
+    "url": "https://openai.com/index/introducing-gpt-6-2-cyber",
+    "date": "2026-12-21",
+    "source": "OpenAI 官方博客",
+    "what": "OpenAI 发布网络安全专用模型 GPT-6.2 Cyber，主打发现漏洞、编写补丁并红队检验自身补丁，可分析/修补二进制与固件，官方称在 ExploitBench Plus 的 Chrome 渲染器任意代码执行测试中成功率 82.7%（Gemini Titanium 63.5%），且输出 token 少 5 倍以上；通过 Daybreak Red/Blue 分级授予经审核的防御方。",
+    "why": "12-21 官方发布；官方列出内部测试中发现的 Windows 内核、路由器固件、企业无线 AP 等高危漏洞链，说明「自主发现→修复→自验」的安全 agent 已从演示走向可复现结果。",
+    "insight": "安全类 agent 的权限要按能力分级而不是按用户身份一刀切：攻击性能力放进受控计划（如 Daybreak）并叠加账号安全、滥用监控与高危动作阻断；内部 agent 流水线把漏洞扫描/补丁生成拆成只读发现 + 隔离环境验证 + 人工审批合入，每步留证据链。"
+  },
+  {
+    "rank": 7,
+    "title": "Beating optimized CUDA by 18% with ordinary Rust",
+    "title_cn": "普通 Rust 超越优化 CUDA 18%",
+    "url": "https://www.vectorware.com/blog/beating-cuda-with-ordinary-rust/",
+    "date": "2026-12-23",
+    "source": "VectorWare 博客（HN 296 分 / 121 评论）",
+    "what": "VectorWare 把 Rust 标准库、async/await、线程与可移植 SIMD 映射到 GPU（每条线程跑在一个 warp 上），并用普通 CPU 写法改写 hyalite 的 Smith–Waterman 实现：在 GB10/H100/B200/L40S/A100 五种 NVIDIA GPU 上均超过手写 CUDA 的 CUDASW++ 4.0（最多快 18%），功耗低 6–14%。",
+    "why": "12-23 发布后 HN 296 分 / 121 评论；同一份无 unsafe、无 GPU intrinsics 的 Rust 代码既能跑 CPU 也能跑 GPU，且在 CPU 上比原手写 NEON 实现还快约 20%，挑战「GPU 优化只能各代重写 CUDA」的假设。",
+    "insight": "维护多代 GPU 代码时优先评估「可移植 SIMD + 统一语言」路线，把逐代手写 kernel 的维护成本降下来；迁移先做小改动（换 portable SIMD、放大每线程分块、连续读取）就能拿到大部分收益；Rust 的线程/SIMD 抽象也可作为 AI 生成高性能 kernel 的稳定目标层。"
+  }
+]

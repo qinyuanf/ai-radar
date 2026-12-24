@@ -1,0 +1,90 @@
+[
+  {
+    "rank": 1,
+    "title": "FARM: Cost-Effective Compiler Bug Detection via Agentic Reasoning and CPU Co-Allocation",
+    "title_cn": "FARM：低成本检测编译器缺陷",
+    "url": "https://arxiv.org/abs/2612.37731",
+    "date": "2026-12-22",
+    "source": "arXiv 2612.37731",
+    "what": "提出 FARM 框架做编译器错误代码测试：把昂贵 LLM（写生成器/调度）与 CPU 执行解耦，用 soft-doubling Thompson Sampling、有效性门控调度与懒去重提升有效缺陷产出；28 组双评 GCC 运行中单次 LLM 成本降 42%–47%，16 轮端到端对比单有效缺陷成本 2.84 美元 vs 独立 Claude Code 的 13.16 美元，项目累计提交 218 份真实 bug 报告（156 确认、68 修复）。",
+    "why": "12-22 arXiv 2612.37731；揭示「naive CPU offload 虽降 token 成本且候选量涨 3.6 倍，但有效率从 68% 跌到 22%」的吞吐悖论，并给出解耦调度解法与真实缺陷产出数据。",
+    "insight": "agent 做批量自动化任务（模糊测试、代码扫描）别让模型直接跑大量廉价候选：把「生成候选」与「物理验证」拆两层，用有效性门控决定何时回调昂贵模型；成本指标按「每个有效结果成本」算而不是每 token，并保留去重避免重复劳动。"
+  },
+  {
+    "rank": 2,
+    "title": "DeepSWE-Pro: Can Coding Agents Complete Long-Horizon Tasks with Interdependent Requirements?",
+    "title_cn": "DeepSWE-Pro：长程依赖编码基准",
+    "url": "https://arxiv.org/abs/2612.37611",
+    "date": "2026-12-22",
+    "source": "arXiv 2612.37611",
+    "what": "发布 DeepSWE-Pro 长程软件工程基准：227 道原创任务、覆盖 94 个仓库与 22 种编程语言，带原始规格、独立执行环境与细粒度行为验证器；相比 DeepSWE，功能规模更大（8.95 vs 6.98 单位）、依赖更深（5.17 vs 2.98 单位），统一 agent 脚手架下九个前沿模型最高 pass@1 仅 49.78%。",
+    "why": "12-22 arXiv 2612.37611；专门考察相互依赖需求与长程任务，发现高算法推理要求下所有模型解决率都更低，且多数模型在通过功能检查后仍有需求未满足。",
+    "insight": "评估编码 agent 要区分「功能通过」与「需求逐条满足」：用带依赖链的多需求任务和细粒度 verifier 打分，别只看单测 pass 数；给 agent 的工单应显式列出需求清单与依赖顺序，并在每完成一条后回归验证，避免一次性大改后局部通过但需求缺失。"
+  },
+  {
+    "rank": 3,
+    "title": "PurpAgent: Integrating Security Reasoning into Coding Agents",
+    "title_cn": "PurpAgent：给编码 agent 安全",
+    "url": "https://arxiv.org/abs/2612.37651",
+    "date": "2026-12-22",
+    "source": "arXiv 2612.37651",
+    "what": "提出 PurpAgent Harness，把仓库证据翻译成显式安全义务并嵌进编码 agent 的验证与修复轨迹；另通过合成编码与安全评审轨迹互监督微调得到 PurpAgent 27B。在 SusVibes 上七个模型后端的 SecPass 提升 2.15–14.52 个百分点，第三方红队测试中 Secure Apps 比例由 35% 升到 55%。",
+    "why": "12-22 arXiv 2612.37651；针对「功能正确但引入安全漏洞」的常见问题，用有限执行预算内的安全义务引导而非事后扫描，并给出单模型同时胜任编码与安全评审的方案。",
+    "insight": "给编码 agent 加安全环节要前置成「可验证义务清单」而不是等 CR 再喊：从仓库证据推导必须满足的安全约束，让 agent 边写边自检并在修复时引用；条件允许时用同一模型做编码+安全双角色训练或提示，预算内优先修高危项并保留回归测试。"
+  },
+  {
+    "rank": 4,
+    "title": "Focal Credit Assignment for Ultra Long-Horizon Agentic Reinforcement Learning",
+    "title_cn": "FocalRL：长程 agent 信用分配",
+    "url": "https://arxiv.org/abs/2612.37570",
+    "date": "2026-12-22",
+    "source": "arXiv 2612.37570",
+    "what": "提出 FocalRL 解决长程 agent 强化学习信用分配：先用 LLM 定位失败轨迹中的关键错误并生成修复 rubric，再回到错误前状态采样局部续写并以 rubric 评估，与整轨迹结果分组合并做策略优化；在 BrowseComp、GAIA、SWE-bench Verified 上同 rollout 预算优于 GRPO 等方法，Qwen3.5-9B 深度研究 agent 在 BrowseComp 达 57.9% 准确率。",
+    "why": "12-22 arXiv 2612.37570；通过策略梯度分析指出 GRPO 轨迹级优势存在历史价值偏移与后续随机性两类失配，且价值突变集中在少数动作上。",
+    "insight": "训练或评估长程 agent 要做「局部归因」：找出失败轨迹里真正改变结果的动作，回到该状态用局部续写和明确 rubric 给细粒度反馈，而不是把整条轨迹同等奖惩；工程上可先用 LLM 定位关键错误步骤再生成针对性修复任务，降低长链路训练噪声。"
+  },
+  {
+    "rank": 5,
+    "title": "AttuneKV: Receiver-Aware KV-Cache Handoff for Efficient Multi-Agent Inference",
+    "title_cn": "AttuneKV：多 agent 缓存交接",
+    "url": "https://arxiv.org/abs/2612.37607",
+    "date": "2026-12-22",
+    "source": "arXiv 2612.37607",
+    "what": "提出 AttuneKV 接收端感知的 KV-cache 交接方法：只转发消息后的第一个接收端 token，用逐层注意力排序需重算的消息位置、按注意力输出变化排序需保留的条目；12,288 incoming tokens 时首 token 延迟比 dense prefill 快 2.92 倍，KV 交接显存降 2 倍（0.75 vs 1.50 GiB），长消息负载准确率 76.95% 对 dense 77.10%。",
+    "why": "12-22 arXiv 2612.37607；多 agent 共享模型时转发 KV 缓存能省重复 prefill，但接收端上下文不同导致缓存不匹配，该方法同时优化延迟与显存且无需维护持久 anchor pool。",
+    "insight": "多 agent 同模型推理若想复用前缀缓存，需要按接收端上下文做「选择性重算 + 选择性保留」，而不是把发送端 KV 全量灌入；落地时优先在消息交接处按注意力贡献裁剪并评估准确率回退，内存收益往往比单看 TTFT 更关键。"
+  },
+  {
+    "rank": 6,
+    "title": "AlienLab: Discovering Counterfactual Scientific Laws through Visually Grounded Experimentation",
+    "title_cn": "AlienLab：用实验发现反事实定律",
+    "url": "https://arxiv.org/abs/2612.37602",
+    "date": "2026-12-22",
+    "source": "arXiv 2612.37602",
+    "what": "发布 AlienLab 基准：116 个光线追踪 3D 实验室（物理/化学/生物/地球科学，各 3 例共 348 个实例），每个实例用未知「外星定律」替换 1–3 条真实定律，评估 agent 能否自己操作仪器、看图像并发现定律——只有假设能预测留出测试且被自身实验支持才算 grounded；GPT-6.3-Astra 完成 80.2%，最佳开源模型 DeepSeek-V4.1-Flash-1214 仅 14.7%。",
+    "why": "12-22 arXiv 2612.37602；把科学发现评测从「预测」推进到「可验证的实验闭环」，并揭示开源模型常误读图像、声称实验室不存在的变化。",
+    "insight": "评估「会做实验的 agent」要要求它自己提出假设、设计实验并预测留出结果，同时扣分幻觉（声称不存在的现象）；做领域 agent 时把视觉读数校验、实验记录与反事实对照做成硬门槛，增加推理预算对所有模型都有收益。"
+  },
+  {
+    "rank": 7,
+    "title": "RAP: Resolution-Aware World-Model Planning via Error-Guided Early Stopping",
+    "title_cn": "RAP：误差引导早停的世界模型规划",
+    "url": "https://arxiv.org/abs/2612.37619",
+    "date": "2026-12-22",
+    "source": "arXiv 2612.37619",
+    "what": "提出分辨率感知规划 RAP：理论分析与误差注入实验表明，持续多轮搜索会偏好被低估成本的方案，预测改进不等于执行改进；RAP 在单轮预测收益低于估计的成本分辨率时提前停止搜索，无需成功标签或场景重置。12 组闭环预算测试中平均少用 29% 世界模型评估、成功率相当。",
+    "why": "12-22 arXiv 2612.37619；针对 agent/规划器「优化更久反而执行更差」的过拟合现象，给出可落地的早停判据。",
+    "insight": "agent 的多轮反思/规划循环要有明确停止条件：当单轮改进小于评测噪声/估计误差时立即停，避免在代理指标上过拟合；记录预测收益与真实收益偏差，用历史执行误差标定阈值，比固定轮数或继续追求预测成本下降更可靠。"
+  },
+  {
+    "rank": 8,
+    "title": "Speak, Plan, Switch: A Benchmark and Interactive Agent Harness for Acting on Evolving User Intent",
+    "title_cn": "说话规划切换：多变意图 agent 基准",
+    "url": "https://arxiv.org/abs/2612.37610",
+    "date": "2026-12-22",
+    "source": "arXiv 2612.37610",
+    "what": "发布 Talk2Switch 基准（LIBERO-Goal-Switch 非重置任务切换 + Audio-Switch 语音交互）与交互式 agent harness SHINE：用措辞、规划、验证、恢复四类角色 + 共享时间索引场景记忆驱动 VLA 执行器；微调 π0.5 后指令成功率提升 63.83 个百分点，语音交互成功率提升 41.19 个百分点。",
+    "why": "12-22 arXiv 2612.37610；聚焦「用户语音改需求时仍保留先前动作状态、不重置环境」的真实交互，定义指令成功率与交互成功率两项指标。",
+    "insight": "交互式 agent 改任务时不能清空现场：把任务历史与场景状态做成共享的时间索引记忆，让规划、验证、恢复分别持有独立提示并基于当前状态增量重规划；评估要看修改后的目标与约束是否同时满足、是否正确回应/管理任务，并把失败反馈用于递归收集演示来改进执行器。"
+  }
+]
