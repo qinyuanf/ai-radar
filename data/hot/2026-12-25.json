@@ -1,0 +1,57 @@
+[
+  {
+    "rank": 1,
+    "repo": "morluto/rea",
+    "url": "https://github.com/morluto/rea",
+    "stars": 509938,
+    "trend": "+15,151 stars/15天（对比 2026-12-10）",
+    "what": "REA（Reverse Engineer Anything）：让编码 agent 逆向分析 App、游戏或网站的开源工具与技能集，从应用行为一直看到原生二进制，解释某个功能如何实现、给出证据，再帮你在自己的项目里复刻。",
+    "why": "50.99 万★、12.1 万 fork，12-25 仍有提交；相比 12-10 的 494,787★ 15 天涨 15,151★，提供 npm 包 rea-agents 与 skills.sh 技能入口，是 agent 技能类仓库里体量最大的之一。",
+    "insight": "给 agent 做「理解现有系统」类任务时，把逆向/取证拆成带证据链的技能（看现象 → 找证据 → 解释 → 复刻），要求每一步产出可复查的结论；同时把目标限定在自有或已授权资产，避免这类能力被用于绕过授权与合规。",
+    "image": "images/2026-12-25/morluto-rea.jpg"
+  },
+  {
+    "rank": 2,
+    "repo": "openclaw/openclaw",
+    "url": "https://github.com/openclaw/openclaw",
+    "stars": 396748,
+    "trend": "+804 stars/15天（对比 2026-12-10）",
+    "what": "OpenClaw：跑在用户自己设备与聊天入口里的个人 AI 助手。状态、记忆与凭证留在本地，模型与 agent harness（Claude、Codex、本地模型等）是可直接替换的插件；由独立 501(c)(3) 基金会托管，没有付费版和托管服务。",
+    "why": "39.67 万★、8.3 万 fork，12-25 仍有提交；相比 12-10 的 395,944★ 15 天涨 804★，架构上采用「可信网关 + 不可信执行 + 代码强制策略」的分层。",
+    "insight": "自建数字员工/个人 agent 可以照这个边界拆：网关可信、执行不可信、策略用代码强制而不是写在提示里；模型与 harness 做成可替换插件，凭证与记忆默认留本地，更新检查与遥测要能一键关闭。",
+    "image": "images/2026-12-25/openclaw-openclaw.jpg"
+  },
+  {
+    "rank": 3,
+    "repo": "obra/superpowers",
+    "url": "https://github.com/obra/superpowers",
+    "stars": 343336,
+    "trend": "+7,828 stars/15天（对比 2026-12-10）",
+    "what": "Superpowers：面向编码 agent 的软件开发方法论与可组合技能包。会话开始先问清目标、分块确认设计、产出可执行的实施计划（强调红绿 TDD、YAGNI、DRY），再让子 agent 逐任务开发并相互审查，支持 Claude Code、Codex、Cursor、Gemini CLI、Kimi Code 等十多种 harness。",
+    "why": "34.33 万★、3.0 万 fork，12-24 仍有提交；相比 12-10 的 335,508★ 15 天涨 7,828★；已进入 Anthropic 官方 Claude 插件市场，是「技能驱动开发流程」的代表实现。",
+    "insight": "把研发流程写成 agent 能自动触发的技能，而不是靠人反复提醒：需求澄清 → 设计确认 → 实施计划 → TDD 实施 → 子 agent 审查，每一步都留可核对产物；监督重点放在计划和验收门槛，让 agent 能长时间自主执行而不跑偏。",
+    "image": "images/2026-12-25/obra-superpowers.jpg"
+  },
+  {
+    "rank": 4,
+    "repo": "Panniantong/Agent-Reach",
+    "url": "https://github.com/Panniantong/Agent-Reach",
+    "stars": 123442,
+    "trend": "+4,355 stars/15天（对比 2026-12-10）",
+    "what": "Agent Reach：给 AI agent 装上读取与搜索互联网能力的开源 CLI 与技能，覆盖 X、Reddit、YouTube、GitHub、B 站、小红书、LinkedIn 等渠道的搜索、正文、评论与字幕，可装进 Claude Code、Codex、Cursor、OpenClaw 等 agent，也提供远程 MCP 云端版；只读，登录态只留本机。",
+    "why": "12.34 万★、1.1 万 fork，12-24 仍有提交；相比 12-10 的 119,087★ 15 天涨 4,355★；解决通用搜索对小红书、B 站、Reddit 等站点只能拿到几行碎片的问题，并声明不读密码库、不上传登录态。",
+    "insight": "给 agent 接外部数据源优先走「本地只读 CLI + MCP」，并显式声明权限边界：登录态只在本机、只读不写、失败降级到网页搜索；渠道适配按插件拆，同时核对各站点条款与合规，别把抓取能力默认当作可商用授权。",
+    "image": "images/2026-12-25/panniantong-agent-reach.jpg"
+  },
+  {
+    "rank": 5,
+    "repo": "mvanhorn/last30days-skill",
+    "url": "https://github.com/mvanhorn/last30days-skill",
+    "stars": 87370,
+    "trend": "首日快照：总 87370★，12-24 有提交",
+    "what": "/last30days 技能：让 agent 并行搜索 Reddit、X、YouTube、TikTok、Hacker News、Polymarket、arXiv、GitHub 等 15+ 来源近 30 天的讨论，按真实互动（点赞、播放量、市场赔率等）排序，再由 AI 评审综合成一份简报；Reddit、HN、Polymarket、GitHub 零配置即可用。",
+    "why": "8.74 万★、7,771 fork，12-24 仍有提交，首次进入快照；支持 Claude Code 插件市场与 50+ Agent Skills 宿主，代表「按人与市场真实互动排序」的 agent 调研技能正在升温。",
+    "insight": "做行业或舆情调研 agent 时别只依赖通用搜索：并行拉多源原始讨论，用互动量和带真金白银的赔率做加权，再让评审模型合成，并要求每条结论附来源；先用零 API Key 的来源跑通主链路，需要授权的渠道按需开启。",
+    "image": "images/2026-12-25/mvanhorn-last30days-skill.jpg"
+  }
+]

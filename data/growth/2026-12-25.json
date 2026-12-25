@@ -1,0 +1,57 @@
+[
+  {
+    "rank": 1,
+    "repo": "vharness/veriDSH",
+    "url": "https://github.com/vharness/veriDSH",
+    "stars": 358,
+    "trend": "2026-12-17 建仓，7 天内 358★，12-24 有提交",
+    "what": "veriDSH：给 DeepSeek Harness 加上「形式化验证微内核」的兼容 agent harness（MIT，TypeScript，关联论文 arXiv 2612.20556）；处理 Ctrl-C 打断后的迟到权限回调时会直接拒绝并记录取消标记，让模型同时看到已完成结果与未完成项；12-24 新增 Apple silicon macOS 桌面版。",
+    "why": "2026-12-17 建仓，7 天内 358★、6 fork，12-24 仍有提交；把形式化验证带进 agent harness 的权限与取消语义，而不是只靠提示词约束。",
+    "insight": "agent 工具调用的取消与超时语义要显式建模：已完成的结果保留、未完成的写取消标记、迟到的批准直接拒绝并告知模型，避免状态错乱；高风险权限路径用可验证的状态机兜底，不要依赖模型自觉。",
+    "image": "images/2026-12-25/vharness-veridsh.jpg"
+  },
+  {
+    "rank": 2,
+    "repo": "kenveroworks/benson",
+    "url": "https://github.com/kenveroworks/benson",
+    "stars": 216,
+    "trend": "2026-12-16 建仓，9 天内 216★，12-25 有提交",
+    "what": "benson：面向 macOS、Windows、Linux 的开源本地语音助手，定位为 Skydive 的开源替代；用原生 Swift 与 .NET 编写，语音处理 100% 本地，支持自带模型密钥（BYOK）、无遥测。",
+    "why": "2026-12-16 建仓，9 天内 216★、36 fork，12-25 仍有提交；主打原生实现而非 Electron，以及不遥测，在个人语音/电脑操作 agent 里又添一个开源选项。",
+    "insight": "端侧语音或 computer-use agent 用原生实现（Swift/.NET）能省掉一层运行时与延迟开销；本地语音 + BYOK 模型 + 可关闭遥测是隐私敏感场景的底线，接入前先确认它能拿到哪些系统权限以及数据落在哪里。",
+    "image": "images/2026-12-25/kenveroworks-benson.jpg"
+  },
+  {
+    "rank": 3,
+    "repo": "cscsearching/ai-api-price-calculator",
+    "url": "https://github.com/cscsearching/ai-api-price-calculator",
+    "stars": 199,
+    "trend": "2026-12-22 建仓，3 天内 199★，12-24 有提交",
+    "what": "AI API 中转站推荐与测评项目（含站点 getcheapai.dev）：按 GPT、Claude、Gemini、DeepSeek 等模型汇总中转站排名，对比可用率、首字延迟与价格，并结合 Token 单价、缓存与重试成本做比价；附排行榜、检测记录表、实测月报与离线费用计算器。",
+    "why": "2026-12-22 建仓，3 天内 199★、29 fork，12-24 仍有提交；大量团队用 API 中转站跑 Claude Code 与 Codex，价格和可用率不透明，这类横向实测数据有直接参考价值。",
+    "insight": "采购中转站或聚合 API 前要自己算「Token 单价 + 缓存命中 + 重试成本」并实测首字延迟与可用率，别只看标价；工程上把模型网关做成可切换策略，保留直连或备用通道，避免单点停服拖垮 agent 运行。",
+    "image": "images/2026-12-25/cscsearching-ai-api-price-calculator.jpg"
+  },
+  {
+    "rank": 4,
+    "repo": "Mukicheung/SymHost",
+    "url": "https://github.com/Mukicheung/SymHost",
+    "stars": 163,
+    "trend": "2026-12-22 建仓，3 天内 163★，12-24 有提交",
+    "what": "SymHost：本地优先的个人 AI 计算系统——三栏并发的 agent 工作台、多主机硬件/端口/服务监控台、iOS 26 Liquid Glass 原生客户端与移动 PWA，用本地 SQLite FTS5 做毫秒级记忆检索，运行时零 pip/npm 依赖。",
+    "why": "2026-12-22 建仓，3 天内 163★、33 fork，12-24 仍有提交；把多模型（Claude Code、Codex、Cursor、Antigravity、Gemini）的并发工作台与跨设备会话交接做成本地优先，较少见地同时覆盖桌面与 iOS。",
+    "insight": "个人 agent 工作台的关键是会话与记忆的本地归属：用本地全文索引（SQLite FTS5）做记忆检索，让会话能在桌面和手机之间交接；多 agent 并发要分栏隔离状态，运行时尽量少外部依赖以降低部署与隐私成本。",
+    "image": "images/2026-12-25/mukicheung-symhost.jpg"
+  },
+  {
+    "rank": 5,
+    "repo": "perplexityai/perplexity",
+    "url": "https://github.com/perplexityai/perplexity",
+    "stars": 137,
+    "trend": "2026-12-16 建仓，9 天内 137★，12-21 有提交",
+    "what": "Perplexity CLI：在终端、脚本或 CI 里启动、跟踪并操控 Perplexity Computer 会话；agent 跑在 Perplexity 云端，shell 与文件工具可以选在本机、另一台已连接设备或 Perplexity 云端执行；仓库含文档与 issue 跟踪，不含源码，需 Perplexity Pro/Max/Enterprise 账号。",
+    "why": "2026-12-16 建仓，9 天内 137★、14 fork，12-21 仍有提交；把云端 agent 接进本地终端与 CI，同时保留「工具在本机执行」的混合模式。",
+    "insight": "云端 agent 与本地工具执行分离是值得借鉴的形态：推理在云、文件与 shell 权限留在本机或指定设备，并支持从命令行与 CI 驱动；接入时把每类工具的允许范围、凭证存放与审计日志先定清楚。",
+    "image": "images/2026-12-25/perplexityai-perplexity.jpg"
+  }
+]
