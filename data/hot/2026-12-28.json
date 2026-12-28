@@ -1,0 +1,57 @@
+[
+  {
+    "rank": 1,
+    "repo": "stablyai/orca",
+    "url": "https://github.com/stablyai/orca",
+    "stars": 217240,
+    "trend": "首日快照：总 217240★，12-28 有提交",
+    "what": "Orca：开源的 agent 开发环境（ADE），用你已订阅的 Claude Code、Codex、Grok、Agy 等 CLI 做引擎，在桌面、手机和远程运行时里跑一队 bot；在 Slack、Linear、GitHub 里让 bot 修 bug，交回带测试的 PR，也能在聊天界面与原始 CLI 间无损切换同一段会话。",
+    "why": "21.72 万★、1.42 万 fork，MIT，12-28 仍有提交；把「多 agent 编排 + 各自 worktree 工作区 + SSH/云 VM 远程运行 + 手机端确认」做成桌面应用，任务拆分后由协调 agent 派给 worker 再汇总。",
+    "insight": "自建 agent 平台可照此拆层：执行引擎复用已订阅的 CLI，调度层让 coordinator 把任务拆给各自 worktree 的 worker，交互入口接 IM 与 Issue 并把「等你确认」队列前置；agent 跑在独立 worktree 或远程机，避免互相踩文件、本机休眠中断任务。",
+    "image": "images/2026-12-28/stablyai-orca.jpg"
+  },
+  {
+    "rank": 2,
+    "repo": "f/prompts.chat",
+    "url": "https://github.com/f/prompts.chat",
+    "stars": 181673,
+    "trend": "+1,878 stars/17天（对比 2026-12-11）",
+    "what": "prompts.chat（原 Awesome ChatGPT Prompts）：体量最大的开源提示词库之一，提供 prompts.csv、PROMPTS.md 与 Hugging Face 数据集；现在还托管常驻 AI agent（Bots）与 Bot 团队，每个 bot 有各平台安装说明、运行位置标注（云端/用户电脑/两者）、配对关系与评论。",
+    "why": "18.17 万★、2.3 万 fork，12-24 仍有提交；相比 12-11 的 179,795★，17 天涨 1,878★；正在从静态提示词目录转向可分发、可安装、可组队的 bot 目录。",
+    "insight": "团队沉淀提示词与 agent 技能时，按「可安装条目 + 依赖的运行环境 + 配对关系」组织比散在文档里更可复用：每条写清能装在哪个宿主、需要云端还是本机、和哪些条目搭配；用可自托管的目录保证内部数据不外泄，并留版本与评论供审查。",
+    "image": "images/2026-12-28/f-prompts-chat.jpg"
+  },
+  {
+    "rank": 3,
+    "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+    "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+    "stars": 173875,
+    "trend": "首日快照：总 173875★，12-27 有提交",
+    "what": "UI UX Pro Max：给编码 agent 补设计能力的技能包（Python 规则库 + npm CLI），含 194 条推理规则与 80 种可检索 UI 风格；v2.0 新增设计系统生成器，按项目需求推荐版式、配色、字体与组件规范，支持 Claude Code、Codex、Cursor、Copilot、Antigravity、Windsurf 等宿主。",
+    "why": "17.39 万★、1.8 万 fork，MIT，12-27 仍有提交；让 agent 生成界面不再只靠默认模板，把设计规范做成可检索规则、可被多宿主安装的技能，是 agent 技能里体量最大的设计类项目。",
+    "insight": "让 agent 产出专业 UI 的关键是把设计规范做成可检索规则加少量结构化上下文（风格、色板、字体、版式），而不是把整份设计文档塞进提示；团队可照此把自有设计系统写成本地技能，实现时只查命中规则，再用真实截图逐项验收。",
+    "image": "images/2026-12-28/nextlevelbuilder-ui-ux-pro-max-skill.jpg"
+  },
+  {
+    "rank": 4,
+    "repo": "open-webui/open-webui",
+    "url": "https://github.com/open-webui/open-webui",
+    "stars": 162266,
+    "trend": "+1,509 stars/17天（对比 2026-12-11）",
+    "what": "Open WebUI：可完全离线自托管的 AI 交互平台（Svelte），支持 Ollama 本地模型与 OpenAI 兼容 API，并通过 Agent Client Protocol（ACP）接入 agent；提供 pip/uvx 与 Docker（含 cuda、ollama、slim 版）部署，内置 RAG、MCP 与多语言界面。",
+    "why": "16.23 万★、2.35 万 fork，12-28 仍有提交；相比 12-11 的 160,757★，17 天涨 1,509★；把本地模型、云端 API 与 ACP agent 统一在一个自托管界面里，是隐私敏感团队最常见的入口。",
+    "insight": "需要给团队或客户提供可控 AI 入口时，优先选能离线自托管、同时兼容 Ollama 与 OpenAI 协议的方案：模型路由可切换，数据留在自己环境；接入时按目录拆分角色权限，把 RAG 与工具（MCP/ACP）做成可审计配置，别让每个用户自带一套密钥。",
+    "image": "images/2026-12-28/open-webui-open-webui.jpg"
+  },
+  {
+    "rank": 5,
+    "repo": "Comfy-Org/ComfyUI",
+    "url": "https://github.com/Comfy-Org/ComfyUI",
+    "stars": 153439,
+    "trend": "+2,630 stars/17天（对比 2026-12-11）",
+    "what": "ComfyUI：节点图式的扩散模型创作与推理引擎，覆盖图像、视频、音频、3D 工作流，原生支持大量开源权重与商业 partner nodes；官方称借助异步权重流式加载，4GB 显存 + 8GB 内存也能跑大模型，提供桌面版、便携版、云端与 API。",
+    "why": "15.34 万★、1.85 万 fork，GPL-3.0，12-27 仍有提交；相比 12-11 的 150,809★，17 天涨 2,630★；把最新开源模型、低显存本地推理与节点化工作流做成内容生产的事实标准。",
+    "insight": "做多模态生成流水线时，把模型调用封装成节点图（输入、参数、输出可复用），比写死脚本更容易换模型与复现；生产侧走它的 HTTP API、界面留给调试，注意 GPL 许可证对分发的影响，低显存依赖异步权重流式加载时先压测吞吐是否达标。",
+    "image": "images/2026-12-28/comfy-org-comfyui.jpg"
+  }
+]

@@ -1,0 +1,57 @@
+[
+  {
+    "rank": 1,
+    "repo": "PycKamil/skyfall",
+    "url": "https://github.com/PycKamil/skyfall",
+    "stars": 3161,
+    "trend": "2026-12-19 建仓，9 天内 3,161★，12-27 有提交",
+    "what": "Skyfall：macOS 本地优先的 computer-use agent，常驻菜单栏；选定窗口或页面后用文字或语音下指令，模型通过 LiteRT-LM 在 Apple Neural Engine 上跑 Gemma 4 E2B 读屏并规划，视觉定位补足辅助功能树拿不到的控件；动作前先给你看计划，不可逆操作必须确认，拒绝任何托管推理。",
+    "why": "2026-12-19 建仓，9 天内 3,161★、251 fork，MIT/Apache-2.0，12-27 仍有提交；跑在 LiteRT-LM 与 Apple Core AI 的夜间构建上，演示了纯端侧读屏、规划加语音（Parakeet TDT/Silero VAD）的完整链路。",
+    "insight": "端侧 computer-use 的工程要点在权限与确认：屏幕帧、提示词、动作日志全部留本机，拒绝非回环推理端点，动作前展示计划并留全局急停；以辅助功能树为主、视觉定位为辅可以省算力，不可逆动作强制人工确认，适合隐私敏感场景。",
+    "image": "images/2026-12-28/pyckamil-skyfall.jpg"
+  },
+  {
+    "rank": 2,
+    "repo": "CyberTofue/Superintelligence-1",
+    "url": "https://github.com/CyberTofue/Superintelligence-1",
+    "stars": 293,
+    "trend": "2026-12-22 建仓，6 天内 293★，12-27 有提交",
+    "what": "Superintelligence 1：72.9M 参数、2K 上下文、20B token 训练的小型推理模型（Python/PyTorch，Apache-2.0，权重在 Hugging Face）；项目称 GSMS8K 单次作答 18.95%（8 次投票 23.58%）、MATH-500 4.00%（pass@8 19.00%），超过 GPT-3 175B、Llama-2 13B 等更大模型。",
+    "why": "2026-12-22 建仓，6 天内 293★、17 fork，12-27 仍有提交，并在 HN 获 247 分 / 159 评论；反映「小参数、小数据刷推理榜」这一路线的关注度。",
+    "insight": "看小模型刷榜要核对基线年代：它对比的多是 GPT-3 175B、Llama-2 13B 等旧模型，GSM8K 18.95% 离可用仍远；100M 级模型更适合格式转换、意图分类、路由这类窄任务，当廉价子步骤而不是推理主力，并用当前最强小模型重跑同一基准再下结论。",
+    "image": "images/2026-12-28/cybertofue-superintelligence-1.jpg"
+  },
+  {
+    "rank": 3,
+    "repo": "Heman10x-NGU/llama.blood",
+    "url": "https://github.com/Heman10x-NGU/llama.blood",
+    "stars": 238,
+    "trend": "2026-12-25 建仓，3 天内 238★，12-27 有提交",
+    "what": "llama.blood：用 Blood 0.0.22 语言从零写的 LLM 推理引擎，自带 Metal 与 CUDA/PTX 内核（无 Python/PyTorch），读未改动的 GGUF 与 Inkling 2 Mini 原始权重；提供 OpenAI/Anthropic 兼容 API 服务，CLI 在语言层禁用网络能力并扫描二进制符号验证；Inkling 2 Mini 26.4B 在 H100 单流 584 tok/s，共享前缀 64 并发峰值 6,722 tok/s。",
+    "why": "2026-12-25 建仓，3 天内 238★、26 fork，MIT，12-27 仍有提交；多 agent 共用同一仓库上下文时的共享前缀解码提速明显，还把「CLI 无网络能力」做成编译器约束。",
+    "insight": "多 agent 共用同一长上下文时，优先做共享前缀批处理而不是各自重复 prefill；敏感 CLI 可借鉴「语言能力约束 + 二进制符号扫描」双保险证明没有网络调用；把 KV cache 落盘能把重启后首个 token 从 9 秒级降到亚秒级，长提示场景收益直接。",
+    "image": "images/2026-12-28/heman10x-ngu-llama-blood.jpg"
+  },
+  {
+    "rank": 4,
+    "repo": "oy-ai/konyok",
+    "url": "https://github.com/oy-ai/konyok",
+    "stars": 213,
+    "trend": "2026-12-22 建仓，6 天内 213★，12-27 有提交",
+    "what": "konyok：面向 Apple Silicon 的 Rust 本地 LLM 推理引擎；作者测 M5 Ultra 上 Qwen4-35B-A3B 在 64 并发请求时合计 1,036 tok/s（llama.cpp 1.2.0 为 492），单流 172 tok/s；支持 OpenAI 兼容服务、GGUF 与 safetensors、MTP 草稿、LoRA 微调与插件化模型架构。",
+    "why": "2026-12-22 建仓，6 天内 213★、1 fork，Apache-2.0，12-27 仍有提交；直指苹果硬件多请求并发的吞吐瓶颈，同时坦承小稠密模型、Vulkan、CUDA 及 M1–M4 上 llama.cpp 可能更快、内存占用更高。",
+    "insight": "本地推理选型按并发谱系取舍：单请求或 M1–M4 长上下文 llama.cpp 可能仍领先，高并发共享服务（多 agent 同用一台 Mac）才值得试新引擎；用 OpenAI 兼容接口降低切换成本，并先验证 20 并发以上的准确率与内存（作者承认默认 8 槽之外准确率会掉）。",
+    "image": "images/2026-12-28/oy-ai-konyok.jpg"
+  },
+  {
+    "rank": 5,
+    "repo": "EynaExp/reva",
+    "url": "https://github.com/EynaExp/reva",
+    "stars": 198,
+    "trend": "2026-12-24 建仓，4 天内 198★，12-26 有提交",
+    "what": "REVA（Reverse Anything）：自托管的逆向分析工作台，上传二进制、固件或安装包后在无网络、无宿主挂载的每文件 Docker 沙箱里跑真实 RE 工具，由 AI 分析员通过 REA MCP 工具链调用反编译、反汇编、交叉引用、字符串、加解密、SBOM、脱壳与模拟，结论映射到 MITRE ATT&CK，可导出 JSON/Markdown/SARIF。",
+    "why": "2026-12-24 建仓，4 天内 198★、31 fork，MIT，12-26 仍有提交；把 AI agent、隔离沙箱、MCP 工具与证据引用组合成完整逆向工作台，并带本地管理员、模型策略与审计日志。",
+    "insight": "给 agent 接高危分析工具时按这个模式做：每个任务独立无网络沙箱、工具走 MCP 白名单、模型每步给证据引用与不确定性说明、目标清单未验证不算完成；这类能力只用于自有或已授权样本，部署前把沙箱逃逸与样本外泄边界测清楚。",
+    "image": "images/2026-12-28/eynaexp-reva.jpg"
+  }
+]

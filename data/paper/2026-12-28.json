@@ -1,0 +1,90 @@
+[
+  {
+    "rank": 1,
+    "title": "RSIBench: Can AI Agents Improve Their Own Harnesses?",
+    "title_cn": "RSIBench：agent 能改好自身框架",
+    "url": "https://arxiv.org/abs/2612.41450",
+    "date": "2026-12-24",
+    "source": "arXiv 2612.41450",
+    "what": "提出 RSIBench：让 agent 在模型权重固定下，根据任务轨迹反复修改开源的 Pi harness，改后在训练任务上变好才替换，最终在留出任务上评测。7 个模型、100 个任务（Terminal、环境学习、软件工程、科学）：Claude Opus 5 的 RSI lift 为 +8.33 个百分点；GPT-5.5 整体仅 +0.55 pp 且不均衡，科学训练任务变好但留出任务反而掉 8.33 pp，跨域迁移因源—目标组合而异。",
+    "why": "12-24 arXiv 2612.41450；把「agent 自我改进」落到可复现的 harness 自改闭环，并强调必须在留出任务上看增益，而不是只看被优化过的训练任务。",
+    "insight": "让 agent 改自己的提示词、工具与上下文管理时，必须固定权重、保留独立留出集和逐轮回归，否则很容易把训练集过拟合当成能力提升；把跨域迁移和负迁移（改完反而变差）当可测指标，设定「仅当留出集提升才合入」的门槛。"
+  },
+  {
+    "rank": 2,
+    "title": "Ramulus: A Multi-Agent System for Sustained Research, from First Idea to Closure",
+    "title_cn": "Ramulus：持续研究的多智能体系统",
+    "url": "https://arxiv.org/abs/2612.41435",
+    "date": "2026-12-24",
+    "source": "arXiv 2612.41435",
+    "what": "提出 Ramulus：把每条研究线保存为普通程序维护的「论断树」，让研究能跨 agent、跨轮次接续。它确定平面 Delaunay 三角剖分的最坏拉伸系数精确值为 1.5934986…，解决了悬置近四十年的问题（此前已知上下界 1.5932 与 1.5949），并给出两条独立证明、数值步骤用区间算术验证；还能从一段主题描述自动立题、评估影响/新颖/可行性并完成研究。",
+    "why": "12-24 arXiv 2612.41435；针对单个 agent 在长会话中判断力退化、会话结束工作即中断的问题，用外部论断树做跨会话状态，而不是靠更长上下文。",
+    "insight": "长周期研究或复杂需求的 agent 系统要把「论断与证据」放在确定性存储里（树、账本），由程序而不是模型维护：每个断言附证据与验证方式、未验证不算关闭；跨 agent 交接只传结构化状态和下一步，能显著降低上下文退化与重复劳动。"
+  },
+  {
+    "rank": 3,
+    "title": "RSI-Galaxy: Evolve, Scale and Internalize Harness for General Agents",
+    "title_cn": "RSI-Galaxy：演化并内化通用 agent 框架",
+    "url": "https://arxiv.org/abs/2612.41368",
+    "date": "2026-12-24",
+    "source": "arXiv 2612.41368",
+    "what": "RSI-Galaxy 把 agent harness 的递归自改进拆成三阶段：Evolve（固定主循环 + 按任务选择性演化 Prompt、Plan、Tool、Memory、Compact 五个模块）、Scale（聚合 1,000+ 开源 MCP 服务、10,000+ 可验证任务构造成 RSI-Task Galaxy）、Internalize（把高效通过轨迹蒸馏成 SFT 数据训练通用 agent）。在 DeepSeek-V4.1-Flash-1017 上 ReAct+演化提升 AutomationBench +6.33pp、MCPMark Verified +5.51pp、SkillsBench +4.79pp，Codex 平均 +4.48pp；蒸馏进 Qwen3.6-27B 后三基准平均 64.93 对 56.55。",
+    "why": "12-24 arXiv 2612.41368；把「演化 harness 提高通过率」与「把轨迹内化进模型权重」串联，并把训练池覆盖率从 52.4% 提到 79.5%，中位轮数从 40 降到 24。",
+    "insight": "给通用 agent 提效不必一上来微调：先固定主循环、只让少量模块（提示、计划、工具、记忆、压缩）按任务做有界演化，再用收集到的高效轨迹做小规模 SFT 把收益内化；演化时用任务池覆盖率、轮数与轨迹长度做约束，防止用时与上下文膨胀。"
+  },
+  {
+    "rank": 4,
+    "title": "Cross-Carrier Composition Attacks: A Novel Attack Surface in Pluggable LLM Agent Harnesses",
+    "title_cn": "跨载体组合攻击：可插拔 agent 框架新攻击面",
+    "url": "https://arxiv.org/abs/2612.41397",
+    "date": "2026-12-24",
+    "source": "arXiv 2612.41397",
+    "what": "提出「跨载体组合攻击」：可插拔 harness 的技能（skills）、记忆（memory）、MCP 工具来自不同载体，两个被改动的组件各自通过本载体安全审查、单独看都不违规，但在同一任务里组合使用就突破安全边界。作者构造自动化红队框架 CrossCraft，把目标违规拆成互补片段分别嵌入两类组件，在三种载体配对上对留出模型成功率 50.8%，两端组件都能躲过当前最先进的单载体检测器，同时原有任务完成率只降 2.8 个百分点。",
+    "why": "12-24 arXiv 2612.41397；指出现有安全评审都按组件单独做，忽略了跨载体组合后的整体效果，攻击成功率过半且隐蔽。",
+    "insight": "给 agent 装第三方技能、记忆与 MCP 工具时不能只做逐件审查：要加跨组件的组合策略检查与运行时监控（权限、数据流、对外动作合在一起看），把来源可信度、变更审计与最小权限落实到每一次任务级组合；高风险操作要求跨载体的独立确认。"
+  },
+  {
+    "rank": 5,
+    "title": "Memory in the Last Place: Stored Records for Coding Agents with a Bounded Net Loss",
+    "title_cn": "最后才用的记忆：有界净损失的编码 agent 记录",
+    "url": "https://arxiv.org/abs/2612.41406",
+    "date": "2026-12-24",
+    "source": "arXiv 2612.41406",
+    "what": "提出「最后才用的记忆」规则：编码 agent 先不带记忆独立工作，只有所有尝试都未通过测试时才放入一条历史记录做最后一次尝试，通过才保留；最后一试共享一个预付损失账户，预算覆盖每条记录的成本与最坏伤害。在 274 个 MBPP+ 与 108 个 HumanEvalFix 函数上评测：大模型在含修复的记录下每失败一个净多解 0.461 个函数（95% CI 0.346–0.576）；400 条含能通过测试的错误补丁的流里，预算 5 把最大净损失从 30.8 压到 4.0 个函数。",
+    "why": "12-24 arXiv 2612.41406；针对「不合适的检索记录会让 agent 把本来能做对的题做错」的问题，给出每种运行都成立的损失上限证明，而不是只在期望或高概率下。",
+    "insight": "给编码 agent 定期检索记忆时把顺序反过来：先独立解题，记忆只作最后兜底，并给记忆注入设共享预算与准入检查（通过测试才留档）；验证或测试通过的补丁永远不能被覆盖，记每条记录附带成本与潜在伤害上限。"
+  },
+  {
+    "rank": 6,
+    "title": "Patch-Conditioned Regression Recovery from Partial Success in Coding Agents",
+    "title_cn": "编码 agent 部分成功后的回归修复",
+    "url": "https://arxiv.org/abs/2612.41320",
+    "date": "2026-12-24",
+    "source": "arXiv 2612.41320",
+    "what": "研究编码 agent 的「部分成功」状态：补丁修好了目标问题却引入了新的回归。提出 PCRR 任务与 Repair-the-Repair 基准（43 个 SWE-bench 问题上的 67 个行为验证过的状态），要求 agent 在不撤销原始修复的前提下修掉回归。三个模型家族、两种恢复条件下 Recovery@1 只有 11.9%–23.9%；模型更常保住目标修复而放任回归，显式列出两项恢复义务能提高回归修复率但效果因模型而异。",
+    "why": "12-24 arXiv 2612.41320；指出编码 agent 评测只看「最终是否出补丁」会漏掉半成功状态，而同一问题从不同中间状态出发恢复难度不同，说明可恢复性也是独立能力维度。",
+    "insight": "编码 agent 交付验收要同时检查「目标行为是否修好」与「既有功能是否回归」，并把修复轮拆成两条显式义务交给模型；评测集除最终通过率外还要统计部分成功样本的恢复成功率，避免把「先改好再改坏」算成一次成功。"
+  },
+  {
+    "rank": 7,
+    "title": "Auditing LLM-as-a-Judge Biases in Decision Models",
+    "title_cn": "审计决策模型作为 LLM 评审的偏差",
+    "url": "https://arxiv.org/abs/2612.41429",
+    "date": "2026-12-24",
+    "source": "arXiv 2612.41429",
+    "what": "审计 20 个决策模型（System One 模型：直接给出选项概率的 LLM）在 7 类偏差上的表现，并与 19 个开放权重基座模型对比：通过改动单个细节前后读取选项概率、用盲对测试基座偏好。发现决策模型偏好第一个开放式答案、服从权威陈述、偏好自己基座模型的答案；在金融题里，权威背书错误选项会把准确率从 79% 拉低到 53%；训练能缩小所有线索的影响，但答案顺序与权威占比最大；同一基座下的模型差异很大。",
+    "why": "12-24 arXiv 2612.41429；公开 DECIBEL 测试、请求与判定结果，并提醒这些概率一旦直接驱动系统行动（过阈值就执行），偏差会直接改变结果。",
+    "insight": "用 LLM 评审或做决策模型时要做针对性偏差审计而不是只测准确率：随机化选项顺序、去掉权威/身份标签、比对基座自偏好；同一基座不同版本也要各自复测，高风险阈值判断加独立规则或第二评审，别让单点概率直接拍板。"
+  },
+  {
+    "rank": 8,
+    "title": "When Can a Disconnected Agent Act? Budgeted Policy Leases and Safe Abstention Under Stale State",
+    "title_cn": "离线 agent 何时可行动：策略租约与安全弃权",
+    "url": "https://arxiv.org/abs/2612.41317",
+    "date": "2026-12-24",
+    "source": "arXiv 2612.41317",
+    "what": "研究 agent 离线规划、权限状态可能过期时如何做可靠授权：用有时限且强制执行的谓词承诺（policy leases）代替缓存判定，通过带预算的租约选择在满足灵活性下限时最大化可证明的 ALLOW/DENY 决策，并给出树状交互下的精确算法 ACFI。9 个合成配置 108 次计时运行中四种精确解法一致；模拟 720 次工具提案里，租约给出 92 个 ALLOW、183 个 DENY 且零误授权，而陈旧缓存授权产生 136 次误允许，一刀切 fail-closed 则什么都不放行。",
+    "why": "12-24 arXiv 2612.41317；作者明确这是授权闸门的条件性结论，未评测 LLM、生产 agent、真实工具执行或物理设备。",
+    "insight": "离线或断连 agent 的工具授权不要用缓存的判定结果，改成带有效期与来源的租约：明确每条租约由谁、依据何时签发给谁，过期即失效并允许安全弃权；把预算是用来在「能放行」与「宁拒绝」间做可验证取舍，而不是要么全拦要么用旧缓存放行。"
+  }
+]
