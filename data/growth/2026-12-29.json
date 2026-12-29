@@ -1,0 +1,57 @@
+[
+  {
+    "rank": 1,
+    "repo": "qybaihe/skyphone",
+    "url": "https://github.com/qybaihe/skyphone",
+    "stars": 1326,
+    "trend": "2026-12-20 建仓，9 天内 1,326★，12-28 有提交",
+    "what": "skyphone：单个 Rust 二进制的 CLI，把 Android 手机屏幕经 WebRTC 实时推给 ChatGPT Skydive 的 computer-use 引擎并执行语音或文字指令；Android 11+ 另有独立 APK，不接电脑也能跑。",
+    "why": "2026-12-20 建仓，9 天内 1,326★、197 fork，MIT，12-28 仍有提交；接的是 ChatGPT 的 Skydive 产品端点（需 Plus/Pro/ProMax 订阅，非官方保证），同时提供免登录的直接 MCP 设备工具（screenshot、tap、swipe、launch_app）。",
+    "insight": "手机 computer-use 按「ADB/屏幕串流 + 模型出动作」就能跑通，但 README 自己写明没有任何确认弹窗、应用白名单或速率限制，ADB 能投屏的都能被操作；接入前至少加人工确认与设备白名单，先在模拟器或备用机测试，导入的登录凭证要单独拷贝并支持登出。",
+    "image": "images/2026-12-29/qybaihe-skyphone.jpg"
+  },
+  {
+    "rank": 2,
+    "repo": "sherwinvishesh/bungee",
+    "url": "https://github.com/sherwinvishesh/bungee",
+    "stars": 694,
+    "trend": "2026-12-23 建仓，6 天内 694★，12-28 有提交",
+    "what": "Bungee：开源桌面 agent（macOS/Linux），按住按键说出整个任务，它读取当前窗口后在应用里点击输入；每一步先写进日志再执行，因此可按 Snap back 把任务还原；支持本机模型（Ollama/LM Studio）或自带 key 的云模型，Claude Code、Codex、Antigravity 也能通过它操作应用。",
+    "why": "2026-12-23 建仓，6 天内 694★、111 fork，Apache-2.0，12-28 仍有提交；README 给出自测：较强模型在真实屏幕完成 107/118 个任务、默认设置下较便宜模型 89 个，268 次运行 0 个有害步骤，另有 53 条不走模型的即时命令（中位 175ms）。",
+    "insight": "可撤销的桌面 agent = 动作前写日志 + 逆操作脚本：把每步记录成可回放的结构化日志，Snap back 只需按逆序执行；对发送、支付、删除等 18 种语言的危险动作强制先确认；把高频确定性命令做成不走模型的即时命令，能明显降低延迟与成本。",
+    "image": "images/2026-12-29/sherwinvishesh-bungee.jpg"
+  },
+  {
+    "rank": 3,
+    "repo": "OnlyTerp/TerpPilot",
+    "url": "https://github.com/OnlyTerp/TerpPilot",
+    "stars": 676,
+    "trend": "2026-12-22 建仓，7 天内 676★，12-29 有提交",
+    "what": "TerpPilot：Windows 开源语音助手，说出需求后它在后台回复、点击已打开应用与标签页里的真实按钮、在屏幕上画图，还能把活转交给其他 AI agent，鼠标仍归你；支持 Claude/ChatGPT 方案、API key 或本地模型，另有 macOS 版与 Linux 预览。",
+    "why": "2026-12-22 建仓，7 天内 676★、89 fork，Apache-2.0，12-29 仍有提交；边界写得很清楚：发送、发帖、购买、安装、删除必须先经你确认，并附各平台实测数据（含无 NVIDIA 显卡跑小模型的场景与耗时）。",
+    "insight": "本地语音 agent 的实用要点是不抢鼠标与可预算：后台执行把前台交互让给用户，个别必须真鼠标的操作临时借用后归还；把模型档位（订阅方案/API/本地小模型）对应的成本与磁盘占用写清楚，让用户按任务时长选模型，并明确哪些数据会离开本机。",
+    "image": "images/2026-12-29/onlyterp-terppilot.jpg"
+  },
+  {
+    "rank": 4,
+    "repo": "AliSharjeell/BUADive",
+    "url": "https://github.com/AliSharjeell/BUADive",
+    "stars": 630,
+    "trend": "2026-12-25 建仓，4 天内 630★，12-29 有提交",
+    "what": "BUA Dive：用 Rust 写的超快 computer-use agent（Windows/macOS/Linux），边说边做——话还没说完就能开始执行，中途可以改主意；按 Alt+Shift+Space 说话、Esc 停止；复用已有订阅（ChatGPT via Codex、Claude Code、Antigravity、Cursor、OpenCode、Grok、Kiro、Pi），不收额外订阅费。",
+    "why": "2026-12-25 建仓，4 天内 630★、96 fork，12-29 仍有提交；主打流式执行与自带订阅接入，README 附实时演示视频、模型指南与基准章节。",
+    "insight": "computer-use 的交互延迟可以拆开优化：语音先流式识别出前半句就启动常见动作（如打开应用），后续句子到达再更新意图；接入层复用用户已登录的多种 CLI 订阅而非自建计费，能把模型选择变成配置项；但要提醒用户它会消耗原有订阅的额度。",
+    "image": "images/2026-12-29/alisharjeell-buadive.jpg"
+  },
+  {
+    "rank": 5,
+    "repo": "alesha-pro/Tundra",
+    "url": "https://github.com/alesha-pro/Tundra",
+    "stars": 313,
+    "trend": "2026-12-26 建仓，3 天内 313★，12-28 有提交",
+    "what": "Tundra：面向 Ampere 架构显卡优先优化的 LLM 推理引擎（C++/CUDA），以 GGUF 模型为输入，支持 MoE 与视觉语言模型，提供 OpenAI 兼容接口，主题标注目标卡为 RTX 3090。",
+    "why": "2026-12-26 建仓，3 天内 313★、32 fork，MIT，12-28 仍有提交；在主流引擎争抢新卡优化时，专门针对 Ampere 消费级显卡做推理优化。",
+    "insight": "消费级显卡仍是本地推理主战场：只针对单一架构做深度优化比全卡种通用更容易短期出收益；如果本地推理服务还在用通用引擎，可以观察这类专用引擎在 GGUF + OpenAI 兼容接口上的实测，再决定是否值得为 RTX 3090 这类存量卡做适配。",
+    "image": "images/2026-12-29/alesha-pro-tundra.jpg"
+  }
+]

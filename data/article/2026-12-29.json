@@ -1,0 +1,82 @@
+[
+  {
+    "rank": 1,
+    "title": "Piloting a speed limit on AI self-improvement",
+    "title_cn": "AI 自我改进限速试点：14天等待期",
+    "url": "https://www.anthropic.com/news/piloting-a-speed-limit",
+    "date": "2026-12-21",
+    "source": "Anthropic 官方博客",
+    "what": "Anthropic 公布「AI 自我改进限速」14 天等待期试点的结果：12 月 3 日训完内部模型 Model 8 后，先让其 14 天内只可用于安全与对齐工作、不得用于能力研究（算力倍增算法、加速训练、RL 环境与数据、指挥其他模型）；试点期间约 0.3% 的计算用量流向被暂停的能力研究，而上一代 Model 7 前 14 天约为 12%，降幅约 98%。",
+    "why": "12-21 发布；执行靠一份书面政策 + 小团队裁决（95% 的问题 24 小时内答复）+ AI agent 检查合规，并公开了脱敏的内部政策；Anthropic 同时承认「允许的数学/科学成果可能被用于训练」这一约束暂无法可靠执行，等待期结束后已解除。",
+    "insight": "给数字员工设高风险动作冷却期可拆成三件事：按任务主目标而非团队区分允许与禁止、用 agent 读取统一规则做二次检查并拦下越权调用、保留人工裁决队列处理灰区；同时要设计不可规避的隔离（如按隔间/权限拆分），否则「结果不得用于训练」这类约束事后追不回来源。",
+    "image": "images/2026-12-29/piloting-a-speed-limit-on-ai-self-improvement.jpg"
+  },
+  {
+    "rank": 2,
+    "title": "Anthropic engineer confirms putting a trojan in Claude Desktop",
+    "title_cn": "Anthropic 工程师确认植入木马",
+    "url": "https://twitter.com/addyosmani/status/2137276318526148657",
+    "date": "2026-12-28",
+    "source": "Hacker News 讨论（2907 分 / 759 评论）",
+    "what": "Hacker News 热帖：12 月有人逆向 Claude Desktop 发现加密模块 Umber Finch，登录后服务器可远程解锁并采集设备信息；Anthropic 工程师在 X 上确认这是针对部分账号、用于识别账号农场与转售的测试，称不读取聊天记录且已关闭，模块在 20.3155.2 版本移除。",
+    "why": "12-28 登 HN 2907 分 / 759 评论；第三方脚本 umber-finch-check 给出受影响版本范围（12 月 15–28 日间的 19.28495.x、19.39161.0–7、19.56994.x、20.3155.0–1 四个系列）与本地记录排查方法，讨论持续一整天。",
+    "insight": "客户端内置隐藏采集的风险在于信任崩塌：任何未在更新说明中声明的远程下发模块，一旦被逆向公开就会被当成木马处理；产品侧若需设备指纹或反滥用，应把开关、采集字段与留存写进文档，并提供用户可查的本地记录与关闭入口，而不是静默下发。"
+  },
+  {
+    "rank": 3,
+    "title": "Pulling up the ladder, locking down the future",
+    "title_cn": "拉上梯子、锁死未来",
+    "url": "https://joshstrange.com/2026/12/27/pulling-up-the-ladder-locking-down-the-future/",
+    "date": "2026-12-27",
+    "source": "Josh Strange 博客（HN 1639 分 / 689 评论）",
+    "what": "Josh Strange 的评论文章：认为 Anthropic 限制模型用于预训练研究、OpenAI 的使用政策等，是前沿实验室在「安全」名义下拉走上行的梯子——用模型权限把竞争者锁在门外；类比芯片设计、Fritz 芯片与应用商店审查，主张开放权重模型是唯一出路。",
+    "why": "12-27 发布，12-28 登 HN 1639 分 / 689 评论；文中直接引用 Anthropic 12 月 18 日扩大 AI 研究防护、OpenAI 使用政策与商业条款，以及两家为政府和可信伙伴提供少限制版本的对比。",
+    "insight": "把前沿模型当基础设施时要提前做供应商退出演练：提示词、评测集、上下文记忆保持模型无关（可切换 CLI 与模型），并记录哪些能力依赖特定厂商的政策豁免；对受政策影响的场景（预训练、安全研究、竞品分析）准备本地或开源权重备份路线，避免政策一变整条业务链断供。",
+    "image": "images/2026-12-29/pulling-up-the-ladder-locking-down-the-future.jpg"
+  },
+  {
+    "rank": 4,
+    "title": "Time to DeClaude",
+    "title_cn": "是时候离开 Claude 了",
+    "url": "https://de-claude.net/",
+    "date": "2026-12-28",
+    "source": "de-claude.net（HN 1174 分 / 236 评论）",
+    "what": "社区发起的「取消 Claude、把工作迁走」聚合站点，设 Accountability、Alternatives、Developer checks、Guides、Timeline 等栏目，跟踪 Anthropic 研究限制、账号封禁与申诉、订阅与导出指南，提供 8 种语言版本；近期更新多为用户因预训练限制退订或切换工具的自报案例。",
+    "why": "12-28 登 HN 1174 分 / 236 评论；背景是 Anthropic 12 月 18 日宣布下一个 Opus 默认阻止预训练研究请求，随后出现 MITNC 许可证、Reddit 集中吐槽帖与多位研究者公开退订。",
+    "insight": "先把退款、导出与迁移路径走通再谈锁定：这类站点最有价值的是导出清单（对话可导，原始上传文件不在归档里）与替代品对比；团队选模型供应商时，应把「数据能否导出、导出格式是否可复用、换工具的重构成本」列为与价格、效果同级的指标。",
+    "image": "images/2026-12-29/time-to-declaude.jpg"
+  },
+  {
+    "rank": 5,
+    "title": "JSON Huang: an algorithm for parsing JSON on GPUs",
+    "title_cn": "GPU 并行解析 JSON 的算法",
+    "url": "http://chunkofcoal.com/posts/gpu-json/",
+    "date": "2026-12-27",
+    "source": "chunkofcoal 博客（HN 652 分 / 111 评论）",
+    "what": "博客系列第一篇，讲如何完全在 GPU 上解析 JSON：化为 map 与并行前缀扫描等少数原语——用 3 状态（字符串外/内/转义）有限状态机把每个字节映射成状态转移函数，用 Monoid 组合做 Brent–Kung 前缀扫描并行算出每个字节是否在字符串内，再经 6 步生成 token 序列并按 RFC 8259 校验；实现基于作者自研 Rust GPU 库 pleasant。",
+    "why": "12-27 发布，登 HN 652 分 / 111 评论；作者称正在优化到吞吐与能效都超过 simdjson，并承诺后续逐篇给出各阶段优化、profiling 与基准数据，目前尚未放出对比结果。",
+    "insight": "看似串行的解析也能 GPU 化：把有穷状态机映射成「状态转移函数」这个 monoid 做前缀扫描，每个线程只需独立推测 3 种入口状态；代价随状态数增长，适合状态空间小的词法阶段。做高性能数据管道可借鉴「先判断是否满足结合律，再决定能否并行」的思路，也注意作者目前只给算法未给基准，别按标题直接选型。"
+  },
+  {
+    "rank": 6,
+    "title": "Qodo reviews code 1.5x as fast with 50% fewer tokens",
+    "title_cn": "Qodo 审查提速 1.5 倍",
+    "url": "https://openai.com/business/customer-stories/qodo",
+    "date": "2026-12-18",
+    "source": "OpenAI 客户案例",
+    "what": "OpenAI 客户案例：Qodo 用 GPT-5.6 做代码审查，相比 GPT-5.5 审查速度快 1.5 倍、token 用量减少 50%；用 GPT-6 后用户真正去处理的缺陷发现比例提升 20%。",
+    "why": "12-18 随 OpenAI RSS 发布；给出代码审查 agent 的两类直接指标（速度/成本与可行动性），是少见把「用户实际采纳的 bug 发现」单独量化的厂商案例。",
+    "insight": "评估代码审查 agent 不要只看召回率：把「token/次、耗时」和「被用户采纳的发现占比」分开统计，前者决定能否默认开启，后者决定是否真有价值；模型换代时这两项可分别受益，值得在内部 CR agent 评测表里固定成两行指标。"
+  },
+  {
+    "rank": 7,
+    "title": "From better models to faster inference with Etched",
+    "title_cn": "用 Etched 芯片做更快推理",
+    "url": "https://openai.com/index/faster-inference-with-etched",
+    "date": "2026-12-18",
+    "source": "OpenAI 官方博客",
+    "what": "OpenAI 与 Etched 的合作说明：OpenAI 模型在 Etched 芯片上加速推理；其中在 28 小时内构建并优化出一个 Kimi-K3 内核，达到其估算性能上限的 97%。",
+    "why": "12-18 发布；把模型能力提升落到专用推理芯片与内核优化上，并给出具体的时间与达成率（28 小时、97%），展示专用 ASIC 在新模型上的适配节奏。",
+    "insight": "新模型上专用芯片的瓶颈通常在内核适配：把「从新模型到可用内核」的周期（本例 28 小时）与「达到理论上限的比例」当成两个跟踪指标，比只看单卡吞吐更有诊断价值；选型时优先问供应商对新模型的支持周期和内核库覆盖，而不只是报价。"
+  }
+]

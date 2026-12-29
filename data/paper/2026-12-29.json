@@ -1,0 +1,90 @@
+[
+  {
+    "rank": 1,
+    "title": "Looped Weight-Space Programming: LLM-Written Transformers for Long Algorithmic Reasoning",
+    "title_cn": "循环权重编程：LLM 写出的变换器",
+    "url": "https://arxiv.org/abs/2612.41432",
+    "date": "2026-12-24",
+    "source": "arXiv 2612.41432",
+    "what": "提出 looped weight-space programming：让 LLM 把算法的单步写成 transformer 块的权重，再用循环结构按输入长度重复该块。在 Maze-Hard 上，20K 权重的手写 transformer 解对 100% 测试迷宫，而同架构梯度下降训练解对 0%（16 倍加宽、更多算力仍 0%）；因循环的是确定性单步，可泛化到 100,000×100,000 迷宫，同样做法用于另外 8 个基准达到 100%，每个只花 1–37 美元 token。",
+    "why": "12-24 arXiv 2612.41432；把 LLM 的角色从「用文本解释算法」换成「把一步写进权重 + 循环执行」，与学习型权重形成对照：写出来的权重能外推到未见规模，训练出来的反而不能。",
+    "insight": "agent 的长算法任务不必全交给上下文推理：把可循环的确定性步骤编译成权重或程序、让 LLM 只写一次并用循环执行，能压低长度外推成本；同时这提示评测训练方法时要拿「手写/生成式权重」当对照组，否则分不清瓶颈在优化器还是在架构。"
+  },
+  {
+    "rank": 2,
+    "title": "RUA-R1: Scaling Reinforcement Learning across Heterogeneous Simulators for Robot-Use Agents",
+    "title_cn": "RUA-R1：跨异构模拟器扩展强化学习",
+    "url": "https://arxiv.org/abs/2612.41437",
+    "date": "2026-12-24",
+    "source": "arXiv 2612.41437",
+    "what": "RUA-R1：从 Qwen3.8-27B 出发、只用在线强化学习、跨 13,890 个场景（7 个模拟器、5 个物理引擎、10 种机器人本体）训练的通才机器人操作 agent；配套 RUA-Harness 做跨本体探索（3D 几何感知、动作分块、共享坐标系）、RUA-Infra 处理 20 倍回合时长偏斜的异步调度，DAGPO 把异步优化与渐进前沿课程配对。",
+    "why": "12-24 arXiv 2612.41437；核心发现是模拟器多样性改变物理泛化随经验扩展的斜率：固定更新预算下训练更多模拟器提升样本效率与迁移，固定域内做多了会平台期，扩大覆盖面加前沿采样才能持续提升。",
+    "insight": "训练通用 agent 时环境多样性比在单一环境刷更多回合更值钱：固定算力预算下优先扩覆盖（多引擎/多本体/多扰动），用异步调度处理任务时长差异；把前沿采样当课程策略，持续往当前最难的场景倾斜。"
+  },
+  {
+    "rank": 3,
+    "title": "WAM Beats VLA on Most Tasks in a Controlled Comparison",
+    "title_cn": "受控对比显示 WAM 多数任务胜过 VLA",
+    "url": "https://arxiv.org/abs/2612.41454",
+    "date": "2026-12-24",
+    "source": "arXiv 2612.41454",
+    "what": "一次受控对比：用规模相当的两个预训练骨干（Qwen3-VL-8B 与 Wan2.2-TI2V-5B 加冻结的 5.7B UMT5-XXL 文本编码器），各配同结构、独立训练的 638M 参数流匹配动作专家，得到 Q-VLA 与 W-WAM，在相同机器人演示与训练计划下比较。W-WAM 在 LIBERO、RoboTwin、RoboCasa 共 114 个任务中赢 62 个、平 20 个，三个基准总体成功率都更高；扰动下 LIBERO-Plus 赢 29/40、LIBERO-Pro 赢 32/40，真实任务标准试验 78% 对 72%。",
+    "why": "12-24 arXiv 2612.41454；以往 VLA 与 WAM 的比较混入了骨干、动作专家和数据差异，这次把变量压到只剩「是否世界动作模型」，且数据显示数据越多差距越大（RoboCasa 演示翻倍后 W-WAM 从 60.25% 升到 64.92%，Q-VLA 从 57.25% 反降）。",
+    "insight": "选具身操作模型路线别只看单篇榜单：同等骨干与数据下世界动作模型在多数任务和扰动下更稳，且随数据规模优势扩大；工程上先按「同一骨干 + 独立动作专家」搭可控基线复现，再决定是否投入 WAM 路线，并把扰动测试纳入验收。"
+  },
+  {
+    "rank": 4,
+    "title": "MO-GEPA: Pareto-Aware Multi-Objective Search in Reflective Text Evolution",
+    "title_cn": "MO-GEPA：反思式文本进化的帕累托搜索",
+    "url": "https://arxiv.org/abs/2612.41428",
+    "date": "2026-12-24",
+    "source": "arXiv 2612.41428",
+    "what": "MO-GEPA：在 GEPA 的反思式提示词优化上加入帕累托感知的候选选择与多样性归档，寻找准确率—推理成本之间不同的权衡；与靠模板交叉/改写的 MO-CAPO 不同，变异由对执行反馈的反思生成。在 3 个任务、2 个开源权重模型上，3 个变体在 6 个模型—数据集设置中的 5 个获得更好的 nR2 与超体积；多样性归档比完整候选前沿少留 36% 的提示词，却保住平均 99.2% 的训练集超体积。",
+    "why": "12-24 arXiv 2612.41428；把提示词优化从单目标准确率改成带成本的多目标，选「准确率—成本折中」的提示词在测试集上有 12/18 次保持非支配，而只按单点选的只有 7 次。",
+    "insight": "提示词与规则自动优化要同时优化成本和效果：维护一个按准确率—成本分层的候选归档，而不是只留最高分那个；上线时按业务成本预算从前沿上挑点，保留多样性避免过拟合，并用「测试集上仍非支配」检验选点是否稳健。"
+  },
+  {
+    "rank": 5,
+    "title": "NumericBridge: Mitigating Numerical Discrepancies in Existing GPU and NPU Stacks at Scale",
+    "title_cn": "NumericBridge：数值差异治理",
+    "url": "https://arxiv.org/abs/2612.41334",
+    "date": "2026-12-24",
+    "source": "arXiv 2612.41334",
+    "what": "NumericBridge：开源框架，用于诊断并缓解模型在 GPU 与 NPU 栈之间的数值差异（覆盖推理、SFT 和 RL）：给一句自然语言请求，agent 就能自动适配两侧环境、跑实验、定位原因、实现并验证修复，还能起草上游 PR；并建有社区共享案例库。截至 2026 年 12 月，社区记录了 1,109 个案例、677 个 issue、279 个已验证修复，向 21 个上游项目提交 45 个 PR/MR，其中 3 个已合并。",
+    "why": "12-24 arXiv 2612.41334；把「换芯片后结果对不上」这类跨栈排障做成 agent 可复用的流程与案例库，并给出规模数据（1,109 案例、279 修复、3 个合并）。",
+    "insight": "跨硬件迁移的数值排查可以标准化：把「环境适配→复现→定位→修复→回归→提 PR」固化成 agent 流程，并把每次结论沉淀为可检索案例；注意 45 个 PR 只合并了 3 个，自动化产出的修复仍需人工质量把关与上游评审周期。"
+  },
+  {
+    "rank": 6,
+    "title": "CADFlow: Evaluating Multimodal Agents on Productivity Tasks via Professional CAD Workflows",
+    "title_cn": "CADFlow：专业 CAD 工作流评测",
+    "url": "https://arxiv.org/abs/2612.41332",
+    "date": "2026-12-24",
+    "source": "arXiv 2612.41332",
+    "what": "CADFlow：面向专业 CAD 工作流的 benchmark，含 130 个覆盖机械设计、建筑、电路与 PCB 等五个领域的任务；每个任务配详细工程说明与多源材料（图纸、规格、已有原生 CAD 工程），要求在原生 CAD 环境里协调多个相互依赖的操作产出完整设计。评分把显式约束的程序化检查与独立 agent 检查结合，分别打功能正确性、工程质量、视觉质量。12 个前沿多模态模型中最强 agent 仅得 71.93/100，多数得分更低。",
+    "why": "12-24 arXiv 2612.41332；现有 CAD 基准多是简单零件与孤立操作，该工作把完整专业流程纳入评测，用程序化约束加 agent 检查分开打分，结果说明前沿模型离可靠完成专业工作流仍有明显差距。",
+    "insight": "评测专业型 agent 时单一总分掩盖差距：把功能正确性、工程质量、视觉质量分开，用程序化检查显式约束 + 独立 agent 检查开放式交付物，能区分「做出来了」和「做得对」；内部做设计类 agent 评测可照此拆三层评分，并把跨软件、跨依赖操作纳入任务设计。"
+  },
+  {
+    "rank": 7,
+    "title": "CDLM-Solver: Continuous Diffusion Language Models Can Generate One Thousand Tokens in 16 Steps",
+    "title_cn": "CDLM-Solver：16 步生成千词",
+    "url": "https://arxiv.org/abs/2612.41338",
+    "date": "2026-12-24",
+    "source": "arXiv 2612.41338",
+    "what": "提出 CDLM-Solver：面向连续扩散语言模型的免训练采样器。它通过外推模型预测的变化加强位置之间的反馈，并在模型仍犹豫的噪声区间集中做网络求值；在 LangFlow-OpenWebText 上仅 16 次函数求值（NFE）就生成 1024 token 段落，比 1024 步原生采样快 45 倍、生成困惑度减半以上，盲测 LLM 评估也更优。",
+    "why": "12-24 arXiv 2612.41338；针对扩散语言模型「逐位置看似合理但组合起来不兼容」的问题，只改采样器不改模型就大幅降低步骤数，是少见的在少步生成上同时兼顾速度与质量的结果。",
+    "insight": "对扩散类生成模型，瓶颈常在采样而非模型：用预测外推加强位置间依赖，把网络求值集中在模型犹豫的噪声区间，就能把步数从上千降到十几；做推理加速时先评估采样器与步数策略的收益，再决定是否值得重训模型。"
+  },
+  {
+    "rank": 8,
+    "title": "Finite Groups have no Nontrivial Periodic Automorphism Towers",
+    "title_cn": "有限群无非平凡周期自同构塔",
+    "url": "https://arxiv.org/abs/2612.41408",
+    "date": "2026-12-24",
+    "source": "arXiv 2612.41408",
+    "what": "证明有限群 G 的自同构塔 Aut^n(G) 不能周期（除非恒定）：若某个 n≥1 有 Aut^n(G)≅G，则必有 Aut(G)≅G，否定了 Simon Thomas 的问题；核心是两个 p-群不等式（初等阿贝尔秩不降、秩不增时某度量严格下降）。附录说明该论证由一个 AI agent 系统发现，并产出了该定理在 Lean 中的完整形式化证明。",
+    "why": "12-24 arXiv 2612.41408；这既是群论问题的否定回答，也是「AI agent 系统产出新数学结论 + 可机检 Lean 完整证明」的实例。",
+    "insight": "用 agent 做数学与形式化工作时，把「发现论证」与「Lean 形式化证明」绑定交付，比只给自然语言结论更可信也可复核；工程上应让 agent 的中间步骤都落成可检查的对象（引理、反例、形式化脚本），把最终产物交给机器验证而不是靠人工读稿。"
+  }
+]

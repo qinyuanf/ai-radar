@@ -1,0 +1,57 @@
+[
+  {
+    "rank": 1,
+    "repo": "harry0703/MoneyPrinterTurbo",
+    "url": "https://github.com/harry0703/MoneyPrinterTurbo",
+    "stars": 151178,
+    "trend": "+2,454 stars/18天（对比 2026-12-11）",
+    "what": "MoneyPrinterTurbo：一站式 AI 短视频生成工具，只需提供视频主题或关键词，即可自动生成视频脚本、匹配素材、生成字幕和背景音乐并合成高清短视频；提供 WebUI 与 API，成片由 FFmpeg 合成。",
+    "why": "15.12 万★、2.45 万 fork，MIT，12-28 仍有提交；相比 12-11 的 148,724★，18 天涨 2,454★。README 已挂 Kimi、火山引擎等多家大模型赞助，接入 K3.1 Pro 后可直接由模型撰写文案、提炼素材关键词并决定成片画面。",
+    "insight": "内容生产类 agent 值得借鉴的是可替换的流水线拆分：脚本→素材检索→字幕→TTS→合成，每一步都能单独换模型或供应商；把多供应商 API key 做成配置项而不是写死一家，能用涨价与接口变动兜底；合成层交给 FFmpeg 这类确定性工具，保证输出质量稳定。",
+    "image": "images/2026-12-29/harry0703-moneyprinterturbo.jpg"
+  },
+  {
+    "rank": 2,
+    "repo": "koala73/worldmonitor",
+    "url": "https://github.com/koala73/worldmonitor",
+    "stars": 96364,
+    "trend": "首日快照：总 96364★，12-28 有提交",
+    "what": "World Monitor：开源实时全球情报仪表盘，聚合带来源的新闻与 OSINT 源，以及冲突、航运、航空、市场、网络、气候等实时图层到一张地图；同时提供 REST API 和 MCP server，并带 Gemini CLI 扩展。",
+    "why": "9.64 万★、1.48 万 fork，AGPL-3.0，12-28 仍有提交；核心仪表盘免费无需注册，Pro 版 39.99 美元/月提供 AI 分析与定时摘要，MCP 免费账户每天 5 次、Pro 每天 50 次——「数据面板 + MCP 工具」的订阅分档形态已经成型。",
+    "insight": "做行业情报或监控类数字员工时照抄它的分层：确定性数据源层（公开 feed + 地图图层）不接 AI 也先可用，AI 摘要与告警放到增值层并按调用额度限流；对外把 MCP 当一等入口，但免费档只给缓存查询、付费档才给实时数据，避免接口被无限制调用拖垮成本。",
+    "image": "images/2026-12-29/koala73-worldmonitor.jpg"
+  },
+  {
+    "rank": 3,
+    "repo": "career-ops-hq/career-ops",
+    "url": "https://github.com/career-ops-hq/career-ops",
+    "stars": 91367,
+    "trend": "+3,077 stars/15天（对比 2026-12-14）",
+    "what": "career-ops：开源 AI 求职 agent，维护「谁在招人」的共享职位地图（来自数万家公司数百万条职位），按简历给每个职位打 1–5 分，定制 ATS 友好的简历与求职信、准备面试并跟踪投递，最后一步 Submit 由你按；在 Claude Code、Codex 等 AI CLI 里本地运行。",
+    "why": "9.14 万★、1.65 万 fork，MIT，12-28 仍有提交；相比 12-14 的 88,290★，15 天涨 3,077★。以 claude-code-plugin、agent-skills、gemini-cli-extension、MCP 多种形态分发，说明垂直领域 agent 正以插件形式替代独立 SaaS。",
+    "insight": "垂直 agent 的落地模板：确定性数据抓取与匹配打分放在本地脚本，LLM 只负责打分解释与文书生成，关键写操作交还人工确认；以 Agent Skill/插件形式分发可跨 Claude Code、Codex 等宿主运行，不绑死单一模型，同时把评分标准与跟踪记录做成结构化产物便于复核。",
+    "image": "images/2026-12-29/career-ops-hq-career-ops.jpg"
+  },
+  {
+    "rank": 4,
+    "repo": "lobehub/lobehub",
+    "url": "https://github.com/lobehub/lobehub",
+    "stars": 86993,
+    "trend": "+621 stars/26天（对比 2026-12-03）",
+    "what": "LobeHub：把「超级 agent」拉进团队现有聊天工具的开放平台，agent 主动承担工作并按周迭代；仓库标注 agent 协作、agent-harness、skills、MCP、proactive-agent、task-management 等主题。",
+    "why": "8.70 万★、1.65 万 fork，12-29 仍有提交；相比 12-03 的 86,372★，26 天涨 621★；定位从「agent 框架」转向「团队里的超级 agent」，强调主动认领任务与持续评估。",
+    "insight": "把 agent 定位成团队成员而不是聊天机器人，要补的是任务归属、协作与评估闭环：给每个 agent 明确职责与技能集，让它主动认领任务并接受周期评估；接入团队现有聊天工具而非新开入口能显著降低使用门槛，可作为内部数字员工的交付形态参考。",
+    "image": "images/2026-12-29/lobehub-lobehub.jpg"
+  },
+  {
+    "rank": 5,
+    "repo": "unslothai/unsloth",
+    "url": "https://github.com/unslothai/unsloth",
+    "stars": 85622,
+    "trend": "首日快照：总 85622★，12-29 有提交",
+    "what": "Unsloth：本地运行与训练大模型、扩散模型的工具链，支持 GGUF、MLX、Qwen4、DeepSeek-V4.1、Gemma 4、FLUX 等；当前 README 主推跨 Windows/macOS/Linux 的原生桌面应用 Unsloth Desktop，也提供 Docker 与命令行安装。",
+    "why": "8.56 万★、8,034 fork，Apache-2.0，12-29 仍有提交；README 自称是首个能运行和训练模型的桌面应用，入口从 Python 库扩展到桌面端、Docker、安装脚本。",
+    "insight": "本地模型工具的竞争点正从「省显存微调」转向「交付可用客户端」：把安装、驱动、模型下载和硬件适配收进原生应用，才能覆盖非 Python 用户；内部要做本地推理或微调时，先评估桌面版能否直接满足合规与数据不出机要求，再决定是否自建。",
+    "image": "images/2026-12-29/unslothai-unsloth.jpg"
+  }
+]
