@@ -1,0 +1,57 @@
+[
+  {
+    "rank": 1,
+    "repo": "OpenMontageInc/OpenMontage",
+    "url": "https://github.com/OpenMontageInc/OpenMontage",
+    "stars": 91904,
+    "trend": "+6,783 stars/27天（对比 2026-12-03）",
+    "what": "OpenMontage：开源的 agentic 视频制作系统，用自然语言描述需求，由 AI 编程助手完成调研、脚本、素材生成、配音、剪辑与最终渲染；可从 YouTube 参考视频起步，也提供桌面版 Studio 应用。",
+    "why": "9.19 万★、1.26 万 fork，AGPL-3.0，12-28 仍有提交；相比 12-03 的 85,121★，27 天涨 6,783★。README 每条示例视频都附完整提示词、流水线与成本，可自行复现。",
+    "insight": "把重资产的创作流程拆成 agent 可调用的确定性步骤（脚本→素材→配音→剪辑→渲染），并公开 prompt/pipeline/cost 三元组，是专业 agent 产品建立可信度的关键；对外交付时附流水线与成本单，比只给成片更能形成复利。",
+    "image": "images/2026-12-30/openmontageinc-openmontage.jpg"
+  },
+  {
+    "rank": 2,
+    "repo": "HKUDS/nanobot",
+    "url": "https://github.com/HKUDS/nanobot",
+    "stars": 51081,
+    "trend": "+341 stars/16天（对比 2026-12-14）",
+    "what": "nanobot：自托管的轻量 AI agent 工作区，单个 Python 网关加自研 WebUI，可从浏览器、终端或常用聊天应用并行对话和干活；安装包内置 WebUI 与终端 UI，要求 Python 3.11+。",
+    "why": "5.11 万★、8,869 fork，MIT，12-29 仍有提交；相比 12-14 的 50,740★，16 天涨 341★。一个网关收敛多入口、不依赖重型桌面运行时的形态继续吸引自托管用户。",
+    "insight": "数字员工做多入口交付时，核心是让 Web、终端、IM 共用同一网关、会话与工具集，避免每个入口重做一遍逻辑；把前端与 CLI 直接打进安装包、去掉构建步骤，能明显降低团队自托管的部署成本。",
+    "image": "images/2026-12-30/hkuds-nanobot.jpg"
+  },
+  {
+    "rank": 3,
+    "repo": "zhayujie/CowAgent",
+    "url": "https://github.com/zhayujie/CowAgent",
+    "stars": 48589,
+    "trend": "+258 stars/16天（对比 2026-12-14）",
+    "what": "CowAgent：开源个人 AI 助手与 Agent Harness，能规划任务、调用工具与技能；支持多智能体团队（各有角色、模型、技能、知识）、三层记忆（上下文→每日→核心）与 Markdown 知识 wiki，数据本地存储并跨设备同步。",
+    "why": "4.86 万★、1.05 万 fork，MIT，12-29 仍有提交；相比 12-14 的 48,331★，16 天涨 258★。README 主打多模型、多渠道、多智能体与自进化，外部 Claude Code、Codex 也能加入团队。",
+    "insight": "记忆分三层并配蒸馏与关键词+向量混合检索，是数字员工长期记忆可借鉴的结构：短期上下文、每日摘要、核心长期画像分开存分开取；任务后台化、定时化并设关键步骤审批点写进 harness，才能脱离对话窗口持续工作。",
+    "image": "images/2026-12-30/zhayujie-cowagent.jpg"
+  },
+  {
+    "rank": 4,
+    "repo": "Tencent/WeKnora",
+    "url": "https://github.com/Tencent/WeKnora",
+    "stars": 40249,
+    "trend": "首日快照：总 40249★，12-29 有提交",
+    "what": "WeKnora：腾讯开源的企业知识框架，同一知识底座同时提供文档 RAG 检索、多步任务 agent 与 wiki 知识整理；agent 技能来自 ClawHub/SkillHub/Git/ZIP，在会话持久的 Docker/E2B/Cube 沙箱里运行，旁配交互终端与图形桌面。",
+    "why": "4.02 万★、5,809 fork，MIT，12-29 仍有提交；当前版本 v0.9.3，还提供 Chrome 扩展与 ClawHub 技能包，是把问答、动手、知识维护打通的完整开源形态。",
+    "insight": "企业知识类数字员工别把检索、任务执行、知识维护拆成三套系统：同一知识底座加会话持久沙箱再加可安装技能，是打通问答与操作的现成参考；沙箱按会话持久化意味着长任务可续跑，但也要按会话隔离权限与数据。",
+    "image": "images/2026-12-30/tencent-weknora.jpg"
+  },
+  {
+    "rank": 5,
+    "repo": "NVIDIA/SkillSpector",
+    "url": "https://github.com/NVIDIA/SkillSpector",
+    "stars": 31153,
+    "trend": "首日快照：总 31153★，12-29 有提交",
+    "what": "SkillSpector：NVIDIA 开源的 AI agent 技能安全扫描器，安装前检测 Claude Code、Codex CLI、MCP 技能里的漏洞、恶意模式、提示注入、数据外泄与供应链风险；是 NVIDIA Verified Skills 流水线的一部分，配套论文 arXiv 2612.38115。",
+    "why": "3.12 万★、2,872 fork，Apache-2.0，12-29 仍有提交；README 称在 31,132 个技能的分析样本中，26.1% 含漏洞、5.2% 疑似有恶意意图。",
+    "insight": "给数字员工装第三方 skill 前应有固定门禁：先静态扫描提示注入、外泄与供应链风险再决定安装；把这类扫描器放进 CI，对自研技能建立白名单与签名，避免装技能等于给 agent 装后门。",
+    "image": "images/2026-12-30/nvidia-skillspector.jpg"
+  }
+]

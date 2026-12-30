@@ -1,0 +1,57 @@
+[
+  {
+    "rank": 1,
+    "repo": "context-dot-dev/blood-browser",
+    "url": "https://github.com/context-dot-dev/blood-browser",
+    "stars": 4969,
+    "trend": "2026-12-25 建仓，5 天内 4,969★，12-29 有提交",
+    "what": "blood-browser：用 Blood 语言从零编写的无头浏览器，单个 26 MB 文件、不含 Chromium；可输出渲染后的 HTML/文本/截图/PDF，兼容现有 Playwright、Puppeteer、Selenium 脚本，并内置 MCP server 供 Claude Code、Codex、Cursor 使用。",
+    "why": "12-25 建仓，5 天内 4,969★、373 fork，MIT；README 实测 933 页爬取占用 29 MB 内存对比 headless Chromium 的 1,011 MB（省 34 倍），耗时 3.8 秒对 14.5 秒，安装包体积 26 MB 对 273 MB。",
+    "insight": "agent 浏览器的成本大头常是 Chromium 的内存与镜像体积：单文件 26 MB 加低内存爬取能大幅提高单机并发 agent 密度；兼容既有脚本并内置 MCP，迁移代价低，但要评估自研引擎与 Blood 语言的成熟度风险。",
+    "image": "images/2026-12-30/context-dot-dev-blood-browser.jpg"
+  },
+  {
+    "rank": 2,
+    "repo": "andrew-babo/gflow4ai",
+    "url": "https://github.com/andrew-babo/gflow4ai",
+    "stars": 2071,
+    "trend": "2026-12-29 建仓，1 天内 2,071★，12-29 有提交",
+    "what": "GFlow4AI：Windows 开源应用，把用户自己的 Google Flow 账号变成图像与视频创作队列，让 Claude、ChatGPT、Cursor 或任意 MCP/REST agent 提交提示词；队列跨重启持久化，由真实 Chrome 执行并下载素材到本地库，提供 14 个 MCP 工具。",
+    "why": "12-29 建仓当天 2,071★、42 fork，MIT，README 标注 700+ 测试；同时明示非 Google 官方产品、需遵守 Google 条款，自动化使用可能被限制账号。",
+    "insight": "把没有公开 API 的厂商产品包装成「队列 + 浏览器自动化 + MCP 工具」是让 agent 用上外部生成能力的捷径，但账号风控是硬约束：队列要支持并发控制与失败退避、隔离账号配置，并把合规与封号风险写进上手文档。",
+    "image": "images/2026-12-30/andrew-babo-gflow4ai.jpg"
+  },
+  {
+    "rank": 3,
+    "repo": "abedelez/assemblium",
+    "url": "https://github.com/abedelez/assemblium",
+    "stars": 406,
+    "trend": "2026-12-27 建仓，3 天内 406★，12-28 有提交",
+    "what": "Assemblium：纯 x86-64 NASM 汇编编写的现代网页与 AI-agent 浏览器，单个 896.9 KB 可执行文件、零外部依赖；支持 H2/H3、CSS Grid/Flexbox、SVG、WASM JIT 与 WebGPU，内置给 agent 用的无障碍引用树与 Set-of-Mark 编号截图。",
+    "why": "12-27 建仓，3 天内 406★、17 fork，MIT；README 与 headless Chrome 158 同机实测：冷启动 0.21 ms 对 31.35 ms，1,000 页爬取 1.27 秒对 23.53 秒，16 GB 内存可并发约 3,640 个隔离实例对 89 个；同时也承认热态 WASM 比 Chrome 慢 6.2 倍。",
+    "insight": "极端轻量浏览器能支撑大规模并发 agent（单实例约 4.5 MB），且原生输出 token 友好的可访问树与编号截图，给 computer-use 场景同时省内存与 token；但自研引擎的兼容性与 JS 性能有取舍，更适合抓取与结构化提取，不适合作为复杂前端的主渲染。",
+    "image": "images/2026-12-30/abedelez-assemblium.jpg"
+  },
+  {
+    "rank": 4,
+    "repo": "anycua/kalino",
+    "url": "https://github.com/anycua/kalino",
+    "stars": 319,
+    "trend": "2026-12-21 建仓，9 天内 319★，12-28 有提交",
+    "what": "Kalino：开源桌面语音 agent（对标 OpenAI Skydive），说出任务后由它点击、输入、打开应用；0.2.0 起用 Rust 重写并支持 Windows，单个程序内含桌面 agent 与语音识别，可选 ChatGPT 订阅、API key 或自建服务，支持 Linux X11、macOS 15+ Apple silicon、Windows x64。",
+    "why": "12-21 建仓，9 天内 319★、29 fork，Apache-2.0；12-23 至 12-28 连发 0.2.0–0.2.2 三个版本，自报在 SkyBench 的开源 Skydive 替代品中 macOS 与 Linux 均排第一。",
+    "insight": "桌面 computer-use 已进入「语音驱动 + 本地可换模型」阶段：把语音识别与执行放在同一程序、模型可走订阅/API/自建三条路，避免绑定单一供应商；自报榜单由团队自选、需自行复测再采信。",
+    "image": "images/2026-12-30/anycua-kalino.jpg"
+  },
+  {
+    "rank": 5,
+    "repo": "abdelrahmanwesamgad/agentaudit",
+    "url": "https://github.com/abdelrahmanwesamgad/agentaudit",
+    "stars": 264,
+    "trend": "2026-12-21 建仓，9 天内 264★，12-29 有提交",
+    "what": "agentaudit：在 VS Code、Cursor 或 AI coding agent 里打开仓库前先跑的静态审计工具（Rust，无第三方依赖）；读取仓库里的自动运行任务、hooks、MCP 服务器与 agent 权限配置并解释其行为，从不执行任何东西，也会检查本地配置里的暴露密钥、放行全部权限的规则与未固定版本的 MCP 服务器。",
+    "why": "12-21 建仓，9 天内 264★、23 fork；README 引用其自身研究：287 个配置了「打开文件夹即运行」任务的公开仓库中，51 个用伪装成字体的脚本在打开并信任文件夹时执行。",
+    "insight": "「克隆即信任」是 AI coding agent 的新攻击面：把启动任务、Git hooks、MCP 配置纳入仓库准入扫描并设为 CI 必过项（有高危发现即失败），再用容器或沙箱打开陌生仓库，比出事后排查便宜得多。",
+    "image": "images/2026-12-30/abdelrahmanwesamgad-agentaudit.jpg"
+  }
+]

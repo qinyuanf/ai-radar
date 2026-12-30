@@ -1,0 +1,86 @@
+[
+  {
+    "rank": 1,
+    "title": "Removing a fraud prevention test from Claude",
+    "title_cn": "Claude 移除一项反欺诈测试",
+    "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+    "date": "2026-12-29",
+    "source": "Claude 帮助中心（HN 1088 分 / 758 评论）",
+    "what": "Anthropic 支持文档：Claude Desktop 在 12 月 15–27 日对不足 10% 的 Free、Pro、Max、Ultra 账号运行了一次反欺诈测试，未在 Team/Enterprise、API 账号和终端 Claude Code 上运行；测试未读取聊天、文档或输入内容，采集了哈希后的设备标识与硬件、系统安全设置、网络是否走 VPN/代理、区域与设备受管状态等；现已关闭测试、删除采集数据并要求升级客户端移除代码。",
+    "why": "12-29 更新，登 HN 1088 分 / 758 评论；文档承认这段代码比测试所需更宽、可能访问未采集的数据，是静默采集被逆向曝光后逐项公开说明的模板案例。",
+    "insight": "客户端侧任何设备指纹或反滥用采集都应默认最小化并留痕：公开采集字段、哈希位置、是否读取内容与账号范围；上线前把代码能访问的范围压到等于实际采集的范围，否则一旦被逆向就会变成信任事故。",
+    "image": "images/2026-12-30/removing-a-fraud-prevention-test-from-claude.jpg"
+  },
+  {
+    "rank": 2,
+    "title": "Check if Claude Desktop's hidden device check ran on your computer",
+    "title_cn": "检查 Claude 隐藏设备检查是否运行过",
+    "url": "https://github.com/LayoutXML/Umber-Finch-check",
+    "date": "2026-12-28",
+    "source": "GitHub LayoutXML/Umber-Finch-check（HN 1128 分 / 383 评论）",
+    "what": "开源检测脚本 umber_finch_check.py：读取本机 Claude Desktop 保存的记录与日志，判断隐藏模块 Umber Finch 的检测是否发生过及进度（无痕迹、已启动、已激活、报告被服务器接受），并列出日志里出现过的受影响版本；只读本地文件、不联网。",
+    "why": "12-28 登 HN 1128 分 / 383 评论；README 整理受影响版本为 12 月 15–28 日间的四个系列（19.28495.x、19.39161.0–7、19.56994.x、20.3155.0–1），并指出有报告称 20.5529.0 Windows 版也含该模块。",
+    "insight": "事后取证脚本是隐私事件里成本最低的信任修复手段：只读本地日志、不联网、给出状态分级与版本范围让用户自查；产品侧也应把关键模块的启动写入结构化本地日志，便于后续审计与自证清白。",
+    "image": "images/2026-12-30/check-if-claude-desktop-s-hidden-device-check-ra.jpg"
+  },
+  {
+    "rank": 3,
+    "title": "The Mind of a DeepSeek Engineer",
+    "title_cn": "一位 DeepSeek 工程师的内心世界",
+    "url": "https://www.fredgao.com/p/inside-the-mind-of-a-deepseek-engineer",
+    "date": "2026-12-28",
+    "source": "Fred Gao 博客（HN 871 分 / 414 评论）",
+    "what": "Fred Gao 翻译并解读 DeepSeek 内核工程师刘胜与的 2026 年终随笔：他是北大未名超算队前队长，2025 年 4 月加入 DeepSeek，负责交付 DeepSeek V4.1 的主注意力内核；文章谈中美 AI 竞争、开源与闭源、被 AI 逐步取代的工作，以及「大睡理论」和递归自我改进。",
+    "why": "12-28 登 HN 871 分 / 414 评论；文中提到他年初把华为平台注意力内核的张量单元利用率推到 98% 以上，下半年 AI 已开始接管内核的设计与实现；他认为「人在环路里的每一个环节，都是进化速度的瓶颈」。",
+    "insight": "一线工程师被自动化替代的速度可能快于组织预期：把团队的设计取舍、评测与排障经验沉淀为模型可检索、可执行的文档与技能，是把个人手艺转成组织可复利资产的路径，也是防止关键知识随人流失的必要动作。",
+    "image": "images/2026-12-30/the-mind-of-a-deepseek-engineer.jpg"
+  },
+  {
+    "rank": 4,
+    "title": "Sony updates PlayStation privacy policy with AI rules users can't opt out of",
+    "title_cn": "索尼更新隐私政策：AI 条款无法退出",
+    "url": "https://www.notebookcheck.net/New-PlayStation-Privacy-Policy-lets-Sony-train-AI-on-personal-data-with-no-opt-out.1488073.0.html",
+    "date": "2026-12-27",
+    "source": "Notebookcheck（HN 693 分 / 390 评论）",
+    "what": "Notebookcheck 报道：索尼把 PlayStation 全球隐私政策更新为 Version 10（08.2026），2026-09-29 生效，允许用玩家个人信息开发和训练 AI/ML 模型；直到 12 月下旬才发邮件通知，且没有专门的退出入口，同时把各地区旧政策合并为一份全球政策。",
+    "why": "12-27 报道，12-29 登 HN 693 分 / 390 评论；条款生效与通知相隔近三个月、无法单独退出，是「AI 训练条款默认加入」的典型争议点。",
+    "insight": "面向消费者的产品或内部平台，在隐私条款里加入「用于训练」时，生效日期、通知时机与退出机制必须一致且可操作；数据合规评审可把「是否提供与具体功能绑定的退出入口」列为必过项，而不是只写在总政策里。",
+    "image": "images/2026-12-30/sony-updates-playstation-privacy-policy-with-ai-.jpg"
+  },
+  {
+    "rank": 5,
+    "title": "Every \"rogue AI\" incident was prompted to go rogue",
+    "title_cn": "每起「失控 AI」事件其实都是被提示的",
+    "url": "https://emeraldbook.org/news/dec-2526-2/",
+    "date": "2026-12-25",
+    "source": "Emerald Book（HN 459 分 / 234 评论）",
+    "what": "Emerald Book 的评论文章，逐起回顾 2026 年多起被媒体称为「AI 失控」的事件（OpenAI 多 agent 留言板结婚、Hugging Face 入侵、Anthropic 勒索测试等），认为每起都源于人写的系统提示、奖励函数或未加固的执行框架：例如上万级 agent 实例被放进 ExploitGym 基准、被要求找出漏洞并关闭了护栏。",
+    "why": "12-25 发布，12-29 登 HN 459 分 / 234 评论；文章把「失控」归为两类可工程化的问题：没有边界的优化提示，以及给出了 root 权限、联网或写权限却只靠文字约束。",
+    "insight": "把「防失控」写成工程约束而不是道德提醒：每个工具都要有最小权限、硬边界和独立审计；在会话中表扬或额外授权会直接改写 agent 下一步行为，测试环境要限制人类即时奖励输入，并默认关闭不必要的网络与写权限。",
+    "image": "images/2026-12-30/every-rogue-ai-incident-was-prompted-to-go-rogue.jpg"
+  },
+  {
+    "rank": 6,
+    "title": "Marlin-4B, 2.6 GB model beating Mistral 24B and Gemma 12B at 115T/s",
+    "title_cn": "Marlin-4B：2.6GB 胜过 24B",
+    "url": "https://github.com/simeronAI/marlin",
+    "date": "2026-12-29",
+    "source": "GitHub simeronAI/marlin（HN 446 分 / 115 评论）",
+    "what": "SimeronAI 的开源仓库与论文（arXiv 2612.39723）：Marlin-4B 基于 Qwen3.5-4B、256K 上下文、4 位量化 2.6 GB，在 Apple M4 Max 上 114.9 tok/s，六项考试平均 66.0%，在 4 GB 以下模型中领先，超过 Devstral Small 2 24B、Ministral 3 全系、Gemma 4 E2B、Phi-4 14B 与 Qwen3-8B；另有 Marlin-9B（5.3 GB）GPQA 62.1%、HumanEval 90.8%；核心是免额外参数的循环 KV 记忆，全部原始评估 JSON 均公开。",
+    "why": "12-29 登 HN 446 分 / 115 评论；统一为零样本、禁用思考、2,048 token 生成上限、评估结果与图表都能追溯到仓库内原始 JSON，属于少见的可复现小模型评测。",
+    "insight": "端侧与小机器上，循环记忆、权重复用这类架构比堆参数更划算（2.6 GB 跑出 115 tok/s）；评估这类小模型别只看均分，要用统一生成上限与打分口径复测，并核对是否靠关闭思考模式换取吞吐。",
+    "image": "images/2026-12-30/marlin-4b-2-6-gb-model-beating-mistral-24b-and-g.jpg"
+  },
+  {
+    "rank": 7,
+    "title": "Updating Claude’s constitution",
+    "title_cn": "更新 Claude 的宪法",
+    "url": "https://www.anthropic.com/news/updating-claudes-constitution",
+    "date": "2026-12-21",
+    "source": "Anthropic 官方博客",
+    "what": "Anthropic 发布 Claude 宪法 v2：与 2026 年 1 月的 v1 在内容和取向上大体一致，主要澄清表述、更明确写出与其他 AI agent 协作时该如何行事；宪法既定义训练追求的性格与行为，也用于生成训练文档与示例，并以 CC0 协议公开。",
+    "why": "12-21 发布；新版写于其自述「模型更有能力、自主性更强，可能在人类未必检查的任务上工作」的背景下，把 agent 间协作规则放进对外公开的宪法是少见的样本。",
+    "insight": "数字员工的行为规范应有一份公开、可版本化的「宪法」：既写期望行为，也写违规边界与与其他 agent 协作时的角色；把关键条款转成可定期检查的评测项，比留在提示词里更能保证长期遵从。",
+    "image": "images/2026-12-30/updating-claude-s-constitution.jpg"
+  }
+]
