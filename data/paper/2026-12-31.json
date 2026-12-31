@@ -1,0 +1,90 @@
+[
+  {
+    "rank": 1,
+    "title": "EchoCUA: Accelerating Computer-Use Agents with Lossless Speculation on Tokens and Screenshots",
+    "title_cn": "EchoCUA：无损推测加速电脑使用智能体",
+    "url": "https://arxiv.org/abs/2612.47105",
+    "date": "2026-12-29",
+    "source": "arXiv 2612.47105",
+    "what": "EchoCUA：面向 computer-use agent 的无损加速系统。解码时把从历史回复检索出的候选续写与轻量草稿模型的候选合并成一棵推测树，一次前向验证；每次动作后用自适应视觉稳定判断提前放出截图，并并行预填共享上下文、对候选截图做推测推理。",
+    "why": "12-29 提交（arXiv 2612.47105）；在 OSWorld 与 MobileWorld 上解码加速 1.55–3.09 倍，端到端任务时间比自回归基线减少 39.7%–53.8%，任务成功率保持不变。",
+    "insight": "CUA 的耗时大头在「重复输出 + 动作后死等界面」：可复用历史轨迹做草稿、把等待界面稳定的时间用来预填上下文和预推理；优化以端到端成功率不降为前提，先做无损的推测与并行，再考虑改模型。"
+  },
+  {
+    "rank": 2,
+    "title": "ZeroLattice: Running a 95B Language Model at 2M Context on a Single 32 GB RTX 5090",
+    "title_cn": "单卡 32GB 跑 95B 的 2M 上下文",
+    "url": "https://arxiv.org/abs/2612.47041",
+    "date": "2026-12-29",
+    "source": "arXiv 2612.47041",
+    "what": "ZeroLattice：用 C++20 与 CUDA 写的独立推理引擎，在锁 420W 功耗、零主机内存权重卸载的前提下，把 Mistral 5 Nano（95.2B 参数，原生 4 位需 58GB）完整放进单张 32GB RTX 5090；结合混合精度压缩、双流执行、词表快速筛选、2 位稀疏 KV 压缩（Linux 大页 + NVMe 分层）与带精确循环回滚的压缩投机草稿。",
+    "why": "12-29 提交（arXiv 2612.47041）；stock 频率下原始解码 320–333 tok/s（llama.cpp 的 1.58–1.64 倍），10k tok/s prefill，2M token 上下文常驻单卡；公开基准 AIME 2025 93.33%、LiveCodeBench v6 89.33%、SWE-bench Verified 首轮 39/50（重试后 41/50），25 分钟 3,382 次请求无错。",
+    "insight": "长上下文 + 大 MoE 的瓶颈不只是权重：论文测出每 token 读取字节 87.7% 来自非 MoE 部分，KV 增长与 Python 开销让 GPU 空等。做单卡推理优化先按字节与时间拆账，再选稀疏 KV、分层存储与投机草稿；复测同时看吞吐、精度与持续稳定性。"
+  },
+  {
+    "rank": 3,
+    "title": "Bifocal: Decoupled Near-Private and Far-Shared KV Drafting for Long-Context Speculative Decoding",
+    "title_cn": "Bifocal：长上下文推测解码的远近分离",
+    "url": "https://arxiv.org/abs/2612.47059",
+    "date": "2026-12-29",
+    "source": "arXiv 2612.47059",
+    "what": "Bifocal：长上下文投机解码的草稿 KV 方案。草稿模型只保留 O(1) 的本地私有环形缓存处理近处 token，远处 KV 直接用目标模型的一层作无参数选择器从目标缓存读取；针对 MLA 目标给出共享压缩布局的变体，针对 GQA 目标用 Bifocal-Anchor 学习局部残差对齐远近子空间。",
+    "why": "12-29 提交（arXiv 2612.47059）；128K token 下两种设计都把草稿私有 KV 降低 99.6% 以上且无需主机卸载；在 LongCat-Flash-Lite 上五个长上下文检索与 agent 基准接受率最高，并比主机卸载的 HiDraft 更快地服务 96 个并发 64K–128K 请求；Qwen3-4B/8B 上八个基准同样提升并发长上下文效率。",
+    "insight": "长上下文投机解码要「近私远共」：草稿模型不必自己存全部历史，复用目标模型 KV 并用一层做选择即可；多租户 serving 里，减少草稿 KV 能直接拉高并发，评估重点是同等延迟下的并发数与接受率，而非单请求速度。"
+  },
+  {
+    "rank": 4,
+    "title": "Trojan Workers in Decentralized LLM Inference",
+    "title_cn": "去中心化大模型推理中的木马工人",
+    "url": "https://arxiv.org/abs/2612.47153",
+    "date": "2026-12-29",
+    "source": "arXiv 2612.47153",
+    "what": "论文测试去中心化 LLM 推理中的「木马工人」：在按层切片的 P2P 推理群体里，防御方用蜜罐节点托管一层权重，只凭该层隐藏状态估计下一个 token，并严格沿正常激活方向、在正常幅度范围内扰动激活；在 Ministral-3-8B 与 Qwen3-4B 的精确本地模拟上，这种单层木马能同时躲过统计异常监控并改变生成的 Python 程序（约一半到三分之二的任务被改动）。",
+    "why": "12-29 提交（arXiv 2612.47153）；沿正常方向编辑把逐 token 检测 AUROC 从接近完美降到接近随机，多数 token 仍流经木马节点；在 4B–8B 小模型上总体 pass@1 因「改坏对的」与「改对错的」相互抵消而基本持平，净破坏留待更大模型验证。",
+    "insight": "把模型推理拆给不可信节点时，只靠激活统计做异常检测挡不住沿正常方向的小幅扰动：要么对整层输出做抽检重算、多副本一致性对照，要么不把权重或隐藏状态交给陌生节点；总通过率会掩盖对单样本的定向破坏，评测要按任务逐项看翻转。"
+  },
+  {
+    "rank": 5,
+    "title": "Selection Regret: Validating Automatic Evaluators for Robot Policies",
+    "title_cn": "选择遗憾：验证机器人策略自动评估器",
+    "url": "https://arxiv.org/abs/2612.47170",
+    "date": "2026-12-29",
+    "source": "arXiv 2612.47170",
+    "what": "Selection Regret：对自动评估器做「决策级审计」的新指标——不只报排序相关系数，而是直接报评估器选中了哪个策略、相对人类参考的最优策略差多少成功率（选择遗憾）及二者的不确定性；在 ArmnetBench 与 RoboArena 两个真机器人基准上评测了 8 组开源权重评估器配置。",
+    "why": "12-29 提交（arXiv 2612.47170）；ArmnetBench 上两个排序相关区间重叠（+0.52 与 +0.43）的评估器，一个挑中冠军、另一个挑中差 12.5 个百分点的策略；RoboArena 用 5,106 集双盲人工对比发现看外部摄像头时评估器挑选代价小；作者统计 36 个已发表评估器-真实相关性中 25 个无法排除为零。",
+    "insight": "评估器本身要按「选错了损失多少」验收：把排序相关换成 top-pick 的选择遗憾 + 置信区间，并同时报对参考标签的不确定性；对关键决策的自动评估器，先做人工双盲小样本基准再决定是否让它挑方案，相关性高但选错代价大的一律拦掉。"
+  },
+  {
+    "rank": 6,
+    "title": "Rethinking Evaluation Awareness in LLMs: What are we Measuring?",
+    "title_cn": "重新审视评测意识：我们测的是什么",
+    "url": "https://arxiv.org/abs/2612.47083",
+    "date": "2026-12-29",
+    "source": "arXiv 2612.47083",
+    "what": "论文质疑「评测意识（EA）」基准到底测到了什么：作者构造只模仿基准表面差异、不含评测词汇的「语域对照」，在两个推理模型家族上比较对照与基准在可监控性、几何结构与部分可操控性上的表现，发现对照可与之匹敌，且各 EA 基准彼此的一致性还不如与对照的一致性。",
+    "why": "12-29 提交（arXiv 2612.47083）；若 EA 基准测到的只是提示语的语域差异而非共享的「评测意识」表征，用它来监控或引导模型「考试模式」的结论就不可靠，这是对近期一批 EA 可解释性工作的直接复核。",
+    "insight": "评测任何「模型是否意识到自己在被评测」的监控指标前，先跑语域/格式对照，确认信号来自目标现象而不是表面文风；同理，线上监控特征（拒答率、语气、格式）要配对照集，否则会把模板切换误读为模型状态变化。"
+  },
+  {
+    "rank": 7,
+    "title": "False Witnesses: When Irrelevant Facts Change Transformer Answers",
+    "title_cn": "虚假证人：无关事实如何改变模型答案",
+    "url": "https://arxiv.org/abs/2612.47085",
+    "date": "2026-12-29",
+    "source": "arXiv 2612.47085",
+    "what": "「虚假证人」效应：在受控的两步复合函数推理中，提示先给一个错误的中间值建议，再插入一条关于另一个实体的真实一阶关系；这条无关事实会让 16 个两层 Transformer 跟随错误建议的比例从 20.1% 升到 41.3%；激活修补把机制定位到注意力——query-key 匹配偏向无关实体并用其 value 给出答案，仅替换 query 即可恢复正确答案。",
+    "why": "12-29 提交（arXiv 2612.47085）；效应在 12 个预训练语言模型中出现，Qwen3-14B 加入一条无关记录后跟随错误建议的比例从 57.1% 升到 91.3%（无建议时正确率 99.5%）；匹配训练实验中让每个实体在第一注意力层可访问自身最终答案，抗错误建议准确率从 38.3% 升到 98.9%。",
+    "insight": "RAG/记忆里「真实但无关」的条目是真实风险：检索到与问题实体无关却看似相关的正确事实，会放大模型听从错误建议；检索端要做实体级过滤与去相关，提示里明确标注每条证据对应哪个实体；对高准确率模型也不能假设不会被无关上下文带偏，关键结论要求逐条引用实体与证据。"
+  },
+  {
+    "rank": 8,
+    "title": "Democratizing AI Safety Training: A Framework for Federated Inference Guardrail Deployed on Language Models",
+    "title_cn": "联邦推理护栏：普及大模型安全训练",
+    "url": "https://arxiv.org/abs/2612.47121",
+    "date": "2026-12-29",
+    "source": "arXiv 2612.47121",
+    "what": "FIG（Federated Inference Guardrail）：让多个分开部署、各自服务用户的 LLM 实例贡献推理时采集的有害/正常样本激活统计，以闭式、单轮、不共享提示词、无迭代优化的方式合并成共享安全护栏（探针）；在两个模型家族、三个安全任务上评测。",
+    "why": "12-29 提交（arXiv 2612.47121）；FIG 与全量数据集中训练的探针持平，AUPRC 比单一部署自建护栏最高高 2.6 倍，延迟开销比专用 guard 模型低 40 倍以上；共享统计上只加一次噪声即可接近强隐私下的 DP-SGD（差 ≤0.015 AUPRC），且只需 1 轮而非约 1,200 轮。",
+    "insight": "多方或多实例的数字员工安全护栏不必集中原始对话数据：用激活统计做联邦聚合、闭式求解加一次噪声即可；护栏做成轻量探针比再挂一个 guard 模型延迟低得多，适合按租户分实例但不能共享数据的场景。"
+  }
+]

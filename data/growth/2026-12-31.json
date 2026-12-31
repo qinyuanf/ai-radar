@@ -1,0 +1,57 @@
+[
+  {
+    "rank": 1,
+    "repo": "paipiange2/easygame",
+    "url": "https://github.com/paipiange2/easygame",
+    "stars": 523,
+    "trend": "2026-12-26 建仓，5 天内 523★，12-30 有提交",
+    "what": "拍片哥 EasyGame（原 ai-minigame-publisher）：一个 agent skill 加本地可视化工作台，让 Claude Code、Codex、Cursor、Antigravity 等把 AI 小游戏一键或按需勾选发布到 17 个国内外平台；内置 36 个精选与 400+ OpenGame 模板，不配大模型也能改皮试玩，配置任一 OpenAI 兼容模型可一句话二创玩法。",
+    "why": "2026-12-26 建仓，5 天内 523★、75 fork，MIT；12-30 发布 v2.2.2，安装脚本会迁移旧版 skill 并继承原有 AI Key 与平台凭证。",
+    "insight": "面向非程序员的 agent 产品要把「装—用—发」压成一句 prompt：模板库先行、扫码/填 Key 登录、逐项勾选发布；安装脚本负责升级迁移与凭证继承，减少版本切换摩擦。",
+    "image": "images/2026-12-31/paipiange2-easygame.jpg"
+  },
+  {
+    "rank": 2,
+    "repo": "lusor-ai/phone-cli",
+    "url": "https://github.com/lusor-ai/phone-cli",
+    "stars": 370,
+    "trend": "2026-12-25 建仓，6 天内 370★，12-31 有提交",
+    "what": "phone-cli：让 coding agent 用一条 CLI 或 MCP（stdio 与本机 Streamable HTTP）控制真实手机——iPhone 走 iOS 27+ 原生无障碍树与 HID 输入（无需 Xcode/WebDriverAgent），Android 走 adb/USB/Wi-Fi/模拟器或纯 Rust Direct ADB，也能控 macOS；提供 28 条扁平命令、16 个 MCP 工具、4 个内置 skill 文件，带代数化 {ref, seq} 引用、租约锁与设备预热守护进程。",
+    "why": "2026-12-25 建仓，6 天内 370★、31 fork，MIT；12-31 当天仍发布 v0.7.4；本地模式免费、无账号、无遥测、无需模型 API key。",
+    "insight": "移动端 computer-use 协议设计可借鉴：UI 树引用带世代号（屏幕变化后旧 ref 报 stale），多 agent 用 lease 串行化；把 skill 与 AGENTS.md 片段随工具一起发，接入成本最低；自研前先评估它覆盖的 iOS 27+ 与 Android 版本是否够用。",
+    "image": "images/2026-12-31/lusor-ai-phone-cli.jpg"
+  },
+  {
+    "rank": 3,
+    "repo": "Keven-Crick/hardwire",
+    "url": "https://github.com/Keven-Crick/hardwire",
+    "stars": 254,
+    "trend": "2026-12-29 建仓，2 天内 254★，12-30 有提交",
+    "what": "Hardwire：面向 ESP32、Arduino、Raspberry Pi Pico、STM32 的本地 AI agent 工作台；把订单、收据、照片等整理成硬件库存，按「你已有的零件」从一句话生成 3D 接线图、写固件并在虚拟板或真板上刷写自测；虚拟板自带电压/电流表与逻辑分析仪，还能输出购物清单、KiCad 原理图与可打印外壳。",
+    "why": "2026-12-29 建仓，2 天内 254★、21 fork，MIT；12-30 更新 v1.1.26；作者标注仍为 alpha，并用状态表区分真板测试与模拟器运行。",
+    "insight": "把 agent 接到物理世界的关键是「先仿真、可测量、能接管」：在虚拟板上让 agent 读电压电流与总线自检后再刷真机；所有中间产物落成可人工编辑的文件（原理图、清单、模型），人类才能随时接手。",
+    "image": "images/2026-12-31/keven-crick-hardwire.jpg"
+  },
+  {
+    "rank": 4,
+    "repo": "zernio-dev/madison",
+    "url": "https://github.com/zernio-dev/madison",
+    "stars": 222,
+    "trend": "2026-12-23 建仓，8 天内 222★，12-30 有提交",
+    "what": "Madison：开源的 Google Ads / Meta Ads 投放 agent，可自托管（npx 或 Docker）；每小时/每天/每周扫描投放账户并报告需要人看的问题，支持对话式问数与按公司资料（company brain）写广告文案，按计划跑 routine；所有广告改动先暂存由人在 Web 端批准，只有显式开启的规则才会自动改，Docker 中以独立 Linux 用户运行且不持密钥。",
+    "why": "2026-12-23 建仓，8 天内 222★、29 fork，Apache-2.0；12-30 更新 v0.1.10，并提供 AGENTS.md 让 Claude Code、Codex、Gemini CLI 可直接代装。",
+    "insight": "业务类数字员工的默认姿态应是「监控 + 提案 + 人审批」：改动先暂存再批准，自动执行必须显式开规则且可一键全停；agent 用独立低权限用户运行、不拿密钥，把权限边界写进部署形态而非提示词。",
+    "image": "images/2026-12-31/zernio-dev-madison.jpg"
+  },
+  {
+    "rank": 5,
+    "repo": "MXINGXXX/aftereffects-tutorial-skills",
+    "url": "https://github.com/MXINGXXX/aftereffects-tutorial-skills",
+    "stars": 166,
+    "trend": "2026-12-24 建仓，7 天内 166★，12-28 有提交",
+    "what": "AE 九转还魂丹 skills：获 AE 胡老师授权，把 B 站 After Effects 教程整理成 agent 可检索、操作、核验的 skills；v0.7.1 收录 151 份教程、1,219 张配图、79 个可运行 JSX 示例与 147 个 GLB 模型，支持原生动效、Particular/Form 粒子与 Element 3D/Blender 双路线，并附选效总指引。",
+    "why": "2026-12-24 建仓，7 天内 166★、15 fork；12-28 发布 v0.7.1，第六批 30 份教程全部可用 AE 公开属性与脚本复现，不依赖 Element 3D 私有面板。",
+    "insight": "把专家教程转成数字员工技能时，每篇给「中文步骤 + 配图 + 能脚本化才写脚本（build.jsx）」，并标注哪些步骤必须人工或 computer-use；先取原作者授权、许可写清非商用（CC BY-NC-SA 4.0），再用「快速复现 + 三帧图」做可验证交付。",
+    "image": "images/2026-12-31/mxingxxx-aftereffects-tutorial-skills.jpg"
+  }
+]

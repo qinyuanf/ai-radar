@@ -1,0 +1,57 @@
+[
+  {
+    "rank": 1,
+    "repo": "firecrawl/firecrawl",
+    "url": "https://github.com/firecrawl/firecrawl",
+    "stars": 226428,
+    "trend": "+5,664 stars/15天（对比 2026-12-16）",
+    "what": "Firecrawl：面向 AI agent 的网页数据基础设施，提供网页搜索、抓取（输出干净 Markdown 或结构化 JSON、截图）、页面操作 Interact 与自主采集 Agent；仓库含单二进制本地版 Firecrawl Local（带 MCP server 与本机 API）、自托管服务端和 SDK；云端新增 Alexandria 数据提供方库（公司文件、法院记录、论文等），并支持无 API key 的 Keyless 试用。",
+    "why": "22.64 万★、1.18 万 fork，AGPL-3.0，12-31 仍有提交；相比 12-16 的 220,764★，15 天涨 5,664★。README 把定位写成「knowledge infrastructure」，把搜索、抓取、交互、Agent 与数据源目录收进同一个 API/key，并列出对 Claude Code、Antigravity、OpenCode 等 agent 客户端的接入。",
+    "insight": "给数字员工接网页能力时，先把「抓取—结构化—操作」做成可替换的基础设施层：输出干净 Markdown 省 token，本地单二进制加 MCP 兜底隐私与离线；选型重点看 JS 重页面成功率、按次成本与数据源授权，而不是只看抓取速度。",
+    "image": "images/2026-12-31/firecrawl-firecrawl.jpg"
+  },
+  {
+    "rank": 2,
+    "repo": "langgenius/dify",
+    "url": "https://github.com/langgenius/dify",
+    "stars": 164001,
+    "trend": "+874 stars/15天（对比 2026-12-16）",
+    "what": "Dify：开源的可视化 agentic 工作流与 RAG 平台，在同一画布上编排工作流、Chatflow、知识库与 Agent；agent 可配技能、接 MCP server 或自有 API，并在沙箱里执行命令与读写文件，可跑成聊天应用或作为工作流的一步；支持云、VPC 与 Docker Compose 自托管，并发布为 Web App 或 API。",
+    "why": "16.40 万★、2.61 万 fork，Apache-2.0，12-25 发布 1.21.1，12-30 仍有提交；相比 12-16 的 163,127★，15 天涨 874★。仓库 topic 已把 mcp、skills、agentic-workflow 列为核心方向。",
+    "insight": "自建数字员工编排层可以对照 Dify 的形态：把确定性 workflow（定时/Webhook 触发、人工审批节点）与自主 agent（技能 + MCP + 沙箱）放同一画布，并一键发布成 API；选型时优先评估审批节点、沙箱隔离与私有化部署成本，而不是只看节点数量。",
+    "image": "images/2026-12-31/langgenius-dify.jpg"
+  },
+  {
+    "rank": 3,
+    "repo": "pbakaus/impeccable",
+    "url": "https://github.com/pbakaus/impeccable",
+    "stars": 134035,
+    "trend": "首日快照：总 134,035★，12-29 有提交",
+    "what": "Impeccable：给 coding agent 用的「设计词汇表」技能包，一条 npx impeccable install 装进 Claude Code、Codex、Gemini CLI、OpenCode、Qoder 等 20+ 工具；提供 24 个命令（bolder/quieter/distill/typeset/layout/animate、critique/audit、polish/harden/adapt、live 实时改版等），内置 63 条不依赖 LLM 的确定性「AI slop」检测规则，并可在 agent 编辑 UI 文件后由钩子自动检查或在 CI 输出 SARIF/GitHub 注解。",
+    "why": "13.40 万★、8,205 fork，Apache-2.0，12-29 发布 engine-v0.1.58。项目把「不要紫蓝渐变、不要卡片套卡片」等产品经验固化成规则和命令，并把设计评审接到编辑钩子与 CI。",
+    "insight": "把团队的设计/代码评审标准写成确定性规则并挂到 agent 的编辑钩子与 CI（SARIF 注解、可加白名单），比在提示词里反复说「注意美观」有效；先让 agent 产出 PRODUCT.md/DESIGN.md 作为长期上下文，再按单一目标逐步调优（一次只改一块）。",
+    "image": "images/2026-12-31/pbakaus-impeccable.jpg"
+  },
+  {
+    "rank": 4,
+    "repo": "ccch1mneyyy/dsh-Go",
+    "url": "https://github.com/ccch1mneyyy/dsh-Go",
+    "stars": 86084,
+    "trend": "+29,185 stars/15天（对比 2026-12-16）",
+    "what": "DSH Go：把 DeepSeek Harness 与 Claude Code、Codex、Antigravity、Gemini CLI、OpenCode、Qwen Code 等 agent 装进手机的社区客户端，覆盖 Android、iOS、鸿蒙、Windows、macOS、Linux；手机端本机捆绑 DSH 运行时，桌面端自带加密局域网网关；Agent Hive 把多台设备的 agent 放到同一蜂窝图协作（任务板分工或各自思考、按席位权限、统一审批队列），另有插件市场、飞书/企微/钉钉/Notion/Linear 连接器、MCP 管理与默认拦截敏感步骤的手机控制。",
+    "why": "8.61 万★、3,556 fork，AGPL-3.0；2026-10-25 建仓，相比 12-16 的 56,899★，15 天涨 29,185★，12-30 仍有提交，最新 v2.3.3。",
+    "insight": "多入口数字员工可参考它三点：本机运行时/远程 SSH/局域网网关三选一的部署形态；跨设备 agent 用统一审批队列和按席位权限协作；密码、支付等敏感步骤默认阻断，必须人类确认才执行。",
+    "image": "images/2026-12-31/ccch1mneyyy-dsh-go.jpg"
+  },
+  {
+    "rank": 5,
+    "repo": "walidboulanouar/freefall",
+    "url": "https://github.com/walidboulanouar/freefall",
+    "stars": 47782,
+    "trend": "+40,717 stars/15天（对比 2026-12-16）",
+    "what": "Freefall：开源的语音 + 屏幕桌面 agent（自称 OpenAI Skydive 的开源替代），支持 macOS 14+（Windows/Linux 预览），可接 OpenAI、Anthropic、Gemini、OpenRouter 或本地 Ollama 等任意模型；持续看屏幕、听语音，在用户说话时就开始行动，快速判断交给决策模型、大模型只做规划；菜单栏常驻，默认 Control+Space 按住说话，Esc 两次急停，提供 dry-run 预演与 Guide 模式，发布包含 SHA256SUMS 与 SBOM。",
+    "why": "2026-12-15 建仓，16 天 4.78 万★、7,801 fork，MIT；相比 12-16 的 7,065★，15 天涨 40,717★；12-30 发布 v0.6.0 并新增 Windows MSI 与 Linux AppImage 预览，README 专门列出仿冒站点与仓库。",
+    "insight": "桌面 computer-use agent 的架构要点：小模型做即时点击决策、大模型做规划；默认先 dry-run 预演落点再执行、敏感操作要确认；作为可安装应用，发布校验和、SBOM 与官方渠道清单是新的信任门槛。",
+    "image": "images/2026-12-31/walidboulanouar-freefall.jpg"
+  }
+]
