@@ -1,0 +1,57 @@
+[
+  {
+    "rank": 1,
+    "repo": "sherwinvishesh/bungee",
+    "url": "https://github.com/sherwinvishesh/bungee",
+    "stars": 855,
+    "trend": "2026-12-23 建仓，9 天内 855★；+161 stars/3天（对比 2026-12-29），12-28 有提交",
+    "what": "Bungee 是 macOS/Linux 桌面端 agent：按住按键说出或输入任务，它读取当前窗口并代你在应用里点击、打字；每一步动作都先记录下来，所以可以「snap back」把任务回滚到原样；支持本地模型或云端模型，也能通过 MCP 让 Claude Code、Codex、Antigravity 操作桌面应用；代码里的 gate 规则按动作效果而非措辞判定，密码框、支付、发布、删除等动作永远拦下或要人确认。",
+    "why": "2026-12-23 建仓，9 天 855★、113 fork，Apache-2.0，12-28 有提交；对比 12-29 的 694★，3 天 +161★。它把「可撤销 + 硬编码安全闸门」作为桌面代理的核心卖点。",
+    "insight": "做桌面自动化 agent 要先把不可逆动作拦在代码层（gate.ts 按动作效果判定，不看模型措辞），并记录每步以便回滚；让模型只「更谨慎」而不能放宽权限，是可直接照搬的权限设计。",
+    "image": "images/2027-01-01/sherwinvishesh-bungee.jpg"
+  },
+  {
+    "rank": 2,
+    "repo": "alesha-pro/Tundra",
+    "url": "https://github.com/alesha-pro/Tundra",
+    "stars": 474,
+    "trend": "2026-12-26 建仓，6 天内 474★；+161 stars/3天（对比 2026-12-29），12-31 有提交",
+    "what": "Tundra 是「Ampere 优先」的本地 LLM 推理引擎（C++、MIT）：主打在单张 RTX 3090 上跑 Qwen4-35B-A3B 并留出 262,144 token 上下文，FROST 权重大小 17–20 GiB、全部专家常驻显存，短文本生成 177–238 tok/s；支持把专家或 KV 缓存分流到多卡、内存、NVMe，提供 WebUI 以及 OpenAI/Anthropic 兼容 API（含工具调用、思考、提示缓存、视觉）。",
+    "why": "2026-12-26 建仓，6 天 474★、65 fork，v0.3.0 于 12-31 仍在更新；对比 12-29 的 313★，3 天 +161★。它针对的是消费级 24GB 显存卡跑大 MoE 的现实需求。",
+    "insight": "显存受限的本地推理要看权重格式与缓存分层的组合（常驻专家 + 稀疏/量化权重 + 分级 KV 缓存），而非只看模型大小；若团队有 3090 级显卡，可把它作为私有化 agent 的推理底座候选，但需自测长上下文下的实际吞吐与显存占用。",
+    "image": "images/2027-01-01/alesha-pro-tundra.jpg"
+  },
+  {
+    "rank": 3,
+    "repo": "simeronAI/marlin",
+    "url": "https://github.com/simeronAI/marlin",
+    "stars": 452,
+    "trend": "2026-12-24 建仓，8 天内 452★，12-30 有提交",
+    "what": "Marlin（marlin-kv）是论文《Marlin: Recurrent KV Memory for Looped Language Models》（arXiv 2612.39723）的官方 PyTorch 库、评测套件与开放权重模型系列：Marlin-4B 基于 Qwen3.5-4B、256K 上下文，Q4_K_M 仅 2.6GB，在 Apple M4 Max 上 114.9 tok/s，6 项考试 BF16 平均 66.0%；Marlin-9B 达 62.1% GPQA Diamond、90.8% HumanEval；评测原始 JSON 与权重全部公开。",
+    "why": "2026-12-24 建仓，8 天 452★、24 fork，12-30 有提交。它把「循环层 + 递归 KV 记忆」的研究做成可下载权重与可复现评测，并给出同尺寸模型对比（称匹配 24B 的 Devstral Small 2）。",
+    "insight": "小模型靠循环计算与 KV 记忆能在 4GB 内追平更大模型，适合端侧/私有化 agent 的推理成本控制；但论文宣称的成绩多为自评六科平均，选型前要在自己的任务集复测并核对评测脚本与原始 JSON。",
+    "image": "images/2027-01-01/simeronai-marlin.jpg"
+  },
+  {
+    "rank": 4,
+    "repo": "Heman10x-NGU/llama.blood",
+    "url": "https://github.com/Heman10x-NGU/llama.blood",
+    "stars": 312,
+    "trend": "2026-12-25 建仓，7 天内 312★；+74 stars/4天（对比 2026-12-28），12-30 有提交",
+    "what": "llama.blood 是用 Blood 0.0.28 从零编写的 LLM 推理引擎（零 Python、零 PyTorch），自带 Metal 与 CUDA/PTX 内核：可直接读未修改的 GGUF 跑 Llama 3.1/3.2、Qwen3、Mistral Nemo 12B，并在 NVIDIA Blackwell/H100 上直接加载 Inkling 2 Mini（26.4B 循环 MoE、128 专家、163,840 上下文）的原始权重；提供无网络代码的 CLI、OpenAI 与 Anthropic 兼容 API 服务，单共享提示词支持最多 64 个并发 agent。",
+    "why": "2026-12-25 建仓，7 天 312★、38 fork，MIT，12-30 有提交；对比 12-28 的 238★，4 天 +74★。它展示了「多 agent 共享前缀」这一推理场景的极致吞吐（宣称 6,722 tok/s）。",
+    "insight": "多 agent/批量任务里共享同一 system prompt 与上下文的场景，推理引擎能否复用前缀缓存决定成本；它用非主流语言重写内核博取性能，可作技术验证参考，但生态与模型覆盖窄，生产使用需评估维护风险。",
+    "image": "images/2027-01-01/heman10x-ngu-llama-blood.jpg"
+  },
+  {
+    "rank": 5,
+    "repo": "EynaExp/reva",
+    "url": "https://github.com/EynaExp/reva",
+    "stars": 240,
+    "trend": "2026-12-24 建仓，8 天内 240★；+42 stars/4天（对比 2026-12-28），12-31 有提交",
+    "what": "REVA 是自托管的逆向工程工作台：每个会话跑在独立、默认无网络无宿主机挂载的 Docker 沙箱里，内置反汇编、反编译、xref、字符串、解密、脱壳、模拟等 MCP 工具与 CLI 风格工具箱，并有 AI 分析师做多步调查、证据引用与目标检查；发现可映射到 MITRE ATT&CK 并导出 JSON/Markdown/SARIF。",
+    "why": "2026-12-24 建仓，8 天 240★、40 fork，MIT，12-31 有提交；对比 12-28 的 198★，4 天 +42★。它把「AI 分析师 + 真逆向工具 + 沙箱」整合进一个可自托管的服务。",
+    "insight": "把 agent 放到高风险分析场景时，隔离（无网络、无宿主挂载的每会话沙箱）和证据链（引用来源、不确定就明说）要优先于模型能力；安全分析输出用 MITRE ATT&CK 映射并支持 SARIF 导出，便于与现有安全流程对接。",
+    "image": "images/2027-01-01/eynaexp-reva.jpg"
+  }
+]

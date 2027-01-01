@@ -1,0 +1,57 @@
+[
+  {
+    "rank": 1,
+    "repo": "affaan-m/ECC",
+    "url": "https://github.com/affaan-m/ECC",
+    "stars": 332725,
+    "trend": "+8,763 stars/15天（对比 2026-12-17）",
+    "what": "ECC 是给编码 agent 用的工程系统插件：把 plan → test → implement → review → verify → remember → improve 的流程固化下来，内置 72 个 agent、329 个 skill、99 个旧命令垫片，以及 hooks、规则、记忆和 AgentShield 安全扫描；原生支持 Claude Code、Codex、Qoder，并为 Cursor、OpenCode、Gemini、Copilot 等提供适配。MIT 开源，另有面向私有仓库的付费托管 GitHub App。",
+    "why": "33.27 万★、4.84 万 fork，在本次热门查询里排第一，12-31 仍有提交；对比 12-17 的 323,962★，15 天 +8,763★。README 的核心主张是「优化上下文窗口，其余全部持久化」，并强调多 harness 支持程度并不一致，要按支持矩阵看功能对等性。",
+    "insight": "它的分层值得直接借鉴：把流程、技能、记忆从 prompt 里抽出来做成可复用资产；但 329 个技能全量注入会挤爆上下文，接入数字员工时应按任务只装载匹配子集，并注意非 Claude Code 平台只是能力受限适配，别假设功能对等。",
+    "image": "images/2027-01-01/affaan-m-ecc.jpg"
+  },
+  {
+    "rank": 2,
+    "repo": "NousResearch/hermes-agent",
+    "url": "https://github.com/NousResearch/hermes-agent",
+    "stars": 278579,
+    "trend": "+5,022 stars/15天（对比 2026-12-17）",
+    "what": "Nous Research 开源的自我改进 agent：模型可随时切换（Nous Portal、OpenRouter、OpenAI 或自建端点）；带完整 TUI 终端界面，通过单一网关接入 Telegram、Discord、Slack、WhatsApp、Signal 和 CLI；核心是闭环学习——agent 维护记忆、复杂任务后自动创建技能且技能在使用中自我改进，用 FTS5 会话检索加 LLM 摘要做跨会话回忆，内置 cron 定时任务、并行子 agent 和 iOS/Android 客户端。",
+    "why": "27.86 万★、6.4 万 fork，2027-01-01 当天仍有提交；15 天 +5,022★。它把「记忆—技能—定时任务—多端网关」收在一个仓库里，并兼容 agentskills.io 开放技能标准。",
+    "insight": "做数字员工可对照它的闭环学习设计：复杂任务后固化成技能、会话检索带摘要、按平台分网关；但技能自进化必须配套版本审计与回滚，否则一次错误会被不断强化。",
+    "image": "images/2027-01-01/nousresearch-hermes-agent.jpg"
+  },
+  {
+    "rank": 3,
+    "repo": "Graphify-Labs/graphify",
+    "url": "https://github.com/Graphify-Labs/graphify",
+    "stars": 167588,
+    "trend": "+3,964 stars/10天（对比 2026-12-22）",
+    "what": "把代码库连同文档、SQL schema、配置和 PDF 解析成可查询知识图谱的工具：用 tree-sitter AST 跨约 40 种语言解析调用/导入/继承/混入关系，输出 graph.html、GRAPH_REPORT.md 和 graph.json，支持 query、path、explain 命令；每条边带 EXTRACTED/INFERRED 置信度标签，代码在本地解析、不发往外部。",
+    "why": "16.76 万★、1.62 万 fork，12-30 有提交；对比 12-22 的 163,624★，10 天 +3,964★。支持 20 多个助手接入（Claude Code、Cursor、Codex、Gemini CLI 等），把 agent 理解代码的方式从「读文件」变成「查图」。",
+    "insight": "agent 读大仓库时，用确定性 AST 图谱做检索底座、只对文档和媒体做语义补全，能省 token 且减少误读；接入时要利用 EXPLAINED/INFERRED 标注区分代码事实与推断边，别把推断当证据。",
+    "image": "images/2027-01-01/graphify-labs-graphify.jpg"
+  },
+  {
+    "rank": 4,
+    "repo": "Panniantong/Agent-Reach",
+    "url": "https://github.com/Panniantong/Agent-Reach",
+    "stars": 131786,
+    "trend": "+8,344 stars/7天（对比 2026-12-25）",
+    "what": "给 AI agent 补齐中文互联网访问能力的开源 skill：本地一键装进 Claude Code、Codex、Cursor、OpenClaw 等，开源版覆盖小红书、B站、YouTube、Reddit、V2EX、雪球、播客等 14 个渠道，能取笔记、字幕、评论与结构化行情；另有云端版支持 60+ 数据源（含抖音、TikTok、公众号）；只读不发帖，登录态只留本机。",
+    "why": "13.18 万★、1.18 万 fork，12-28 有提交；对比 12-25 的 123,442★，7 天涨 8,344★。它切中的正是通用网页搜索拿不到的中文平台内容和需要登录才能看全的内容。",
+    "insight": "给数字员工补平台型数据源时，把每个渠道做成可按需装卸的适配器，并明确只读边界与登录态本地化；它依赖平台页面结构，必须为抓取失败和反爬预留降级路径，商用前先过权限与合规评估。",
+    "image": "images/2027-01-01/panniantong-agent-reach.jpg"
+  },
+  {
+    "rank": 5,
+    "repo": "ccch1mneyyy/dsh-Go",
+    "url": "https://github.com/ccch1mneyyy/dsh-Go",
+    "stars": 87380,
+    "trend": "+1,296 stars/1天（对比 2026-12-31）",
+    "what": "DeepSeek Harness（DSH）的社区客户端，把编码 agent 装进 Android、iOS、鸿蒙手机和 Windows/macOS/Linux 桌面：端上内嵌 DSH 运行时，也能通过 SSH 或加密局域网网关连远程电脑；内置插件市场、飞书/企业微信/钉钉/Notion/Linear 连接器、MCP 管理，以及可选的手机自动化（密码与支付等敏感步骤默认阻断）。",
+    "why": "8.74 万★、3,600 fork，AGPL-3.0，12-31 有提交；对比昨日 12-31 的 86,084★，单日 +1,296★。仓库同时提供国内 IM 连接器与多端打包，是国内 agent 客户端里增速最快的一档。",
+    "insight": "移动端跑 agent 的工程点是双路径：端上运行时（Android 走 Ubuntu、iOS 走 NodeMobile）加远程局域网加密网关；手机自动化部分把密码、支付等步骤默认阻断并由用户显式确认，这条安全边界可直接复用。",
+    "image": "images/2027-01-01/ccch1mneyyy-dsh-go.jpg"
+  }
+]
